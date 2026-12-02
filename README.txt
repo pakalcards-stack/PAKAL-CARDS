@@ -1,11 +1,10 @@
-PAKAL purchase dropdown - desktop-only v28
+PAKAL CARDS - Purchase navigation visible fix v29
 
-Copy app/purchase/* and components/PurchaseMenu*.tsx to the same paths in GitHub.
-To integrate into the current app/page.tsx, add:
-import PurchaseMenu from '@/components/PurchaseMenu';
-import PurchaseMenuStyles from '@/components/PurchaseMenuStyles';
-Then, immediately after the closing </nav> of heroImageNav, insert:
-<PurchaseMenu/><PurchaseMenuStyles/>
+Replace app/template.tsx (existing legal footer is included) and add app/purchase/private/page.tsx and app/purchase/business/page.tsx.
+This fixes the previous package's missing integration: no changes to app/page.tsx are required.
 
-IMPORTANT: Existing menu text is baked into home-hero-exact.png. This overlay covers part of the existing artwork rather than modifying the image itself. The visual alignment must be reviewed on the deployed desktop site; the mobile menu is untouched.
-No payment system is enabled.
+Desktop: 'לרכישה' is placed as a visible overlay on the original image navigation, with hover and click dropdown.
+Mobile: unchanged (purchase overlay hidden at <=760px).
+The underlying menu is embedded in home-hero-exact.png. The overlay covers part of the old text. Review visual placement on the live desktop page.
+Purchase pages are placeholders, no checkout.
+The template continues to render the legal footer links.
