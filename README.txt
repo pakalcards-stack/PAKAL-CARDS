@@ -1,12 +1,15 @@
-PAKAL CARDS v34 - Desktop hero image restoration
+PAKAL CARDS v35 - fixed navigation on all desktop pages
 
-Replace: components/DesktopHeroOverride.tsx
-Upload: public/assets/home-hero-no-island.jpeg
+Replace:
+ app/template.tsx
+ components/DesktopIsland.tsx
+ components/DesktopIsland.css
+Add:
+ public/assets/pakal-island-graphic-v35.png
 
-The image in this ZIP is exactly the newly supplied 1024x1445 hero WITHOUT the navigation bar.
-The desktop hero uses the real img element with CSS content:url, not a background image that can be hidden by another rule.
-The separate desktop navigation from v33 remains unchanged.
-The mobile version (max-width:760px) remains untouched, including its original image and navigation.
-Do not change app/page.tsx, app/template.tsx, or app/globals.css.
-
-After deployment verify in browser that /assets/home-hero-no-island.jpeg loads, and hard-refresh the page.
+The image asset is a pixel-exact crop of the FIRST CLOSED navigation strip (rows 171-283) in the uploaded 2048x683 reference image. No retouching or re-generation.
+The purchase dropdown is live HTML layered beneath the purchase hotspot; the open state in the reference is only a design example.
+Navigation is fixed to viewport top on every page at desktop width >760px. Spacer reserves the same height in document flow.
+Original app/page.tsx, globals.css, DesktopHeroOverride.tsx, hero images, mobile presentation, carousel, authentication and footer links are not modified.
+The existing /purchase/private and /purchase/business pages are expected from earlier packages.
+No live site test or full Next build was performed. Test desktop and mobile after deployment.
