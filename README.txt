@@ -1,10 +1,1 @@
-PAKAL CARDS - Purchase navigation visible fix v29
-
-Replace app/template.tsx (existing legal footer is included) and add app/purchase/private/page.tsx and app/purchase/business/page.tsx.
-This fixes the previous package's missing integration: no changes to app/page.tsx are required.
-
-Desktop: 'לרכישה' is placed as a visible overlay on the original image navigation, with hover and click dropdown.
-Mobile: unchanged (purchase overlay hidden at <=760px).
-The underlying menu is embedded in home-hero-exact.png. The overlay covers part of the old text. Review visual placement on the live desktop page.
-Purchase pages are placeholders, no checkout.
-The template continues to render the legal footer links.
+V30 desktop-only separation. Replace app/template.tsx; add both components and assets. No app/page.tsx or globals.css changes. Original mobile hero remains. Legal footer preserved. Desktop image is a pixel crop of user-provided hero (top 85px removed), not regenerated. Original image remains unchanged. Check desktop alignment and login placement after deployment. Purchase pages from v29 remain.
