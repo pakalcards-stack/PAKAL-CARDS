@@ -1,4 +1,13 @@
 'use client';
 import {useState} from 'react';
-import {Home,ShoppingCart,ChevronDown} from 'lucide-react';
-export default function DesktopIsland(){const [open,setOpen]=useState(false);return <nav className="pakalIsland" dir="rtl" aria-label="ניווט ראשי"><a href="/" className="islandHome"><Home size={25}/> דף הבית</a><a href="/#about">על המשחק</a><a href="/rules">איך משחקים?</a><a href="/#routes">מסלולים</a><div className="islandPurchase" onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)}><button type="button" aria-expanded={open} aria-haspopup="true" onClick={()=>setOpen(!open)} onFocus={()=>setOpen(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>לרכישה <ChevronDown size={16}/></button><div className="islandDrop" hidden={!open}><a href="/purchase/private">רכישה פרטית</a><a href="/purchase/business">רכישה עסקית</a></div></div><a href="/#faq">שאלות ותשובות</a><a href="https://wa.me/972546699435" target="_blank" rel="noopener noreferrer">צור קשר</a><a href="/#purchase" aria-label="סל קניות"><ShoppingCart size={29}/></a></nav>}
+const items=[{label:'דף הבית',href:'/',cls:'home'},{label:'על המשחק',href:'/#about',cls:'about'},{label:'איך משחקים?',href:'/rules',cls:'rules'},{label:'מסלולים',href:'/#routes',cls:'routes'},{label:'שאלות ותשובות',href:'/#faq',cls:'faq'},{label:'צור קשר',href:'https://wa.me/972546699435',cls:'contact'},{label:'סל קניות',href:'/#purchase',cls:'cart'}];
+export default function DesktopIsland(){
+ const [open,setOpen]=useState(false);
+ return <nav className="pakalIsland" dir="rtl" aria-label="ניווט ראשי">
+  {items.map(item=><a key={item.cls} className={`islandHit island-${item.cls}`} href={item.href} aria-label={item.label} title={item.label} {...(item.cls==='contact'?{target:'_blank',rel:'noopener noreferrer'}:{})}><span className="srOnly">{item.label}</span></a>)}
+  <div className="islandPurchase" onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
+   <button type="button" aria-label="לרכישה" aria-haspopup="true" aria-expanded={open} aria-controls="pakal-purchase-options" onClick={()=>setOpen(v=>!v)}><span className="srOnly">לרכישה</span></button>
+   <div id="pakal-purchase-options" className="islandDrop" hidden={!open}><a href="/purchase/private">רכישה פרטית</a><a href="/purchase/business">רכישה עסקית</a></div>
+  </div>
+ </nav>;
+}

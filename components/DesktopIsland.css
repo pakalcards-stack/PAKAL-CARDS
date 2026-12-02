@@ -1,14 +1,22 @@
 .pakalIsland{display:none}
 @media(min-width:761px){
-.pakalIsland{position:sticky;top:0;z-index:950;display:grid;grid-template-columns:1.4fr 1fr 1.25fr .85fr .95fr 1.3fr .9fr .65fr;width:100%;height:clamp(76px,8.3vw,125px);align-items:stretch;background:linear-gradient(90deg,#e8e4d8,#f5f0e3 45%,#eae5d8);border-bottom:1px solid #d2c8b6;box-shadow:0 3px 11px #33271720;color:#293d2b;font-family:Arial,'Noto Sans Hebrew',sans-serif}
-.pakalIsland>a,.pakalIsland .islandPurchase>button{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 5px;min-width:0;text-align:center;font-size:clamp(15px,1.7vw,27px);font-weight:800;border:0;border-inline-end:1px solid #9d957d55;background:transparent;color:inherit;white-space:nowrap}
-.pakalIsland .islandHome{background:#d6dbc9;border-radius:8px;margin:10px}
-.pakalIsland .islandHome svg{width:clamp(24px,3vw,43px);height:clamp(24px,3vw,43px)}
-.pakalIsland>a:last-child svg{width:clamp(27px,3.4vw,48px);height:clamp(27px,3.4vw,48px)}
-.pakalIsland .islandPurchase{position:relative;min-width:0}
-.pakalIsland .islandPurchase>button{width:100%;height:100%;cursor:pointer}
-.pakalIsland a:hover,.pakalIsland button:hover,.pakalIsland a:focus-visible,.pakalIsland button:focus-visible{background:#d5ddc9;outline:2px solid #285a3d;outline-offset:-2px}
-.pakalIsland .islandDrop{position:absolute;right:0;top:100%;min-width:190px;background:#f5eedc;border:1px solid #a88e65;box-shadow:0 10px 25px #0004;border-radius:0 0 10px 10px}
+.pakalIsland{display:block;position:sticky;top:0;z-index:950;width:100%;aspect-ratio:2048/114;background:#eae5d8 url('/assets/pakal-island-graphic.png') center/100% 100% no-repeat;overflow:visible;isolation:isolate}
+.pakalIsland .islandHit,.pakalIsland .islandPurchase{position:absolute;top:0;height:100%;display:block;background:transparent;border:0}
+.pakalIsland .islandHit{cursor:pointer}
+.pakalIsland .island-home{right:0;width:18.8%}
+.pakalIsland .island-about{right:18.8%;width:11.8%}
+.pakalIsland .island-rules{right:30.6%;width:13.8%}
+.pakalIsland .island-routes{right:44.4%;width:10.3%}
+.pakalIsland .islandPurchase{right:54.7%;width:11.6%;z-index:2}
+.pakalIsland .island-faq{right:66.3%;width:14.7%}
+.pakalIsland .island-contact{right:81%;width:10.2%}
+.pakalIsland .island-cart{right:91.2%;width:8.8%}
+.pakalIsland .islandPurchase>button{display:block;width:100%;height:100%;border:0;background:transparent;cursor:pointer}
+.pakalIsland .islandHit:hover,.pakalIsland .islandPurchase>button:hover{background:#385d3820}
+.pakalIsland .islandHit:focus-visible,.pakalIsland .islandPurchase>button:focus-visible,.pakalIsland .islandDrop a:focus-visible{outline:3px solid #245b3d;outline-offset:-3px}
+.pakalIsland .islandDrop{position:absolute;top:100%;right:0;width:max(190px,100%);background:#f4ecdc;border:1px solid #ad997a;border-radius:0 0 15px 15px;box-shadow:0 12px 22px #281c1255;overflow:hidden}
 .pakalIsland .islandDrop[hidden]{display:none}
-.pakalIsland .islandDrop a{display:block;padding:14px 18px;min-height:44px;font-size:17px;font-weight:800}
+.pakalIsland .islandDrop a{display:block;min-height:48px;padding:13px 17px;color:#183923;font:800 18px Arial,'Noto Sans Hebrew',sans-serif;text-align:center}
+.pakalIsland .islandDrop a+a{border-top:1px solid #c5b89f}
+.pakalIsland .islandDrop a:hover{background:#e3d4b8}
 }
