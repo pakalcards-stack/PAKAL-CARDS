@@ -1,14 +1,12 @@
-PAKAL CARDS V33 - REAL separated artwork, desktop only
-Replace exactly:
- components/DesktopIsland.tsx
- components/DesktopIsland.css
- components/DesktopHeroOverride.tsx
-Add:
- public/assets/home-hero-no-island.jpeg
- public/assets/pakal-island-graphic.png
+PAKAL CARDS v34 - Desktop hero image restoration
 
-Existing app/template.tsx (v31) already renders DesktopIsland and DesktopHeroOverride: do not replace it.
-Existing app/page.tsx, app/globals.css, public/assets/home-hero-exact.png and ALL mobile CSS are unchanged.
-Desktop: the new user-supplied hero is used as the background (without baked-in nav); original Next Image is hidden only on desktop. The nav graphic is a cropped strip from the user-supplied navigation artwork, with transparent clickable regions and a functional purchase dropdown.
-The desktop hero source is 1024x1445. Navigation strip is 2048x114.
-Check Vercel build and desktop visual alignment. No production browser test was performed.
+Replace: components/DesktopHeroOverride.tsx
+Upload: public/assets/home-hero-no-island.jpeg
+
+The image in this ZIP is exactly the newly supplied 1024x1445 hero WITHOUT the navigation bar.
+The desktop hero uses the real img element with CSS content:url, not a background image that can be hidden by another rule.
+The separate desktop navigation from v33 remains unchanged.
+The mobile version (max-width:760px) remains untouched, including its original image and navigation.
+Do not change app/page.tsx, app/template.tsx, or app/globals.css.
+
+After deployment verify in browser that /assets/home-hero-no-island.jpeg loads, and hard-refresh the page.
