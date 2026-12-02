@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import {Menu,X,ChevronDown} from 'lucide-react';
 import {usePathname} from 'next/navigation';
 
 const links=[
@@ -13,9 +14,10 @@ const links=[
 ];
 export default function DesktopIsland(){
  const [open,setOpen]=useState(false);
+ const [mobileOpen,setMobileOpen]=useState(false);
  const ref=useRef<HTMLDivElement>(null);
  const pathname=usePathname();
- useEffect(()=>setOpen(false),[pathname]);
+ useEffect(()=>{setOpen(false);setMobileOpen(false)},[pathname]);
  useEffect(()=>{
   function outside(event:PointerEvent){if(ref.current&&!ref.current.contains(event.target as Node))setOpen(false)}
   function escape(event:KeyboardEvent){if(event.key==='Escape')setOpen(false)}
@@ -23,6 +25,11 @@ export default function DesktopIsland(){
   return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)};
  },[]);
  return <div className="pakalIslandSlot">
+  <div className="pakalMobileBar" dir="rtl"><a href="/" className="pakalMobileBrand">פק״ל · נהנים בכל דרך</a><button type="button" aria-label={mobileOpen?"סגירת תפריט":"פתיחת תפריט"} aria-expanded={mobileOpen} aria-controls="pakal-mobile-links" onClick={()=>setMobileOpen(v=>!v)}>{mobileOpen?<X size={24}/>:<Menu size={24}/>}</button></div>
+  <nav id="pakal-mobile-links" className="pakalMobileLinks" dir="rtl" aria-label="ניווט ראשי בנייד" hidden={!mobileOpen}>
+   {links.map(link=><a key={link.cls} href={link.url} onClick={()=>setMobileOpen(false)} {...(link.cls==='contact'?{target:'_blank',rel:'noopener noreferrer'}:{})}>{link.name}</a>)}
+   <details><summary>לרכישה <ChevronDown size={17}/></summary><a href="/purchase/private" onClick={()=>setMobileOpen(false)}>רכישה פרטית</a><a href="/purchase/business" onClick={()=>setMobileOpen(false)}>רכישה עסקית</a></details>
+  </nav>
   <nav className="pakalIsland" dir="rtl" aria-label="ניווט ראשי">
    {links.map(link=><a key={link.cls} className={`islandHit island-${link.cls}`} href={link.url} aria-label={link.name} title={link.name} {...(link.cls==='contact'?{target:'_blank',rel:'noopener noreferrer'}:{})}><span className="islandSrOnly">{link.name}</span></a>)}
    <div className="islandPurchase" ref={ref} onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>

@@ -1,15 +1,4 @@
-PAKAL CARDS v35 - fixed navigation on all desktop pages
-
-Replace:
- app/template.tsx
- components/DesktopIsland.tsx
- components/DesktopIsland.css
-Add:
- public/assets/pakal-island-graphic-v35.png
-
-The image asset is a pixel-exact crop of the FIRST CLOSED navigation strip (rows 171-283) in the uploaded 2048x683 reference image. No retouching or re-generation.
-The purchase dropdown is live HTML layered beneath the purchase hotspot; the open state in the reference is only a design example.
-Navigation is fixed to viewport top on every page at desktop width >760px. Spacer reserves the same height in document flow.
-Original app/page.tsx, globals.css, DesktopHeroOverride.tsx, hero images, mobile presentation, carousel, authentication and footer links are not modified.
-The existing /purchase/private and /purchase/business pages are expected from earlier packages.
-No live site test or full Next build was performed. Test desktop and mobile after deployment.
+PAKAL CARDS v36: Replace ONLY components/DesktopIsland.tsx and components/DesktopIsland.css.
+Mobile: fixed top bar with accessible expandable links and private/business purchase submenu.
+Desktop: existing navigation graphic and click hotspots remain; purchase area is flattened using CSS to match neighboring links. No image assets, hero, template, carousel, authentication or other components changed.
+Check appearance and tap behavior after deployment.
