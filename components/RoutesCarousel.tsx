@@ -9,7 +9,7 @@ const cardCatalog=cardDetails.map(c=>({...c,image_url:c.image_url.replace(/\.png
 const catalogByImage=new Map(cardCatalog.map(c=>[c.image_url,c]));
 const catalogById=new Map(cardCatalog.map(c=>[c.id,c]));
 const canonical=(image:string)=>catalogByImage.get(image.replace(/\.png$/i,'.webp'));
-const resolveCard=(r:Route)=>catalogById.get(r.card_id||'')||canonical(r.image_url);
+const resolveCard=(r:Route)=>canonical(r.image_url);
 const examples:Route[]=cardCatalog.slice(0,4).map((c,i)=>({id:c.id,title:c.title,description:c.description,image_url:c.image_url,sort_order:i,active:true}));
 const empty={title:'',description:'',image_url:''};
 export default function RoutesCarousel(){

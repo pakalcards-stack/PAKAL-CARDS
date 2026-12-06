@@ -1,0 +1,1 @@
+Replace components/RoutesCarousel.tsx and data/pakal-card-routes.json. Copy all 79 PNG files to public/assets/pakal-cards/ overwriting same-name files. Keep other project files unchanged. No database schema changes.

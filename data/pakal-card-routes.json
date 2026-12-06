@@ -2,7 +2,7 @@
   {
     "id": "pakal-1",
     "title": "יודפת העתיקה",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-01.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-01.png",
     "resource": "אוכל",
     "number": 1,
     "deck": 1,
@@ -20,7 +20,7 @@
   {
     "id": "pakal-2",
     "title": "ברכת רם",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-02.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-02.png",
     "resource": "אוכל",
     "number": 2,
     "deck": 1,
@@ -38,7 +38,7 @@
   {
     "id": "pakal-3",
     "title": "הור ההר - הר צין",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-03.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-03.png",
     "resource": "אוכל",
     "number": 3,
     "deck": 1,
@@ -56,7 +56,7 @@
   {
     "id": "pakal-4",
     "title": "הג'ובה הגדולה",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-04.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-04.png",
     "resource": "אוכל",
     "number": 4,
     "deck": 1,
@@ -74,7 +74,7 @@
   {
     "id": "pakal-5",
     "title": "המערה הכחולה",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-05.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-05.png",
     "resource": "אוכל",
     "number": 5,
     "deck": 1,
@@ -92,7 +92,7 @@
   {
     "id": "pakal-6",
     "title": "מערת חריטון",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-06.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-06.png",
     "resource": "אוכל",
     "number": 6,
     "deck": 1,
@@ -110,7 +110,7 @@
   {
     "id": "pakal-7",
     "title": "הרי הכרמל",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-07.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-07.png",
     "resource": "אוכל",
     "number": 7,
     "deck": 1,
@@ -128,7 +128,7 @@
   {
     "id": "pakal-8",
     "title": "המפל הלבן",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-08.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-08.png",
     "resource": "אוכל",
     "number": 8,
     "deck": 1,
@@ -146,7 +146,7 @@
   {
     "id": "pakal-9",
     "title": "גבי שיש",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-09.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-09.png",
     "resource": "אוכל",
     "number": 9,
     "deck": 1,
@@ -164,7 +164,7 @@
   {
     "id": "pakal-10",
     "title": "מערות אביב",
-    "image_url": "/assets/pakal-cards/deck-1-אוכל-10.webp",
+    "image_url": "/assets/pakal-cards/deck-1-אוכל-10.png",
     "resource": "אוכל",
     "number": 10,
     "deck": 1,
@@ -182,7 +182,7 @@
   {
     "id": "pakal-11",
     "title": "חורבת בית לויה",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-01.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-01.png",
     "resource": "אוכל",
     "number": 1,
     "deck": 2,
@@ -200,7 +200,7 @@
   {
     "id": "pakal-12",
     "title": "מצודת תפן",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-02.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-02.png",
     "resource": "אוכל",
     "number": 2,
     "deck": 2,
@@ -218,7 +218,7 @@
   {
     "id": "pakal-13",
     "title": "נחל חימר",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-03.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-03.png",
     "resource": "אוכל",
     "number": 3,
     "deck": 2,
@@ -236,7 +236,7 @@
   {
     "id": "pakal-14",
     "title": "עזגד אשלים",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-04.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-04.png",
     "resource": "אוכל",
     "number": 4,
     "deck": 2,
@@ -254,7 +254,7 @@
   {
     "id": "pakal-15",
     "title": "צניר נחל כלח",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-05.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-05.png",
     "resource": "אוכל",
     "number": 5,
     "deck": 2,
@@ -272,7 +272,7 @@
   {
     "id": "pakal-16",
     "title": "גלגל רפאים",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-06.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-06.png",
     "resource": "אוכל",
     "number": 6,
     "deck": 2,
@@ -290,7 +290,7 @@
   {
     "id": "pakal-17",
     "title": "שער אשמדאי",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-07.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-07.png",
     "resource": "אוכל",
     "number": 7,
     "deck": 2,
@@ -308,7 +308,7 @@
   {
     "id": "pakal-18",
     "title": "כפר צורמן",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-08.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-08.png",
     "resource": "אוכל",
     "number": 8,
     "deck": 2,
@@ -326,7 +326,7 @@
   {
     "id": "pakal-19",
     "title": "מפל דבורה",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-09.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-09.png",
     "resource": "אוכל",
     "number": 9,
     "deck": 2,
@@ -344,7 +344,7 @@
   {
     "id": "pakal-20",
     "title": "מנזר מרסבא",
-    "image_url": "/assets/pakal-cards/deck-2-אוכל-10.webp",
+    "image_url": "/assets/pakal-cards/deck-2-אוכל-10.png",
     "resource": "אוכל",
     "number": 10,
     "deck": 2,
@@ -362,7 +362,7 @@
   {
     "id": "pakal-21",
     "title": "נחל כזיב",
-    "image_url": "/assets/pakal-cards/deck-1-מים-01.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-01.png",
     "resource": "מים",
     "number": 1,
     "deck": 1,
@@ -380,7 +380,7 @@
   {
     "id": "pakal-22",
     "title": "נחל פרת",
-    "image_url": "/assets/pakal-cards/deck-1-מים-02.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-02.png",
     "resource": "מים",
     "number": 2,
     "deck": 1,
@@ -398,7 +398,7 @@
   {
     "id": "pakal-23",
     "title": "מבצר מונפורט",
-    "image_url": "/assets/pakal-cards/deck-1-מים-03.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-03.png",
     "resource": "מים",
     "number": 3,
     "deck": 1,
@@ -416,7 +416,7 @@
   {
     "id": "pakal-24",
     "title": "נחל חרמון (בניאס)",
-    "image_url": "/assets/pakal-cards/deck-1-מים-04.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-04.png",
     "resource": "מים",
     "number": 4,
     "deck": 1,
@@ -434,7 +434,7 @@
   {
     "id": "pakal-25",
     "title": "גב חווה",
-    "image_url": "/assets/pakal-cards/deck-1-מים-05.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-05.png",
     "resource": "מים",
     "number": 5,
     "deck": 1,
@@ -452,7 +452,7 @@
   {
     "id": "pakal-26",
     "title": "ואדי ג'ורם",
-    "image_url": "/assets/pakal-cards/deck-1-מים-06.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-06.png",
     "resource": "מים",
     "number": 6,
     "deck": 1,
@@ -470,7 +470,7 @@
   {
     "id": "pakal-27",
     "title": "גשר הקנטרה",
-    "image_url": "/assets/pakal-cards/deck-1-מים-07.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-07.png",
     "resource": "מים",
     "number": 7,
     "deck": 1,
@@ -488,7 +488,7 @@
   {
     "id": "pakal-28",
     "title": "מפל ג'ילבון",
-    "image_url": "/assets/pakal-cards/deck-1-מים-08.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-08.png",
     "resource": "מים",
     "number": 8,
     "deck": 1,
@@ -506,7 +506,7 @@
   {
     "id": "pakal-29",
     "title": "הגשרים התלויים",
-    "image_url": "/assets/pakal-cards/deck-1-מים-09.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-09.png",
     "resource": "מים",
     "number": 9,
     "deck": 1,
@@ -524,7 +524,7 @@
   {
     "id": "pakal-30",
     "title": "נחל דישון",
-    "image_url": "/assets/pakal-cards/deck-1-מים-10.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-10.png",
     "resource": "מים",
     "number": 10,
     "deck": 1,
@@ -542,7 +542,7 @@
   {
     "id": "pakal-31",
     "title": "הספינה הטרופה \"נץ\"",
-    "image_url": "/assets/pakal-cards/deck-2-מים-01.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-01.png",
     "resource": "מים",
     "number": 1,
     "deck": 2,
@@ -560,7 +560,7 @@
   {
     "id": "pakal-32",
     "title": "הגינה של יהל",
-    "image_url": "/assets/pakal-cards/deck-2-מים-02.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-02.png",
     "resource": "מים",
     "number": 2,
     "deck": 2,
@@ -578,7 +578,7 @@
   {
     "id": "pakal-33",
     "title": "הר הקפיצה",
-    "image_url": "/assets/pakal-cards/deck-2-מים-03.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-03.png",
     "resource": "מים",
     "number": 3,
     "deck": 2,
@@ -596,7 +596,7 @@
   {
     "id": "pakal-34",
     "title": "נחל הרדוף",
-    "image_url": "/assets/pakal-cards/deck-2-מים-04.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-04.png",
     "resource": "מים",
     "number": 4,
     "deck": 2,
@@ -614,7 +614,7 @@
   {
     "id": "pakal-36",
     "title": "מוחרקה",
-    "image_url": "/assets/pakal-cards/deck-2-מים-06.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-06.png",
     "resource": "מים",
     "number": 6,
     "deck": 2,
@@ -632,7 +632,7 @@
   {
     "id": "pakal-37",
     "title": "נחל מכמש",
-    "image_url": "/assets/pakal-cards/deck-2-מים-07.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-07.png",
     "resource": "מים",
     "number": 7,
     "deck": 2,
@@ -650,7 +650,7 @@
   {
     "id": "pakal-38",
     "title": "מצפה אורית",
-    "image_url": "/assets/pakal-cards/deck-2-מים-08.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-08.png",
     "resource": "מים",
     "number": 8,
     "deck": 2,
@@ -668,7 +668,7 @@
   {
     "id": "pakal-39",
     "title": "מפל סער",
-    "image_url": "/assets/pakal-cards/deck-2-מים-09.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-09.png",
     "resource": "מים",
     "number": 9,
     "deck": 2,
@@ -686,7 +686,7 @@
   {
     "id": "pakal-40",
     "title": "מצפה השלום",
-    "image_url": "/assets/pakal-cards/deck-2-מים-10.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-10.png",
     "resource": "מים",
     "number": 10,
     "deck": 2,
@@ -704,7 +704,7 @@
   {
     "id": "pakal-41",
     "title": "נחל אוג",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-01.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-01.png",
     "resource": "זמן",
     "number": 1,
     "deck": 1,
@@ -722,7 +722,7 @@
   {
     "id": "pakal-42",
     "title": "נחל יגור",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-02.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-02.png",
     "resource": "זמן",
     "number": 2,
     "deck": 1,
@@ -740,7 +740,7 @@
   {
     "id": "pakal-43",
     "title": "נחל תבור",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-03.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-03.png",
     "resource": "זמן",
     "number": 3,
     "deck": 1,
@@ -758,7 +758,7 @@
   {
     "id": "pakal-44",
     "title": "ניצנה",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-04.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-04.png",
     "resource": "זמן",
     "number": 4,
     "deck": 1,
@@ -776,7 +776,7 @@
   {
     "id": "pakal-45",
     "title": "נחל ייט\"ב",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-05.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-05.png",
     "resource": "זמן",
     "number": 5,
     "deck": 1,
@@ -794,7 +794,7 @@
   {
     "id": "pakal-46",
     "title": "עין ירקעם",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-06.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-06.png",
     "resource": "זמן",
     "number": 6,
     "deck": 1,
@@ -812,7 +812,7 @@
   {
     "id": "pakal-47",
     "title": "עין מודע",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-07.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-07.png",
     "resource": "זמן",
     "number": 7,
     "deck": 1,
@@ -830,7 +830,7 @@
   {
     "id": "pakal-48",
     "title": "עתיקות לכיש",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-08.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-08.png",
     "resource": "זמן",
     "number": 8,
     "deck": 1,
@@ -848,7 +848,7 @@
   {
     "id": "pakal-49",
     "title": "גב שונדי",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-09.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-09.png",
     "resource": "זמן",
     "number": 9,
     "deck": 1,
@@ -866,7 +866,7 @@
   {
     "id": "pakal-50",
     "title": "נחל תלכיד",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-10.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-10.png",
     "resource": "זמן",
     "number": 10,
     "deck": 1,
@@ -884,7 +884,7 @@
   {
     "id": "pakal-51",
     "title": "אגם המחצבה",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-01.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-01.png",
     "resource": "זמן",
     "number": 1,
     "deck": 2,
@@ -902,7 +902,7 @@
   {
     "id": "pakal-52",
     "title": "גשר הטרוורטין",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-02.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-02.png",
     "resource": "זמן",
     "number": 2,
     "deck": 2,
@@ -920,7 +920,7 @@
   {
     "id": "pakal-53",
     "title": "נחל דימונה",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-03.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-03.png",
     "resource": "זמן",
     "number": 3,
     "deck": 2,
@@ -938,7 +938,7 @@
   {
     "id": "pakal-54",
     "title": "נחל הבשור",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-04.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-04.png",
     "resource": "זמן",
     "number": 4,
     "deck": 2,
@@ -956,7 +956,7 @@
   {
     "id": "pakal-55",
     "title": "נחל צאלים",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-05.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-05.png",
     "resource": "זמן",
     "number": 5,
     "deck": 2,
@@ -974,7 +974,7 @@
   {
     "id": "pakal-56",
     "title": "נחל קומראן",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-06.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-06.png",
     "resource": "זמן",
     "number": 6,
     "deck": 2,
@@ -992,7 +992,7 @@
   {
     "id": "pakal-57",
     "title": "עין איוב",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-07.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-07.png",
     "resource": "זמן",
     "number": 7,
     "deck": 2,
@@ -1010,7 +1010,7 @@
   {
     "id": "pakal-58",
     "title": "סכר אלומות",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-08.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-08.png",
     "resource": "זמן",
     "number": 8,
     "deck": 2,
@@ -1028,7 +1028,7 @@
   {
     "id": "pakal-59",
     "title": "עין פית",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-09.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-09.png",
     "resource": "זמן",
     "number": 9,
     "deck": 2,
@@ -1046,7 +1046,7 @@
   {
     "id": "pakal-60",
     "title": "הגן היפני",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-10.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-10.png",
     "resource": "זמן",
     "number": 10,
     "deck": 2,
@@ -1064,7 +1064,7 @@
   {
     "id": "pakal-61",
     "title": "חרבת צונם",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-01.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-01.png",
     "resource": "מורל",
     "number": 1,
     "deck": 1,
@@ -1082,7 +1082,7 @@
   {
     "id": "pakal-62",
     "title": "העין הכחולה",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-02.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-02.png",
     "resource": "מורל",
     "number": 2,
     "deck": 1,
@@ -1100,7 +1100,7 @@
   {
     "id": "pakal-63",
     "title": "סכר כפר בלום",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-03.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-03.png",
     "resource": "מורל",
     "number": 3,
     "deck": 1,
@@ -1118,7 +1118,7 @@
   {
     "id": "pakal-64",
     "title": "עין שוקו",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-04.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-04.png",
     "resource": "מורל",
     "number": 4,
     "deck": 1,
@@ -1136,7 +1136,7 @@
   {
     "id": "pakal-65",
     "title": "נחל אמיר",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-05.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-05.png",
     "resource": "מורל",
     "number": 5,
     "deck": 1,
@@ -1154,7 +1154,7 @@
   {
     "id": "pakal-66",
     "title": "עמודי עמרם",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-06.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-06.png",
     "resource": "מורל",
     "number": 6,
     "deck": 1,
@@ -1172,7 +1172,7 @@
   {
     "id": "pakal-67",
     "title": "זקוף תלול",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-07.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-07.png",
     "resource": "מורל",
     "number": 7,
     "deck": 1,
@@ -1190,7 +1190,7 @@
   {
     "id": "pakal-68",
     "title": "פטריות ים המלח",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-08.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-08.png",
     "resource": "מורל",
     "number": 8,
     "deck": 1,
@@ -1208,7 +1208,7 @@
   {
     "id": "pakal-69",
     "title": "מערת קשת",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-09.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-09.png",
     "resource": "מורל",
     "number": 9,
     "deck": 1,
@@ -1226,7 +1226,7 @@
   {
     "id": "pakal-70",
     "title": "נחל ורדית",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-10.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-10.png",
     "resource": "מורל",
     "number": 10,
     "deck": 1,
@@ -1244,7 +1244,7 @@
   {
     "id": "pakal-71",
     "title": "עין מוקש",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-01.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-01.png",
     "resource": "מורל",
     "number": 1,
     "deck": 2,
@@ -1262,7 +1262,7 @@
   {
     "id": "pakal-72",
     "title": "עין רשאש",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-02.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-02.png",
     "resource": "מורל",
     "number": 2,
     "deck": 2,
@@ -1280,7 +1280,7 @@
   {
     "id": "pakal-73",
     "title": "מאגר רז",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-03.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-03.png",
     "resource": "מורל",
     "number": 3,
     "deck": 2,
@@ -1298,7 +1298,7 @@
   {
     "id": "pakal-74",
     "title": "גן לאומי ברעם",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-04.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-04.png",
     "resource": "מורל",
     "number": 4,
     "deck": 2,
@@ -1316,7 +1316,7 @@
   {
     "id": "pakal-75",
     "title": "נחל שוח",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-05.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-05.png",
     "resource": "מורל",
     "number": 5,
     "deck": 2,
@@ -1334,7 +1334,7 @@
   {
     "id": "pakal-76",
     "title": "הר גוונים",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-06.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-06.png",
     "resource": "מורל",
     "number": 6,
     "deck": 2,
@@ -1352,7 +1352,7 @@
   {
     "id": "pakal-77",
     "title": "עין עמינדב",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-07.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-07.png",
     "resource": "מורל",
     "number": 7,
     "deck": 2,
@@ -1370,7 +1370,7 @@
   {
     "id": "pakal-78",
     "title": "יער אודם",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-08.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-08.png",
     "resource": "מורל",
     "number": 8,
     "deck": 2,
@@ -1388,7 +1388,7 @@
   {
     "id": "pakal-79",
     "title": "נחל שניר",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-09.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-09.png",
     "resource": "מורל",
     "number": 9,
     "deck": 2,
@@ -1406,7 +1406,7 @@
   {
     "id": "pakal-80",
     "title": "הר שלמה",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-10.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-10.png",
     "resource": "מורל",
     "number": 10,
     "deck": 2,
