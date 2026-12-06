@@ -1,1 +1,1 @@
-Replace both files at the same paths in GitHub. Existing images remain WebP in public/assets/pakal-cards. Card 35 has no image and is excluded until supplied. Excel master is delivered separately.
+Replace components/RoutesCarousel.tsx and data/pakal-card-routes.json. Add data/pakal-image-map.json for auditing. IMPORTANT: upload the matching 79 WEBP images to public/assets/pakal-cards/ before deploying. Missing pakal-79; duplicate pakal-69. No Supabase edits required.

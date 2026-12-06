@@ -16,7 +16,8 @@
     "description": "סיור קצר בין שרידי יודפת העתיקה, החומות, בורות המים ונקודות התצפית על הגליל.",
     "tip": "בואו בספטמבר לראות חצבים, הישארו בשביל המסומן והשגיחו על ילדים ליד בורות עתיקים.",
     "source": "https://www.parks.org.il/trip/yodfat/",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-001"
   },
   {
     "id": "pakal-2",
@@ -35,7 +36,8 @@
     "description": "מסלול המקיף את ברכת רם הגעשית, עם תצפיות לאגם ולחרמון בצפון הגולן.",
     "tip": "המסלול חשוף לשמש, הצטיידו במים ובכובע, וזכרו שהאגם משמש מאגר ולא אתר רחצה.",
     "source": "https://www.tiuli.com/points-of-interest/768/%D7%91%D7%A8%D7%9B%D7%AA-%D7%A8%D7%9D",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-002"
   },
   {
     "id": "pakal-3",
@@ -54,7 +56,8 @@
     "description": "הר צין ושדה הבולבוסים, כולל טיפוס תלול ויתדות לפסגה.",
     "tip": "לא להתקרב למצוקים; לבדוק תנאי גישה.",
     "source": "https://www.parks.org.il/trip/bulbusim-field/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-003"
   },
   {
     "id": "pakal-4",
@@ -73,7 +76,8 @@
     "description": "שביל סלול ונגיש ביער אודם אל שפת הגובה הגעשית.",
     "tip": "אין לרדת משביל מוסדר.",
     "source": "https://ikinneret.org.il/trips/הג׳ובה-הגדולה-הנתיב-הגעשי/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-004"
   },
   {
     "id": "pakal-5",
@@ -92,7 +96,8 @@
     "description": "מסלול החוף בדור הבונים חולף במפרצי צדפים ובמערה הכחולה.",
     "tip": "צופים במערה מהשביל; אין להיכנס למים במערה.",
     "source": "https://www.photour.co.il/index2.php?id=2969",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-005"
   },
   {
     "id": "pakal-6",
@@ -111,7 +116,8 @@
     "description": "מסלול מהרודיון בנחל תקוע אל מערת חריטון; הכניסה למערה אינה כלולה במרחק.",
     "tip": "כניסה למערה רק עם מדריך מנוסה, מפה ופנסים.",
     "source": "https://www.parks.org.il/trip/tkoa/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-006"
   },
   {
     "id": "pakal-7",
@@ -130,7 +136,8 @@
     "description": "מסלול הצניר בשוויצריה הקטנה; בחירה במקטע מוגדר ולא בכל הרי הכרמל.",
     "tip": "ללכת בשביל המסומן ולשמור מרחק ממצוקים.",
     "source": "https://www.parks.org.il/trip/הצניר-בנחל-כלח-עילי/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-007"
   },
   {
     "id": "pakal-8",
@@ -149,7 +156,8 @@
     "description": "ירידה מחניון אליעד למפל הלבן ולבריכות נחל אל על וחזרה.",
     "tip": "אין לשבת תחת קירות המפל מחשש לאבנים.",
     "source": "https://www.parks.org.il/trip/elal-lavan/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-008"
   },
   {
     "id": "pakal-9",
@@ -168,7 +176,8 @@
     "description": "גבי שיש הם גבים עונתיים בין משטחי סלע לבנים בנחל צין.",
     "tip": "אין להיכנס לנחל בעת חשש לשיטפונות.",
     "source": "https://www.maslulim-israel.co.il/tracks/מסלול-טיול-אל-גבי-שיש-בנחל-צין/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-009"
   },
   {
     "id": "pakal-10",
@@ -187,7 +196,8 @@
     "description": "מערות אביב חצובות במצוק מעל נחל אביב, לצד עמודי סלע ופריחה.",
     "tip": "המסלול קווי עם ירידות סלעיות; דרוש רכב מאסף.",
     "source": "https://www.tiuli.com/tracks/10/%D7%A0%D7%97%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%95%D7%A0%D7%97%D7%9C-%D7%93%D7%99%D7%A9%D7%95%D7%9F",
-    "verification": "חלופה: נחל אביב ונחל דישון"
+    "verification": "חלופה: נחל אביב ונחל דישון",
+    "image_id": "IMG-010"
   },
   {
     "id": "pakal-11",
@@ -206,7 +216,8 @@
     "description": "חורבת בית לויה: מערות קולומבריום, בית בד, מקוואות ופסיפס כנסייה.",
     "tip": "שטח אש: תיאום כניסה; סכנת בורות פתוחים.",
     "source": "https://anattour.co.il/חורבת-כנסיית-בית-לויה-פסיפס-מדהים-בשפל/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-041"
   },
   {
     "id": "pakal-12",
@@ -225,7 +236,8 @@
     "description": "עלייה בשביל ירוק לשרידי מצודת תפן ותצפית לנחל בית העמק.",
     "tip": "העלייה תלולה ושרידי האתר אינם מגודרים.",
     "source": "https://www.westgalil.org.il/ent/tefen-fortress",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-042"
   },
   {
     "id": "pakal-13",
@@ -244,7 +256,8 @@
     "description": "מסלול קניוני ארוך בנחל חימר, מגבי מים עונתיים ועד נווה זוהר.",
     "tip": "הקפצת רכבים, מים רבים ואיסור כניסה בחשש לשיטפון.",
     "source": "https://www.deadsea.co.il/tracks/נחל-חימר-למטיבי-לכת/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-043"
   },
   {
     "id": "pakal-14",
@@ -263,7 +276,8 @@
     "description": "עלייה בנחל עזגד וירידה בנחל אשלים דרך גבים המחייבים שחייה.",
     "tip": "רק מיטיבי לכת היודעים לשחות; לבדוק מצב גבים וסגירות.",
     "source": "https://www.parks.org.il/trip/ashalim/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-044"
   },
   {
     "id": "pakal-15",
@@ -282,7 +296,8 @@
     "description": "מסלול קצר לצניר נחל כלח בשוויצריה הקטנה.",
     "tip": "סלעים חלקים אחרי גשם ומצוק ליד הצניר.",
     "source": "https://www.parks.org.il/trip/הצניר-בנחל-כלח-עילי/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-045"
   },
   {
     "id": "pakal-16",
@@ -301,7 +316,8 @@
     "description": "מעגלי אבני בזלת עתיקים ברוגום אל הירי.",
     "tip": "לוודא מראש גישה ושטחי אש; השטח חשוף.",
     "source": "https://tourgolan.org.il/listing/rojum_el_hiri/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-046"
   },
   {
     "id": "pakal-17",
@@ -320,7 +336,8 @@
     "description": "חציית המכתש הקטן משער אשמדאי ועלייה במעלה חצרה.",
     "tip": "גישה ברכב תלויה במצב הדרך; ללא צל ומים.",
     "source": "https://www.tiuli.com/tracks/54/המכתש-הקטן",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-047"
   },
   {
     "id": "pakal-18",
@@ -339,7 +356,8 @@
     "description": "שרידי הכפר הצרקסי צורמן ליד גבול סוריה.",
     "tip": "שטח ביטחוני סמוך למוקשים; נדרש אישור צה\"ל, לא להיכנס לבורות.",
     "source": "https://nashtravel.co.il/צרמן-הכפר-הצרקסי-ברמת-הגולן/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-048"
   },
   {
     "id": "pakal-19",
@@ -358,7 +376,8 @@
     "description": "מפל דבורה וחורבת דבורה במסלול בנחל גילבון.",
     "tip": "שטחים חשודים במיקוש לצד השביל, ירידה תלולה וחלקה.",
     "source": "https://tiulim.education.gov.il/trips-katalog/deborah-waterfall/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-049"
   },
   {
     "id": "pakal-20",
@@ -377,7 +396,8 @@
     "description": "טרק ארוך עם תצפית על מנזר מרסבא והר מונטאר.",
     "tip": "נדרש תכנון ותיאום ביטחוני; לא מסלול עצמאי רגיל.",
     "source": "https://www.radius.co.il/טרק-למנזר-המרסבא-מדבר-יהודה/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-050"
   },
   {
     "id": "pakal-21",
@@ -386,7 +406,7 @@
     "resource": "מים",
     "number": 1,
     "title": "נחל כזיב",
-    "image_url": "/assets/pakal-cards/deck-1-מים-01.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-01.webp",
     "region": "גליל מערבי",
     "routeType": "קווי (הלוך ושוב)",
     "distance": "3 ק\"מ",
@@ -396,7 +416,8 @@
     "description": "ירידה מחניון הזיתים אל עין טמיר ובריכות הנחל, וחזרה בעלייה תלולה.",
     "tip": "קחו נעליים טובות, היזהרו מסלעים רטובים והקצו זמן לעלייה התלולה בחזרה לחניון.",
     "source": "https://www.parks.org.il/trip/monfor-z/",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-021"
   },
   {
     "id": "pakal-22",
@@ -405,7 +426,7 @@
     "resource": "מים",
     "number": 2,
     "title": "נחל פרת",
-    "image_url": "/assets/pakal-cards/deck-1-מים-02.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-02.webp",
     "region": "צפון מדבר יהודה",
     "routeType": "קווי",
     "distance": "4.5 ק\"מ",
@@ -415,7 +436,8 @@
     "description": "הליכה מחורבת עלמית לאורך מצוקי נחל פרת עד למעיין עין פרת ולנופי נווה המדבר.",
     "tip": "תכננו הקפצת רכבים, הצטיידו במים, בדקו פתיחת שבילים והימנעו מטיול בעת שיטפונות.",
     "source": "https://www.parks.org.il/trip/prat-2/",
-    "verification": "נבדק למסלול עלמית–עין פרת; בדקו הגבלות כניסה עדכניות"
+    "verification": "נבדק למסלול עלמית–עין פרת; בדקו הגבלות כניסה עדכניות",
+    "image_id": "IMG-022"
   },
   {
     "id": "pakal-23",
@@ -424,7 +446,7 @@
     "resource": "מים",
     "number": 3,
     "title": "מבצר מונפורט",
-    "image_url": "/assets/pakal-cards/deck-1-מים-03.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-03.webp",
     "region": "גליל מערבי",
     "routeType": "קווי (הלוך ושוב)",
     "distance": "3 ק\"מ",
@@ -434,7 +456,8 @@
     "description": "ממצפור מונפור יורדים לנחל כזיב ועולים לשרידי המבצר הצלבני.",
     "tip": "הירידה והעלייה תלולות מאוד; הצטיידו במים ובנעליים מתאימות, ואל תתחילו מאוחר מדי.",
     "source": "https://www.parks.org.il/trip/monfor-monfort/",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-023"
   },
   {
     "id": "pakal-24",
@@ -443,7 +466,7 @@
     "resource": "מים",
     "number": 4,
     "title": "נחל חרמון (בניאס)",
-    "image_url": "/assets/pakal-cards/deck-1-מים-04.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-04.webp",
     "region": "אצבע הגליל",
     "routeType": "מעגלי",
     "distance": "2.5 ק\"מ",
@@ -453,7 +476,8 @@
     "description": "מסלול המפל והשביל התלוי מעל ערוץ הבניאס השוצף.",
     "tip": "הכניסה לשמורה בתשלום; אין להיכנס למים, ובחזרה לחניה מחכה עלייה תלולה למדי.",
     "source": "https://www.parks.org.il/trip/ben/",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-024"
   },
   {
     "id": "pakal-25",
@@ -462,7 +486,7 @@
     "resource": "מים",
     "number": 5,
     "title": "גב חווה",
-    "image_url": "/assets/pakal-cards/deck-1-מים-05.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-05.webp",
     "region": "הר הנגב",
     "routeType": "הלוך ושוב",
     "distance": "4 ק\"מ",
@@ -472,7 +496,8 @@
     "description": "הליכה מחניון נחל חווה העליון אל גב חווה, כולל ירידה ביתדות.",
     "tip": "גישה לחניון ב-4X4 ובתיאום שטח אש.",
     "source": "https://www.tiuli.com/points-of-interest/1897/-66",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-025"
   },
   {
     "id": "pakal-26",
@@ -481,7 +506,7 @@
     "resource": "מים",
     "number": 6,
     "title": "ואדי ג'ורם",
-    "image_url": "/assets/pakal-cards/deck-1-מים-06.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-06.webp",
     "region": "עמק הירדן",
     "routeType": "מעגלי",
     "distance": "8.5 ק\"מ",
@@ -491,7 +516,8 @@
     "description": "ואדי אל גורם ממנחמיה: קניון בזלתי, יתדות ומפלונים עונתיים.",
     "tip": "היתדות חלקות כאשר רטוב; עלייה ממושכת.",
     "source": "https://familytrips.co.il/ואדי-אל-גורם-מסלול-אתגרי-בקניון-בזלתי/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-026"
   },
   {
     "id": "pakal-27",
@@ -500,7 +526,7 @@
     "resource": "מים",
     "number": 7,
     "title": "גשר הקנטרה",
-    "image_url": "/assets/pakal-cards/deck-1-מים-07.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-07.webp",
     "region": "עמק חרוד, בית שאן",
     "routeType": "קווי",
     "distance": "3 ק\"מ",
@@ -510,7 +536,8 @@
     "description": "שביל בין הגשרים עובר ליד גשרים עתיקים, טחנות קמח וקניון הבזלת בנחל חרוד.",
     "tip": "יש לתאם איסוף בסיום; הישארו בשבילים והיזהרו מזרימה חזקה בימי גשם.",
     "source": "https://www.parks.org.il/trip/charod/",
-    "verification": "חלופה מוגדרת לאורך נחל חרוד; גשר הקנטרה אינו בהכרח על תוואי זה"
+    "verification": "חלופה מוגדרת לאורך נחל חרוד; גשר הקנטרה אינו בהכרח על תוואי זה",
+    "image_id": "IMG-027"
   },
   {
     "id": "pakal-28",
@@ -519,7 +546,7 @@
     "resource": "מים",
     "number": 8,
     "title": "מפל ג'ילבון",
-    "image_url": "/assets/pakal-cards/deck-1-מים-08.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-08.webp",
     "region": "מרכז רמת הגולן",
     "routeType": "מעגלי",
     "distance": "3 ק\"מ",
@@ -529,7 +556,8 @@
     "description": "מסלול מפל דבורה ומפל ג׳ילבון עם קניון בזלת ובריכות עמוקות.",
     "tip": "יש יתדות וירידות תלולות; לא לשחות ללא יכולת מתאימה ולא לחצות גדרות.",
     "source": "https://www.tiuli.com/tracks/114/%D7%A0%D7%97%D7%9C-%D7%92-%D7%99%D7%9C%D7%91%D7%95%D7%9F",
-    "verification": "חלופה מעגלית קצרה"
+    "verification": "חלופה מעגלית קצרה",
+    "image_id": "IMG-028"
   },
   {
     "id": "pakal-29",
@@ -538,7 +566,7 @@
     "resource": "מים",
     "number": 9,
     "title": "הגשרים התלויים",
-    "image_url": "/assets/pakal-cards/deck-1-מים-09.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-09.webp",
     "region": "כרמל, נשר",
     "routeType": "מעגלי",
     "distance": "2 ק\"מ",
@@ -548,7 +576,8 @@
     "description": "שביל נחל קטיע בפארק נשר עם שני גשרים תלויים.",
     "tip": "הגשרים עצמם אינם נגישים; החניה עשויה להיות בתשלום.",
     "source": "https://www.kkl.org.il/travel/trips/29487/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-029"
   },
   {
     "id": "pakal-30",
@@ -557,7 +586,7 @@
     "resource": "מים",
     "number": 10,
     "title": "נחל דישון",
-    "image_url": "/assets/pakal-cards/deck-1-מים-10.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מורל-10.webp",
     "region": "גליל עליון",
     "routeType": "קווי",
     "distance": "4 ק\"מ",
@@ -567,7 +596,8 @@
     "description": "מקטע נחל אביב ונחל דישון משלב מערות, חורש, פריחה ונחל זורם בעונה.",
     "tip": "דאגו להקפצת רכב, היזהרו בירידות הסלעיות והצטיידו בנעליים מתאימות למעברי מים.",
     "source": "https://www.tiuli.com/tracks/10/%D7%A0%D7%97%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%95%D7%A0%D7%97%D7%9C-%D7%93%D7%99%D7%A9%D7%95%D7%9F",
-    "verification": "חלופה מוגדרת: נחל אביב ונחל דישון"
+    "verification": "חלופה מוגדרת: נחל אביב ונחל דישון",
+    "image_id": "IMG-030"
   },
   {
     "id": "pakal-31",
@@ -576,7 +606,7 @@
     "resource": "מים",
     "number": 1,
     "title": "הספינה הטרופה \"נץ\"",
-    "image_url": "/assets/pakal-cards/deck-2-מים-01.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-01.webp",
     "region": "חוף הכרמל",
     "routeType": "קווי",
     "distance": "9.5 ק\"מ",
@@ -586,7 +616,8 @@
     "description": "שביל הים מחוף נווה ים לנחשולים עובר ליד שרידי הספינה נץ.",
     "tip": "לבדוק מצב הים ושפכי הנחלים; לא לטפס על שרידי הספינה.",
     "source": "https://israelseatrail.org.il/segments/מחוף-נווה-ים-לחוף-נחשולים/",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-061"
   },
   {
     "id": "pakal-32",
@@ -595,7 +626,7 @@
     "resource": "מים",
     "number": 2,
     "title": "הגינה של יהל",
-    "image_url": "/assets/pakal-cards/deck-2-מים-02.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-02.webp",
     "region": "קיבוץ יהל, ערבה דרומית",
     "routeType": "סיור קצר בקיבוץ",
     "distance": "לא נקבע מסלול מדוד",
@@ -605,7 +636,8 @@
     "description": "בקיבוץ יהל יש גנים ומדשאות במתחם האירוח, לצד שבילי טיול במדבר.",
     "tip": "לא נמצא אתר מזוהה בשם המדויק הגינה של יהל; יש לאמת את שם היעד והגישה.",
     "source": "https://yahel-tour.co.il/?page_id=24",
-    "verification": "זיהוי לא ודאי; אין מסלול מאומת בשם זה"
+    "verification": "זיהוי לא ודאי; אין מסלול מאומת בשם זה",
+    "image_id": "IMG-062"
   },
   {
     "id": "pakal-33",
@@ -614,7 +646,7 @@
     "resource": "מים",
     "number": 3,
     "title": "הר הקפיצה",
-    "image_url": "/assets/pakal-cards/deck-2-מים-03.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-03.webp",
     "region": "נצרת, גליל תחתון",
     "routeType": "קווי",
     "distance": "5 ק\"מ",
@@ -624,7 +656,8 @@
     "description": "שביל הבשורה יורד מהר הקפיצה אל בקעת כסולות, עם תצפיות לעמק יזרעאל ולהר תבור.",
     "tip": "זהו שביל קווי; תכננו חזרה או איסוף, והישארו רחוקים משפת המצוק.",
     "source": "https://www.kkl.org.il/travel/trips/228/",
-    "verification": "חלופה מוגדרת: שביל הבשורה מהר הקפיצה"
+    "verification": "חלופה מוגדרת: שביל הבשורה מהר הקפיצה",
+    "image_id": "IMG-063"
   },
   {
     "id": "pakal-34",
@@ -633,7 +666,7 @@
     "resource": "מים",
     "number": 4,
     "title": "נחל הרדוף",
-    "image_url": "/assets/pakal-cards/deck-2-מים-04.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-04.webp",
     "region": "דרום מדבר יהודה",
     "routeType": "מעגלי",
     "distance": "16.5 ק\"מ",
@@ -643,7 +676,27 @@
     "description": "מעלה צאלים, נחל הרדוף, מעלה נמר ונחל צאלים משלבים גבים ומצוקים.",
     "tip": "מסלול יום ארוך למיטיבי לכת; סכנת שיטפונות ועומס חום.",
     "source": "https://tiulim.education.gov.il/trips-katalog/maale-tzeelim-nahal-harduf/",
-    "verification": "מסלול רשמי במשרד החינוך"
+    "verification": "מסלול רשמי במשרד החינוך",
+    "image_id": "IMG-064"
+  },
+  {
+    "id": "pakal-35",
+    "title": "מעיין ליפתא",
+    "resource": "מים",
+    "deck": 2,
+    "number": 5,
+    "region": "ירושלים",
+    "routeType": "",
+    "distance": "",
+    "difficulty": "",
+    "season": "",
+    "family": "",
+    "description": "",
+    "tip": "",
+    "source": "",
+    "verification": "מידע מחקרי חסר; יש להשלים לפני פרסום",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-05.webp",
+    "image_id": "IMG-065"
   },
   {
     "id": "pakal-36",
@@ -652,7 +705,7 @@
     "resource": "מים",
     "number": 6,
     "title": "מוחרקה",
-    "image_url": "/assets/pakal-cards/deck-2-מים-06.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-06.webp",
     "region": "דרום הכרמל",
     "routeType": "מעגלי",
     "distance": "2.5 ק\"מ",
@@ -662,7 +715,8 @@
     "description": "שביל המערות ביער קרן הכרמל משלב מערות קבורה ותצפית לכיוון המוחרקה.",
     "tip": "יש עלייה קצרה ותלולה; הביקור במנזר המוחרקה אינו כלול בהכרח.",
     "source": "https://www.kkl.org.il/travel/trips/2910/",
-    "verification": "חלופה סמוכה: שביל המערות"
+    "verification": "חלופה סמוכה: שביל המערות",
+    "image_id": "IMG-066"
   },
   {
     "id": "pakal-37",
@@ -671,7 +725,7 @@
     "resource": "מים",
     "number": 7,
     "title": "נחל מכמש",
-    "image_url": "/assets/pakal-cards/deck-2-מים-07.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-07.webp",
     "region": "חבל בנימין, נחל מכמש",
     "routeType": "קווי",
     "distance": "10.1 ק\"מ",
@@ -681,7 +735,8 @@
     "description": "מסלול מגבע בנימין לאורך נחל מכמש אל מפגש נחל פרת ועין מבוע.",
     "tip": "דיווחים על זיהום מי הנחל; לא להיכנס למים. חלק מהתוואי אינו מסומן, בדקו מצב ביטחוני.",
     "source": "https://www.nakeb.co.il/hike/127",
-    "verification": "חלופה מוגדרת: מאדם לעין מבוע"
+    "verification": "חלופה מוגדרת: מאדם לעין מבוע",
+    "image_id": "IMG-067"
   },
   {
     "id": "pakal-38",
@@ -690,7 +745,7 @@
     "resource": "מים",
     "number": 8,
     "title": "מצפה אורית",
-    "image_url": "/assets/pakal-cards/deck-2-מים-08.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-08.webp",
     "region": "כביש אלון, צפון מדבר יהודה",
     "routeType": "תצפית",
     "distance": "הליכה קצרה מהרכב",
@@ -700,7 +755,8 @@
     "description": "מצפה אורית צופה אל נחל פרת, כביש אלון ונופי ספר המדבר.",
     "tip": "הישארו במתחם התצפית והיזהרו משפת מדרון ומכלי רכב בכביש.",
     "source": "https://www.tiuli.com/points-of-interest/386/%D7%9E%D7%A6%D7%A4%D7%94-%D7%90%D7%95%D7%A8%D7%99%D7%AA",
-    "verification": "נקודת תצפית, לא מסלול הליכה ארוך"
+    "verification": "נקודת תצפית, לא מסלול הליכה ארוך",
+    "image_id": "IMG-068"
   },
   {
     "id": "pakal-39",
@@ -709,7 +765,7 @@
     "resource": "מים",
     "number": 9,
     "title": "מפל סער",
-    "image_url": "/assets/pakal-cards/deck-2-מים-09.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-09.webp",
     "region": "צפון רמת הגולן",
     "routeType": "קווי",
     "distance": "1.5 ק\"מ",
@@ -719,7 +775,8 @@
     "description": "נחל סער מוביל בין מפלונים, חורש ומפל סער הזורם בעיקר לאחר גשם.",
     "tip": "בדקו זרימה ובוץ; הכניסה לבריכה שמתחת למפל מסוכנת ואסורה.",
     "source": "https://www.parks.org.il/trip/saar/",
-    "verification": "מסלול רשות הטבע והגנים"
+    "verification": "מסלול רשות הטבע והגנים",
+    "image_id": "IMG-069"
   },
   {
     "id": "pakal-40",
@@ -728,7 +785,7 @@
     "resource": "מים",
     "number": 10,
     "title": "מצפה השלום",
-    "image_url": "/assets/pakal-cards/deck-2-מים-10.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מורל-10.webp",
     "region": "דרום רמת הגולן",
     "routeType": "מעגלי",
     "distance": "1.5 ק\"מ",
@@ -738,7 +795,8 @@
     "description": "שביל הבוסתנים יוצא ממצפה השלום לתצפיות כנרת, בוסתנים ותיקים ומעיינות קטנים.",
     "tip": "הירידה לשביל כוללת מדרגות; בחרו בתצפית הנגישה אם מגיעים עם עגלה.",
     "source": "https://www.parks.org.il/trip/bustanim/",
-    "verification": "מסלול שביל הבוסתנים"
+    "verification": "מסלול שביל הבוסתנים",
+    "image_id": "IMG-070"
   },
   {
     "id": "pakal-41",
@@ -747,7 +805,7 @@
     "resource": "זמן",
     "number": 1,
     "title": "נחל אוג",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-01.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-01.webp",
     "region": "צפון ים המלח",
     "routeType": "מעגלי",
     "distance": "3 ק\"מ",
@@ -757,7 +815,8 @@
     "description": "קניון מדברי ובו סולמות ויתדות לאורך מפלים יבשים.",
     "tip": "בדקו תחזית שיטפונות לפני היציאה, השגיחו על ילדים בסולמות והימנעו מהמסלול אחרי גשם.",
     "source": "https://www.tiuli.com/tracks/237/-7",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-031"
   },
   {
     "id": "pakal-42",
@@ -766,7 +825,7 @@
     "resource": "זמן",
     "number": 2,
     "title": "נחל יגור",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-02.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-02.webp",
     "region": "כרמל",
     "routeType": "קווי",
     "distance": "",
@@ -776,7 +835,8 @@
     "description": "ערוץ תלול במזרח הכרמל, עם מפלוני סלע וירידה מעוספיא לקיבוץ יגור.",
     "tip": "המסלול תלול וטכני, דורש נעליים טובות והקפצת רכבים; לא נכנסים בזמן גשם או אחריו.",
     "source": "https://www.tiuli.com/tracks/151/נחל-יגור",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-032"
   },
   {
     "id": "pakal-43",
@@ -785,7 +845,7 @@
     "resource": "זמן",
     "number": 3,
     "title": "נחל תבור",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-03.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-03.webp",
     "region": "גליל תחתון",
     "routeType": "מעגלי",
     "distance": "7 ק\"מ",
@@ -795,7 +855,8 @@
     "description": "קניון הבזלת, פריחת תורמוסים ונוף גבעות מעל אפיק נחל תבור.",
     "tip": "בואו בעונת התורמוסים, הימנעו מימי בוץ וחום, ושמרו כוחות לעלייה בסיום המסלול.",
     "source": "https://www.tiuli.com/tracks/118/-30",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-033"
   },
   {
     "id": "pakal-44",
@@ -804,7 +865,7 @@
     "resource": "זמן",
     "number": 4,
     "title": "ניצנה",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-04.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-04.webp",
     "region": "פתחת ניצנה, מערב הנגב",
     "routeType": "סיור אתרים עם הליכות קצרות",
     "distance": "כ-1 ק\"מ בחמוקי ניצנה",
@@ -814,7 +875,8 @@
     "description": "טיול בין תל ניצנה וחמוקי הקירטון הלבנים עם עתיקות ותצפיות מדבר.",
     "tip": "האזור קרוב לגבול ולשטחי אש; יש לבדוק הגבלות ולהישאר באתרים המותרים.",
     "source": "https://www.teva.org.il/tracks/14969",
-    "verification": "חלופה: סיור בפתחת ניצנה"
+    "verification": "חלופה: סיור בפתחת ניצנה",
+    "image_id": "IMG-034"
   },
   {
     "id": "pakal-45",
@@ -823,7 +885,7 @@
     "resource": "זמן",
     "number": 5,
     "title": "נחל ייט\"ב",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-05.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-05.webp",
     "region": "מזרח השומרון ובקעת הירדן",
     "routeType": "קווי",
     "distance": "8 ק\"מ",
@@ -833,7 +895,8 @@
     "description": "נחל ייטב עליון יורד מכוכב השחר לעין עוג׳א, דרך קניון ומפלים יבשים.",
     "tip": "נדרש תכנון איסוף; מפלים מצריכים ציוד מתאים ולעתים חבל, בדקו תנאי ביטחון.",
     "source": "https://www.parks.org.il/trip/uja-2/",
-    "verification": "חלופה מוגדרת: נחל ייטב עליון"
+    "verification": "חלופה מוגדרת: נחל ייטב עליון",
+    "image_id": "IMG-035"
   },
   {
     "id": "pakal-46",
@@ -842,7 +905,7 @@
     "resource": "זמן",
     "number": 6,
     "title": "עין ירקעם",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-06.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-06.webp",
     "region": "נגב צפוני",
     "routeType": "קווי (הלוך ושוב)",
     "distance": "3 ק\"מ",
@@ -852,7 +915,8 @@
     "description": "מסלול בנחל חתירה אל גב מים ומדרגות חצובות בסלע.",
     "tip": "הגב עשוי להיות עמוק אחרי גשמים; השגיחו על הילדים ואל תגיעו בשרב או בשיטפונות.",
     "source": "https://www.parks.org.il/trip/ein-yorqeam/",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-036"
   },
   {
     "id": "pakal-47",
@@ -861,7 +925,7 @@
     "resource": "זמן",
     "number": 7,
     "title": "עין מודע",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-07.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-07.webp",
     "region": "עמק המעיינות, למרגלות הגלבוע",
     "routeType": "אתר לביקור",
     "distance": "לא נקבע מסלול הליכה",
@@ -871,7 +935,8 @@
     "description": "עין מודע הוא אחד המעיינות בפארק המעיינות, עם בריכה טבעית ושבילי גישה.",
     "tip": "הבריכה עמוקה בחלקה; השגיחו על ילדים ובדקו מראש אפשרויות הגעה בפארק.",
     "source": "https://www.parks.org.il/trip/park-hamaayanot-the-wet-path/",
-    "verification": "מקור רשמי לאתר; מרחק גישה תלוי נקודת מוצא"
+    "verification": "מקור רשמי לאתר; מרחק גישה תלוי נקודת מוצא",
+    "image_id": "IMG-037"
   },
   {
     "id": "pakal-48",
@@ -880,7 +945,7 @@
     "resource": "זמן",
     "number": 8,
     "title": "עתיקות לכיש",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-08.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-08.webp",
     "region": "שפלת יהודה",
     "routeType": "קווי, אפשרות למעגלי",
     "distance": "1 ק\"מ (מעגלי 2 ק\"מ)",
@@ -890,7 +955,8 @@
     "description": "גן לאומי תל לכיש משמר שרידי עיר מקראית, שער עתיק, חצר ארמון ותצפית.",
     "tip": "הירידה לבאר ולבוסתן תלולה; משפחות עם קטנים יכולות לחזור מנקודת התצפית.",
     "source": "https://www.parks.org.il/trip/lacish/",
-    "verification": "מקור רשמי; שתי חלופות באורכים שונים"
+    "verification": "מקור רשמי; שתי חלופות באורכים שונים",
+    "image_id": "IMG-038"
   },
   {
     "id": "pakal-49",
@@ -899,7 +965,7 @@
     "resource": "זמן",
     "number": 9,
     "title": "גב שונדי",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-09.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-09.webp",
     "region": "גליל עליון, נחל דישון",
     "routeType": "הלוך ושוב",
     "distance": "3.8 ק\"מ",
@@ -909,7 +975,8 @@
     "description": "גב שונדי הוא רצף בריכות בנחל דישון, בהגעה מאזור גשר עלמה.",
     "tip": "הבריכות עמוקות בחלקן; הימנעו מהגעה בעת שיטפון ומרחצה ללא השגחה.",
     "source": "https://www.ynet.co.il/articles/0,7340,L-6106872,00.html",
-    "verification": "הלוך וחזור מגשר עלמה"
+    "verification": "הלוך וחזור מגשר עלמה",
+    "image_id": "IMG-039"
   },
   {
     "id": "pakal-50",
@@ -918,7 +985,7 @@
     "resource": "זמן",
     "number": 10,
     "title": "נחל תלכיד",
-    "image_url": "/assets/pakal-cards/deck-1-זמן-10.webp",
+    "image_url": "/assets/pakal-cards/deck-1-מים-10.webp",
     "region": "מזרח השומרון, בקעת הירדן",
     "routeType": "מעגלי",
     "distance": "3 ק\"מ",
@@ -928,7 +995,8 @@
     "description": "מסלול פיראן ותלכיד כולל קניונים תלולים, יתדות, מצוקים ותצפיות לבקעת הירדן.",
     "tip": "בדקו את מצב המסלול והיתדות; אל תיכנסו לאחר גשם או בסכנת שיטפון.",
     "source": "https://www.parks.org.il/trip/talkid/",
-    "verification": "חלופה מוגדרת: נחל פיראן ונחל תלכיד"
+    "verification": "חלופה מוגדרת: נחל פיראן ונחל תלכיד",
+    "image_id": "IMG-040"
   },
   {
     "id": "pakal-51",
@@ -937,7 +1005,7 @@
     "resource": "זמן",
     "number": 1,
     "title": "אגם המחצבה",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-01.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-01.webp",
     "region": "מכתש רמון",
     "routeType": "הלוך ושוב",
     "distance": "כ-50 מטר",
@@ -947,7 +1015,8 @@
     "description": "אגם מחצבת אבן-רוח-מים נוצר ממי גשמים במחצבה ישנה במכתש רמון.",
     "tip": "אין להיכנס למים ללא בדיקת בטיחות עדכנית; מצוקים וקרקע לא יציבה.",
     "source": "https://www.maslulim-israel.co.il/tracks/%d7%90%d7%92%d7%9d-%d7%9e%d7%97%d7%a6%d7%91%d7%aa-%d7%90%d7%91%d7%9f-%d7%a8%d7%95%d7%97-%d7%9e%d7%99%d7%9d/",
-    "verification": "הנחה: אגם מחצבת אבן-רוח-מים, יש מחצבות אחרות בשם דומה"
+    "verification": "הנחה: אגם מחצבת אבן-רוח-מים, יש מחצבות אחרות בשם דומה",
+    "image_id": "IMG-071"
   },
   {
     "id": "pakal-52",
@@ -956,7 +1025,7 @@
     "resource": "זמן",
     "number": 2,
     "title": "גשר הטרוורטין",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-02.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-02.webp",
     "region": "נחל צלמון תחתון, גליל תחתון",
     "routeType": "הלוך ושוב",
     "distance": "כ-5 ק\"מ מגינוסר",
@@ -966,7 +1035,8 @@
     "description": "גשר הטרוורטין הוא אמת מים עתיקה מעל בריכה בנחל צלמון תחתון.",
     "tip": "הגשר חסום למעבר עקב עבודות; אין לחצותו. ייתכנו שערים סגורים בדרך.",
     "source": "https://www.tiuli.com/points-of-interest/1892/-56",
-    "verification": "חלופת הליכה מגינוסר, 2.5 ק\"מ לכל כיוון"
+    "verification": "חלופת הליכה מגינוסר, 2.5 ק\"מ לכל כיוון",
+    "image_id": "IMG-072"
   },
   {
     "id": "pakal-53",
@@ -975,7 +1045,7 @@
     "resource": "זמן",
     "number": 3,
     "title": "נחל דימונה",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-03.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-03.webp",
     "region": "מזרח דימונה, צפון הנגב",
     "routeType": "מעגלי",
     "distance": "כ-4 ק\"מ",
@@ -985,7 +1055,8 @@
     "description": "שביל נחל דימונה מציע מצוקים, מערות ופריחת נרקיסים בחורף.",
     "tip": "אין לצאת בגשם או כשיש סכנת שיטפונות; היזהרו בירידות הסלעיות.",
     "source": "https://www.tiuli.com/points-of-interest/693/%D7%A0%D7%97%D7%9C-%D7%93%D7%99%D7%9E%D7%95%D7%A0%D7%94",
-    "verification": "מסלול מעגלי כחול-אדום"
+    "verification": "מסלול מעגלי כחול-אדום",
+    "image_id": "IMG-073"
   },
   {
     "id": "pakal-54",
@@ -994,7 +1065,7 @@
     "resource": "זמן",
     "number": 4,
     "title": "נחל הבשור",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-04.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-04.webp",
     "region": "נגב מערבי",
     "routeType": "מסלול נסיעה עם עצירות",
     "distance": "18 ק\"מ (ברכב)",
@@ -1004,26 +1075,8 @@
     "description": "דרך הבשור עוברת לצד נחל הבשור, מאגרים, מצפורים וגשר חבלים תלוי.",
     "tip": "האורך הוא של נסיעה ולא הליכה; בדקו מצב דרכי עפר והגבלות גישה.",
     "source": "https://www.kkl.org.il/travel/trips/2957/",
-    "verification": "מסלול נסיעה; לא אורך הליכה"
-  },
-  {
-    "id": "pakal-55",
-    "serial": "PK-2-T-05",
-    "deck": 2,
-    "resource": "זמן",
-    "number": 5,
-    "title": "נחל צאלים",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-05.webp",
-    "region": "דרום מדבר יהודה",
-    "routeType": "מעגלי",
-    "distance": "10 ק\"מ",
-    "difficulty": "קשה",
-    "season": "סתיו-חורף-אביב",
-    "family": "לא לילדים קטנים",
-    "description": "נחל צאלים תחתי מציע מעוקים, מעיינות, גבי מים וקניון מדברי עמוק.",
-    "tip": "למיטיבי לכת בלבד; בחרו מעקפים מסומנים ואל תיכנסו בעת חשש לשיטפונות.",
-    "source": "https://www.parks.org.il/trip/lower-zeelim-stream/",
-    "verification": "חלופה מוגדרת: נחל צאלים תחתי"
+    "verification": "מסלול נסיעה; לא אורך הליכה",
+    "image_id": "IMG-074"
   },
   {
     "id": "pakal-56",
@@ -1032,7 +1085,7 @@
     "resource": "זמן",
     "number": 6,
     "title": "נחל קומראן",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-06.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-06.webp",
     "region": "צפון ים המלח",
     "routeType": "אתר לביקור; לא נחל קומראן",
     "distance": "0.5 ק\"מ",
@@ -1042,7 +1095,8 @@
     "description": "ביקור בגן לאומי קומראן, שרידי היישוב העתיק ותצפית לעבר נחל קומראן.",
     "tip": "זהו מסלול האתר הנגיש, לא הליכה בקניון נחל קומראן; אין להחליף ביניהם.",
     "source": "https://www.parks.org.il/trip/kumeran/",
-    "verification": "חלופה בטוחה באתר; אינה מסלול נחל קומראן"
+    "verification": "חלופה בטוחה באתר; אינה מסלול נחל קומראן",
+    "image_id": "IMG-075"
   },
   {
     "id": "pakal-57",
@@ -1051,7 +1105,7 @@
     "resource": "זמן",
     "number": 7,
     "title": "עין איוב",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-07.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-07.webp",
     "region": "צפון הכנרת",
     "routeType": "קווי",
     "distance": "2 ק\"מ לכל כיוון",
@@ -1061,7 +1115,8 @@
     "description": "שביל סובב כנרת מחוף כפר נחום אל עין איוב והמפל הנסתר.",
     "tip": "חוף כפר נחום אינו מוכרז לרחצה; היזהרו ממפלס משתנה וסלעים חלקלקים.",
     "source": "https://www.parksstg2.com/trip/nachum-ayub/",
-    "verification": "חלופה: חוף כפר נחום לעין איוב"
+    "verification": "חלופה: חוף כפר נחום לעין איוב",
+    "image_id": "IMG-076"
   },
   {
     "id": "pakal-58",
@@ -1070,7 +1125,7 @@
     "resource": "זמן",
     "number": 8,
     "title": "סכר אלומות",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-08.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-08.webp",
     "region": "עמק הירדן",
     "routeType": "הלוך ושוב",
     "distance": "2 ק\"מ",
@@ -1080,7 +1135,8 @@
     "description": "טיילת מורד הירדן מובילה מאזור הירדנית אל סכר אלומות החדש.",
     "tip": "דרומית לסכר איכות המים ירודה ואינה מתאימה לרחצה; אין מציל.",
     "source": "https://www.tiuli.com/points-of-interest/868/-8",
-    "verification": "1 ק\"מ לכל כיוון"
+    "verification": "1 ק\"מ לכל כיוון",
+    "image_id": "IMG-077"
   },
   {
     "id": "pakal-59",
@@ -1089,7 +1145,7 @@
     "resource": "זמן",
     "number": 9,
     "title": "עין פית",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-09.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-09.webp",
     "region": "צפון רמת הגולן",
     "routeType": "ביקור קצר",
     "distance": "עד 2 ק\"מ הלוך ושוב מכביש 99",
@@ -1099,7 +1155,8 @@
     "description": "עין פית הוא מעיין במבנה מקומר לצד שרידי כפר ובוסתנים.",
     "tip": "שולי שטח אימונים; בדקו הרשאות גישה. אין לגעת בחפצים חשודים או להיכנס למבנים רעועים.",
     "source": "https://kineret.org.il/trips/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C-%D7%98%D7%99%D7%95%D7%9C-%D7%A2%D7%99%D7%9F-%D7%A4%D7%99%D7%AA/",
-    "verification": "המרחק תלוי בחניה"
+    "verification": "המרחק תלוי בחניה",
+    "image_id": "IMG-078"
   },
   {
     "id": "pakal-60",
@@ -1108,7 +1165,7 @@
     "resource": "זמן",
     "number": 10,
     "title": "הגן היפני",
-    "image_url": "/assets/pakal-cards/deck-2-זמן-10.webp",
+    "image_url": "/assets/pakal-cards/deck-2-מים-10.webp",
     "region": "עמק חרוד, קיבוץ חפציבה",
     "routeType": "ביקור בגן",
     "distance": "פחות מ-1 ק\"מ",
@@ -1118,7 +1175,8 @@
     "description": "גן יפני מסורתי ובו בריכות נוי, גשרים, פסלים וצמחייה בקיבוץ חפציבה.",
     "tip": "הגן נמצא בשטח פרטי; יש לברר עם הקיבוץ אם נדרש תיאום ואם פתוח.",
     "source": "https://familytrips.co.il/%D7%94%D7%92%D7%9F-%D7%94%D7%99%D7%A4%D7%A0%D7%99-%D7%91%D7%97%D7%A4%D7%A6%D7%99%D7%91%D7%94/",
-    "verification": "מקורות חלוקים לגבי נגישות ופתיחה"
+    "verification": "מקורות חלוקים לגבי נגישות ופתיחה",
+    "image_id": "IMG-079"
   },
   {
     "id": "pakal-61",
@@ -1127,7 +1185,7 @@
     "resource": "מורל",
     "number": 1,
     "title": "חרבת צונם",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-01.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-01.webp",
     "region": "גליל מערבי, ליד אבן מנחם",
     "routeType": "ביקור קצר",
     "distance": "פחות מ-1 ק\"מ",
@@ -1137,7 +1195,8 @@
     "description": "ריכוז שרידי מבנים וקשתות ביזנטיות בחורש, המכונה העיר האבודה.",
     "tip": "דיווח מספטמבר 2026 על סגירת גישה בידי צה\"ל; אין להגיע ללא אישור עדכני. בורות פתוחים.",
     "source": "https://ods.co.il/tsunam",
-    "verification": "דווחה סגירת גישה; לא המלצה לכניסה"
+    "verification": "דווחה סגירת גישה; לא המלצה לכניסה",
+    "image_id": "IMG-011"
   },
   {
     "id": "pakal-62",
@@ -1146,7 +1205,7 @@
     "resource": "מורל",
     "number": 2,
     "title": "העין הכחולה",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-02.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-02.webp",
     "region": "גוש חלב, גליל עליון",
     "routeType": "הלוך ושוב",
     "distance": "כ-600 מטר",
@@ -1156,7 +1215,8 @@
     "description": "העין הכחולה היא בריכת מים טבעית מעל נחל חלב, בין גבעות ירוקות.",
     "tip": "הגישה בדרך עפר משובשת וירידה תלולה; מים עמוקים, אין מציל.",
     "source": "https://www.maslulim-israel.co.il/tracks/%D7%94%D7%A2%D7%99%D7%9F-%D7%94%D7%9B%D7%97%D7%95%D7%9C%D7%94-%D7%A9%D7%9C-%D7%92%D7%95%D7%A9-%D7%97%D7%9C%D7%91/",
-    "verification": "300 מטר לכל כיוון מהחניה הקרובה"
+    "verification": "300 מטר לכל כיוון מהחניה הקרובה",
+    "image_id": "IMG-012"
   },
   {
     "id": "pakal-63",
@@ -1165,7 +1225,7 @@
     "resource": "מורל",
     "number": 3,
     "title": "סכר כפר בלום",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-03.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-03.webp",
     "region": "כפר בלום, עמק החולה",
     "routeType": "ביקור קצר",
     "distance": "לא נקבע אורך הליכה מדוד",
@@ -1175,7 +1235,8 @@
     "description": "סכר כפר בלום ומתקן ההטיה של הירדן ההיסטורי יוצרים מפל ותצפית על זרימת הירדן.",
     "tip": "זרם חזק ומסוכן לרחצה; ייתכנו שערים סגורים בקיבוץ ויש לבדוק גישה.",
     "source": "https://familytrips.co.il/%d7%a1%d7%9b%d7%a8-%d7%9b%d7%a4%d7%a8-%d7%91%d7%9c%d7%95%d7%9d-%d7%95%d7%94%d7%99%d7%a8%d7%93%d7%9f-%d7%94%d7%94%d7%99%d7%a1%d7%98%d7%95%d7%a8%d7%99/",
-    "verification": "אתר ביקור ולא מסלול הליכה מוגדר"
+    "verification": "אתר ביקור ולא מסלול הליכה מוגדר",
+    "image_id": "IMG-013"
   },
   {
     "id": "pakal-64",
@@ -1184,7 +1245,7 @@
     "resource": "מורל",
     "number": 4,
     "title": "עין שוקו",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-04.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-04.webp",
     "region": "דרום רמת הגולן, מבוא חמה",
     "routeType": "הלוך ושוב",
     "distance": "כ-1 ק\"מ לכל כיוון",
@@ -1194,7 +1255,8 @@
     "description": "עין שוקו הוא מעיין ובריכה קטנה על מצוקי האון, מול נוף הכנרת.",
     "tip": "הדרך חשופה ותלולה בחזרה; בדקו מצב שביל והיזהרו משפת המצוק.",
     "source": "https://mhg.rgl.org.il/%D7%A2%D7%99%D7%9F-%D7%A9%D7%95%D7%A7%D7%95/",
-    "verification": "מרחק תלוי בנקודת חניה"
+    "verification": "מרחק תלוי בנקודת חניה",
+    "image_id": "IMG-014"
   },
   {
     "id": "pakal-65",
@@ -1203,7 +1265,7 @@
     "resource": "מורל",
     "number": 5,
     "title": " נחל אמיר",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-05.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-05.webp",
     "region": "הרי אילת",
     "routeType": "קווי",
     "distance": "4.5-5 ק\"מ",
@@ -1213,7 +1275,8 @@
     "description": "נחל אמיר עובר בסלעי חול צבעוניים, ליד מכרות עתיקים ותצפיות להר אמיר.",
     "tip": "תכננו רכב איסוף; המסלול חשוף וכולל דרגיות וירידות סלעיות.",
     "source": "https://inature.info/wiki/%D7%A0%D7%97%D7%9C_%D7%90%D7%9E%D7%99%D7%A8",
-    "verification": "מסלול קווי; משרד החינוך מציג חלופה של 5 ק\"מ"
+    "verification": "מסלול קווי; משרד החינוך מציג חלופה של 5 ק\"מ",
+    "image_id": "IMG-015"
   },
   {
     "id": "pakal-66",
@@ -1222,7 +1285,7 @@
     "resource": "מורל",
     "number": 6,
     "title": "עמודי עמרם",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-06.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-06.webp",
     "region": "הרי אילת",
     "routeType": "קווי (הלוך ושוב)",
     "distance": "1 ק\"מ",
@@ -1232,7 +1295,8 @@
     "description": "הליכה קצרה לעמודי אבן חול צבעוניים וגבוהים בבקעת עמרם.",
     "tip": "הגיעו בשעות קרירות, קחו מים גם להליכה קצרה, והימנעו מטיפוס על אבן החול השבירה.",
     "source": "https://www.parks.org.il/trip/ammerm-columns/",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-016"
   },
   {
     "id": "pakal-67",
@@ -1241,7 +1305,7 @@
     "resource": "מורל",
     "number": 7,
     "title": "זקוף תלול",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-07.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-07.webp",
     "region": "רכס חתירה, בקעת צין",
     "routeType": "מסלול ארוך בצורת פלצור",
     "distance": "18.5 ק\"מ",
@@ -1251,7 +1315,8 @@
     "description": "נחלי זקוף ותלול כוללים מצלעות תלולות, דרגיות ותצפיות לבקעת צין.",
     "tip": "שטח אש מחייב תיאום צבאי; מסלול ארוך ומאתגר מאוד, לא למשפחות.",
     "source": "https://inature.info/wiki/%D7%A0%D7%97%D7%9C_%D7%96%D7%A7%D7%95%D7%A3_%D7%95%D7%A0%D7%97%D7%9C_%D7%AA%D7%9C%D7%95%D7%9C",
-    "verification": "מסלול מלא מחניון חוד עקב"
+    "verification": "מסלול מלא מחניון חוד עקב",
+    "image_id": "IMG-017"
   },
   {
     "id": "pakal-68",
@@ -1260,7 +1325,7 @@
     "resource": "מורל",
     "number": 8,
     "title": "פטריות ים המלח",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-08.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-08.webp",
     "region": "דרום ים המלח, עין בוקק",
     "routeType": "תצפית מהחוף",
     "distance": "לא נקבע מסלול הליכה מאושר",
@@ -1270,7 +1335,8 @@
     "description": "תצורות מלח דמויות פטריות בקרבת רצועת חוף עין בוקק.",
     "tip": "האתר בתחום עבודות שאינו פתוח לקהל; אין להיכנס לשטח סגור או למים שם.",
     "source": "https://www.tiuli.com/points-of-interest/702/%D7%A4%D7%98%D7%A8%D7%99%D7%95%D7%AA-%D7%94%D7%9E%D7%9C%D7%97-%D7%91%D7%99%D7%9D-%D7%94%D7%9E%D7%9C%D7%97",
-    "verification": "אתר סגור, תצפית מרחוק בלבד"
+    "verification": "אתר סגור, תצפית מרחוק בלבד",
+    "image_id": "IMG-018"
   },
   {
     "id": "pakal-69",
@@ -1279,7 +1345,7 @@
     "resource": "מורל",
     "number": 9,
     "title": "מערת קשת",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-09.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-09.webp",
     "region": "גליל מערבי",
     "routeType": "אתר לביקור",
     "distance": "",
@@ -1289,7 +1355,8 @@
     "description": "קשת סלע מרשימה ומצפורי נוף בפארק אדמית, עם שביל גישה נגיש.",
     "tip": "השביל הנגיש מתאים למשפחות, אך סמוך לשפת המצוק חשוב להשגיח היטב על ילדים קטנים.",
     "source": "https://www.kkl.org.il/travel/trips/128/",
-    "verification": "נבדק מול מקור מסלול מוגדר"
+    "verification": "נבדק מול מקור מסלול מוגדר",
+    "image_id": "IMG-019"
   },
   {
     "id": "pakal-70",
@@ -1298,7 +1365,7 @@
     "resource": "מורל",
     "number": 10,
     "title": "נחל ורדית",
-    "image_url": "/assets/pakal-cards/deck-1-מורל-10.webp",
+    "image_url": "/assets/pakal-cards/deck-1-זמן-10.webp",
     "region": "ערבה תיכונה, נחל עשוש",
     "routeType": "מסלול 4X4 וביקור בקניון",
     "distance": "30 ק\"מ (ברכב)",
@@ -1308,7 +1375,8 @@
     "description": "מסלול רכב שטח בנחל ורדית ונחל ברק, הכולל הליכה בקניונים עם סולמות.",
     "tip": "האורך מתייחס לנסיעת שטח; ודאו רכב מתאים וציוד לירידה בסולמות.",
     "source": "https://www.parks.org.il/trip/barak-and-vardit-streams/",
-    "verification": "חלופה מוגדרת: 4X4 עם ביקור בנחל ורדית"
+    "verification": "חלופה מוגדרת: 4X4 עם ביקור בנחל ורדית",
+    "image_id": "IMG-020"
   },
   {
     "id": "pakal-71",
@@ -1317,7 +1385,7 @@
     "resource": "מורל",
     "number": 1,
     "title": "עין מוקש",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-01.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-01.webp",
     "region": "צפון רמת הגולן, עין זיוון",
     "routeType": "הלוך ושוב",
     "distance": "כ-1.6 ק\"מ",
@@ -1327,7 +1395,8 @@
     "description": "עין מוקש היא בריכת בזלת עגולה ועמוקה, ליד עין זיוון.",
     "tip": "הדרך המותרת עוברת בשטח שפונה ממוקשים; אין לסטות ממנה. המים עמוקים מאוד.",
     "source": "https://mhg.rgl.org.il/%d7%a2%d7%99%d7%9f-%d7%9e%d7%95%d7%a7%d7%a9/",
-    "verification": "מרחק לפי 800 מטר לכל כיוון"
+    "verification": "מרחק לפי 800 מטר לכל כיוון",
+    "image_id": "IMG-051"
   },
   {
     "id": "pakal-72",
@@ -1336,7 +1405,7 @@
     "resource": "מורל",
     "number": 2,
     "title": "עין רשאש",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-02.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-02.webp",
     "region": "מזרח בנימין, נחל רשאש",
     "routeType": "הלוך ושוב",
     "distance": "כ-0.4 ק\"מ",
@@ -1346,7 +1415,8 @@
     "description": "עין רשאש נובע במערה ומזין בריכה מול נוף בקעת הירדן.",
     "tip": "דרך העפר משובשת; בדקו מצב ביטחוני. הבריכה עמוקה ואין מציל.",
     "source": "https://www.maslulim-israel.co.il/tracks/%D7%A2%D7%99%D7%9F-%D7%A8%D7%A9%D7%A9/",
-    "verification": "100-200 מטר לכל כיוון לפי מקור"
+    "verification": "100-200 מטר לכל כיוון לפי מקור",
+    "image_id": "IMG-052"
   },
   {
     "id": "pakal-73",
@@ -1355,7 +1425,7 @@
     "resource": "מורל",
     "number": 3,
     "title": "מאגר רז",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-03.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-03.webp",
     "region": "רמות מנשה, גלעד",
     "routeType": "מעגלי",
     "distance": "1.3-1.8 ק\"מ",
@@ -1365,7 +1435,8 @@
     "description": "שביל התצפית על מאגר רז ומאגר גלעד עובר בין אלוני תבור ופריחה עונתית.",
     "tip": "אין להיכנס למאגרים; בחורף חציית נחל תנינים מסוכנת בעת זרימה חזקה.",
     "source": "https://www.kkl.org.il/travel/trips/tazraz/",
-    "verification": "מסלול רשמי קק\"ל"
+    "verification": "מסלול רשמי קק\"ל",
+    "image_id": "IMG-053"
   },
   {
     "id": "pakal-74",
@@ -1374,7 +1445,7 @@
     "resource": "מורל",
     "number": 4,
     "title": "גן לאומי ברעם",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-04.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-04.webp",
     "region": "גליל עליון",
     "routeType": "מעגלי",
     "distance": "2 ק\"מ",
@@ -1384,7 +1455,8 @@
     "description": "גן לאומי ברעם משלב בית כנסת עתיק, חורש ותצפיות לכיוון הרי מירון.",
     "tip": "בדקו שעות פתיחה ותשלום; הקדישו זמן לשלטי ההסבר ושמרו על העתיקות.",
     "source": "https://www.parks.org.il/trip/baram/",
-    "verification": "מסלול גן לאומי ברעם"
+    "verification": "מסלול גן לאומי ברעם",
+    "image_id": "IMG-054"
   },
   {
     "id": "pakal-75",
@@ -1393,7 +1465,7 @@
     "resource": "מורל",
     "number": 5,
     "title": "נחל שוח",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-05.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-05.webp",
     "region": "מורדות הגולן",
     "routeType": "אין מסלול מורשה בערוץ",
     "distance": "לא רלוונטי",
@@ -1403,7 +1475,8 @@
     "description": "נחל שוח הוא נחל איתן וקניוני, המוגדר כשמורה סגורה למטיילים.",
     "tip": "הטיול בערוץ אסור, אין שביל מסומן ויש בסביבה שדות מוקשים.",
     "source": "https://kineret.org.il/streams/%D7%A0%D7%97%D7%9C-%D7%A9%D7%95%D7%97/",
-    "verification": "אין לפרסם כמסלול פתוח"
+    "verification": "אין לפרסם כמסלול פתוח",
+    "image_id": "IMG-055"
   },
   {
     "id": "pakal-76",
@@ -1412,7 +1485,7 @@
     "resource": "מורל",
     "number": 6,
     "title": "הר גוונים",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-06.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-06.webp",
     "region": "מכתש רמון",
     "routeType": "קווי",
     "distance": "22 ק\"מ",
@@ -1422,7 +1495,8 @@
     "description": "מקטע שביל ישראל ממצפה רמון לנחל גוונים, דרך הר גמל ושן רמון.",
     "tip": "לצאת מוקדם, לתאם איסוף ולהצטייד במים.",
     "source": "https://www.teva.org.il/israel-national-trail/id-3731",
-    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים"
+    "verification": "נבדק מול מקור למסלול מוגדר; יש לבדוק תנאי שטח עדכניים",
+    "image_id": "IMG-056"
   },
   {
     "id": "pakal-77",
@@ -1431,7 +1505,7 @@
     "resource": "מורל",
     "number": 7,
     "title": "עין עמינדב",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-07.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-07.webp",
     "region": "יער עמינדב, הרי ירושלים",
     "routeType": "קווי",
     "distance": "3 ק\"מ",
@@ -1441,7 +1515,8 @@
     "description": "שביל המעיינות מחורבת סעדים בין עיינות עמינדב, עין עוזי ועין תמר.",
     "tip": "דאגו לרכב מאסף; נקבת עין חנדק סגורה עקב סכנת התמוטטות.",
     "source": "https://www.kkl.org.il/travel/trips/132/",
-    "verification": "חלופה: שביל המעיינות ביער עמינדב"
+    "verification": "חלופה: שביל המעיינות ביער עמינדב",
+    "image_id": "IMG-057"
   },
   {
     "id": "pakal-78",
@@ -1450,7 +1525,7 @@
     "resource": "מורל",
     "number": 8,
     "title": "יער אודם",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-08.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-08.webp",
     "region": "צפון רמת הגולן",
     "routeType": "מעגלי",
     "distance": "2 ק\"מ",
@@ -1460,26 +1535,8 @@
     "description": "טיול בין עצי אלון ביער אודם אל הג׳ובה הגדולה, תופעה געשית מרשימה.",
     "tip": "קחו שכבה חמה גם בימים נעימים, הישארו בשביל והימנעו מהתקרבות לשפת הג׳ובה.",
     "source": "https://www.tiuli.com/tracks?dests=18&features=21",
-    "verification": "מידע ממקור מסלולים כללי; יש לאמת מסלול מדויק"
-  },
-  {
-    "id": "pakal-79",
-    "serial": "PK-2-M-09",
-    "deck": 2,
-    "resource": "מורל",
-    "number": 9,
-    "title": "נחל שניר",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-09.webp",
-    "region": "גליל עליון, אצבע הגליל",
-    "routeType": "קווי או מעגלי (לפי חלופה)",
-    "distance": "",
-    "difficulty": "קלה–בינונית",
-    "season": "אביב–סתיו",
-    "family": "כן, בחלופה הקצרה ובהשגחה ליד מים",
-    "description": "שמורת נחל שניר מציעה הליכה ביער גדות לצד מים זורמים, בריכות שכשוך ושבילי חושים.",
-    "tip": "בדקו מראש את המסלול שנבחר, היזהרו מהחלקה ומהזרימה החזקה, והיכנסו למים רק היכן שמותר.",
-    "source": "https://www.parks.org.il/trip/%d7%9e%d7%98%d7%99%d7%99%d7%9c%d7%99%d7%9d-%d7%91%d7%a9%d7%9e%d7%95%d7%a8%d7%aa-%d7%94%d7%98%d7%91%d7%a2-%d7%a0%d7%97%d7%9c-%d7%a9%d7%a0%d7%99%d7%a8-%d7%97%d7%a6%d7%91%d7%90%d7%a0%d7%99/",
-    "verification": "אורך משתנה לפי חלופה (עד 3.5 ק״מ)"
+    "verification": "מידע ממקור מסלולים כללי; יש לאמת מסלול מדויק",
+    "image_id": "IMG-058"
   },
   {
     "id": "pakal-80",
@@ -1488,7 +1545,7 @@
     "resource": "מורל",
     "number": 10,
     "title": "הר שלמה",
-    "image_url": "/assets/pakal-cards/deck-2-מורל-10.webp",
+    "image_url": "/assets/pakal-cards/deck-2-זמן-10.webp",
     "region": "הרי אילת",
     "routeType": "מעגלי; חלופה בנחל שלמה",
     "distance": "4.5 ק\"מ",
@@ -1498,6 +1555,7 @@
     "description": "שביל נחל שלמה עובר בין סלעים צבעוניים ותצפיות אל הר שלמה ומפרץ אילת.",
     "tip": "זהו מסלול נחל שלמה ולא טיפוס לפסגת הר שלמה; אל תבלבלו ביניהם.",
     "source": "https://www.parks.org.il/trip/shlomo/",
-    "verification": "חלופה סמוכה בלבד; לא מסלול לפסגת הר שלמה"
+    "verification": "חלופה סמוכה בלבד; לא מסלול לפסגת הר שלמה",
+    "image_id": "IMG-060"
   }
 ]
