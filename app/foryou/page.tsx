@@ -1,2 +1,5 @@
-import {redirect} from 'next/navigation';
-export default function Page(){redirect('/#purchase');}
+import { redirect } from 'next/navigation';
+
+export default function Page() {
+  redirect('/purchase/private');
+}
