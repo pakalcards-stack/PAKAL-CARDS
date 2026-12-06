@@ -7,11 +7,11 @@ import cardDetails from '@/data/pakal-card-routes.json';
 
 type Route={id:string;card_id:string|null;title:string;description:string;image_url:string;sort_order:number;active:boolean};
 type Card=(typeof cardDetails)[number];
-const catalog:Card[]=cardDetails.map(c=>({...c,image_url:c.image_url.replace(/\.png$/i,'.webp')}));
+const catalog:Card[]=cardDetails.filter(c=>Boolean(c.image_url));
 const byId=new Map(catalog.map(c=>[c.id,c]));
 const byImage=new Map(catalog.map(c=>[c.image_url,c]));
 const resourceTheme:Record<string,string>={'אוכל':'food','מים':'water','זמן':'time','מורל':'morale'};
-const resolveCard=(r:Route)=>r.card_id?byId.get(r.card_id):byImage.get(r.image_url.replace(/\.png$/i,'.webp'));
+const resolveCard=(r:Route)=>r.card_id?byId.get(r.card_id):undefined;
 const examples:Route[]=catalog.slice(0,4).map((c,i)=>({id:c.id,card_id:c.id,title:c.title,description:c.description,image_url:c.image_url,sort_order:i,active:true}));
 export default function RoutesCarousel(){
  const [items,setItems]=useState<Route[]>(examples),[admin,setAdmin]=useState(false),[editing,setEditing]=useState<string|null>(null),[selected,setSelected]=useState<Card|null>(null),[chosenId,setChosenId]=useState(catalog[0]?.id||''),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
