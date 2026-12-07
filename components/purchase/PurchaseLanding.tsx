@@ -30,9 +30,9 @@ export default function PurchaseLanding({ business }: { business: boolean }) {
           <Image src={`${imageBase}/package_front.png`} alt="קופסת המשחק פק״ל" width={650} height={470} className={polish.heroImage} />
         </section>
         <section className={styles.purchaseFeatures}>
-          <div className={styles.purchaseFeature}><h3>🎁 מתנה עם סיפור</h3><p>משחק שמביא את הטיולים אל השולחן.</p></div>
-          <div className={styles.purchaseFeature}><h3>🎴 קלפי מסלול ופעולה</h3><p>נסיכים, מלכות ומשאבים במשחק אחד.</p></div>
-          <div className={styles.purchaseFeature}><h3>💬 קשר ישיר</h3><p>בירור הזמנה והצעת מחיר בוואטסאפ.</p></div>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>🎁 מתנה עם סיפור</h3><p>משחק שמביא את הטיולים אל השולחן.</p></div>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>🎴 קלפי מסלול ופעולה</h3><p>נסיכים, מלכות ומשאבים במשחק אחד.</p></div>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>💬 קשר ישיר</h3><p>בירור הזמנה והצעת מחיר בוואטסאפ.</p></div>
         </section>
         <section className={`${styles.purchaseShowcase} ${polish.showcase}`}>
           <div className={polish.showcaseIntro}>
