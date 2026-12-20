@@ -1,0 +1,5 @@
+.pakalRouteFacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0;padding:14px 10px;border:1px solid #b9a78b;border-radius:12px;background:#fff8ed;color:#352b20}
+.pakalRouteFact{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;font:400 13px/1.35 Arial,'Noto Sans Hebrew',sans-serif;overflow-wrap:anywhere}
+.pakalRouteFactIcon{width:34px;height:34px;object-fit:contain}
+.pakalRouteFact strong{font-size:14px}.pakalRouteFact span{color:#625d55}
+@media(max-width:480px){.pakalRouteFacts{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px}.pakalRouteFact{font-size:12px}}
