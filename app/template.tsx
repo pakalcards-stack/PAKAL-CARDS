@@ -5,7 +5,7 @@ import DesktopHeroOverride from '@/components/DesktopHeroOverride';
 import '@/components/DesktopIsland.css';
 
 export default function Template({children}:{children:ReactNode}){
- const links=[['/terms','תקנון האתר'],['/privacy','מדיניות פרטיות'],['/accessibility','הצהרת נגישות']];
+ const links=[['/terms','תקנון האתר'],['/privacy','מדיניות פרטיות'],['/cookies','מדיניות Cookies'],['/shipping-returns','רכישות, משלוחים והחזרות'],['/accessibility','הצהרת נגישות']];
  return <>
   <DesktopIsland/>
   <DesktopHeroOverride/>
