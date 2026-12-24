@@ -1,0 +1,1117 @@
+PAKAL CARDS | MASTER PROJECT CONTEXT / SOURCE SNAPSHOT
+Generated: 2026-12-24
+Purpose: Copy/paste this single text file into a future Copilot chat as project context. Store at repository root.
+IMPORTANT: THIS IS A PARTIAL RECONSTRUCTION, NOT A VERIFIED COMPLETE OR CURRENT REPOSITORY SNAPSHOT.
+Files below are sourced from accessible conversation artifacts, including some earlier proposed replacements. Their contents are reproduced verbatim, but they MUST be compared with the actual GitHub version before applying changes. A filename mapping is a working hypothesis, not proof of deployed version.
+
+WORKING AGREEMENTS
+- User: Aviv. Project: PAKAL CARDS; Next.js / React / TypeScript / Supabase; Hebrew RTL.
+- Preserve visual design, existing features, route filters, safety warnings, route data and original artwork.
+- Do not modify WhatsApp; do not modify public/assets subfolders pakal-cards, purchase, route-facts unless separately authorized.
+- Provide complete replacement files, not snippets; one final batch for accessibility corrections.
+- Do not claim build/browser verification without performing it.
+- GitHub repository is source of truth. This file is a manually updated companion, not automatic synchronization.
+- On each code change: update the corresponding source block, hash, date, and CHANGE LOG. Never silently overwrite uncertain versions.
+
+PROJECT TREE KNOWN FROM USER
+root: MOBILE-QA.md, next.config.mjs, next-env.d.ts, package.json, page.tsx (ambiguous duplicate), README.md, README.txt, README-HE.md, README-HE.txt, README-INSTALL.txt, tsconfig.json
+folders: app, components, data, lib, public, supabase
+app subfolders: accessibility, admin, api/pakal-card-gallery, api/route-details, connect, cookies, forteams, foryou, locations, my-paklaf, privacy, purchase/business, purchase/private, routes-gallery, rules, shipping-returns, terms, welcome.
+components: DesktopHeroOverride.tsx, DesktopIsland.css, DesktopIsland.tsx, Header.tsx, LegalLinks.tsx, PurchaseMenu.module.css, PurchaseMenu.tsx, PurchaseMenuStyles.tsx, README.txt, RouteFacts.css, RouteFacts.tsx, RoutesCarousel.tsx, RulesLogoFix.tsx, SiteAuth.tsx, WhatsAppContact.tsx, CookiePreferences.tsx; components/purchase includes PurchaseLanding.tsx, PurchaseContact.tsx, EditablePurchaseText.tsx, PurchaseLanding.module.css, PurchaseLandingPolish.module.css.
+data: pakal-card-routes.json, pakal-image-map.json. lib: supabase.ts.
+public: images/pakal and assets with many visual files; binary files cannot be embedded in text; keep original assets in GitHub.
+supabase: admin-security.sql, member-routes.sql, public-routes.sql, schema.sql.
+
+KNOWN RISKS / TODO
+- Route modal focus trapping and focus restoration; cookie preferences focus; auth modal focus; labels, live regions, focus styles, contrast, 200% zoom.
+- Check home-page text embedded in hero images for accessible equivalents.
+- Check live Supabase RLS: public-routes.sql defines temporary public editing, admin-security.sql intends to remove it; existence of scripts does NOT prove deployment.
+- Confirm whether root page.tsx is an accidental duplicate of routes gallery.
+- The previously prepared PAKAL_ACCESSIBILITY_BATCH_1.zip was partial and not a verified final release.
+- No accessibility conformance claim or full build/browser test has been established.
+
+MISSING FULL SOURCE IN THIS SNAPSHOT
+package.json, tsconfig.json, most app subpages, most components/purchase, data JSON, RouteFacts components, full Supabase SQL files, current deployment state, public binary assets. Some were uploaded in prior turns but are not accessible as complete raw files for this generated snapshot. Reattach or copy the missing file when a change depends on it.
+
+CHANGE LOG
+2026-12-24: Initial master context generated from available source artifacts; NO website changes made by generating this file.
+
+SOURCE BLOCKS (verbatim; provenance recorded per block)
+
+===== BEGIN FILE: components/DesktopHeroOverride.tsx =====
+SOURCE ARTIFACT: DesktopHeroOverride.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: ccb9d13bac4f60e66ac140e76cd17e6d99e4a8694b5ebd6ff44ef08304ff7c80
+----- CONTENT -----
+export default function DesktopHeroOverride(){
+  return <style>{`
+    @media (min-width: 761px) {
+      /* Desktop-only: use the supplied hero image without an embedded menu.
+         The real Next Image stays visible, rather than relying on a CSS background. */
+      .exactHero {
+        position: relative !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        aspect-ratio: 1024 / 1445 !important;
+        overflow: hidden !important;
+        background: #ede7dd !important;
+        background-image: none !important;
+      }
+      .exactHero > img {
+        content: url('/assets/home-hero-no-island.jpeg') !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        object-fit: contain !important;
+        object-position: center top !important;
+        transform: none !important;
+      }
+      .exactHero .heroImageNav { display: none !important; }
+      .exactHero .siteAuth {
+        position: absolute !important;
+        top: 8px !important;
+        left: 10px !important;
+        z-index: 9 !important;
+      }
+    }
+  `}</style>;
+}
+
+===== END FILE: components/DesktopHeroOverride.tsx =====
+
+===== BEGIN FILE: components/DesktopIsland.tsx =====
+SOURCE ARTIFACT: DesktopIsland.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 48ffd4c19042b4a1b9e8627477569dbca7750fa41847ad624eecf7c1181da53c
+----- CONTENT -----
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {Menu,X,ChevronDown} from 'lucide-react';
+import {usePathname} from 'next/navigation';
+
+const links=[
+ {name:'דף הבית',url:'/',cls:'home'},
+ {name:'על המשחק',url:'/#about',cls:'about'},
+ {name:'איך משחקים?',url:'/rules',cls:'rules'},
+ {name:'מסלולים',url:'/#routes',cls:'routes'},
+ {name:'שאלות ותשובות',url:'/#faq',cls:'faq'},
+ {name:'צור קשר',url:'https://wa.me/972546699435',cls:'contact'},
+ {name:'סל קניות',url:'/#purchase',cls:'cart'}
+];
+export default function DesktopIsland(){
+ const [open,setOpen]=useState(false);
+ const [mobileOpen,setMobileOpen]=useState(false);
+ const ref=useRef<HTMLDivElement>(null);
+ const pathname=usePathname();
+ useEffect(()=>{setOpen(false);setMobileOpen(false)},[pathname]);
+ useEffect(()=>{
+  function outside(event:PointerEvent){if(ref.current&&!ref.current.contains(event.target as Node))setOpen(false)}
+  function escape(event:KeyboardEvent){if(event.key==='Escape')setOpen(false)}
+  document.addEventListener('pointerdown',outside);document.addEventListener('keydown',escape);
+  return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)};
+ },[]);
+ return <div className="pakalIslandSlot">
+  <div className="pakalMobileBar" dir="rtl"><a href="/" className="pakalMobileBrand">פק״ל · נהנים בכל דרך</a><button type="button" aria-label={mobileOpen?"סגירת תפריט":"פתיחת תפריט"} aria-expanded={mobileOpen} aria-controls="pakal-mobile-links" onClick={()=>setMobileOpen(v=>!v)}>{mobileOpen?<X size={24}/>:<Menu size={24}/>}</button></div>
+  <nav id="pakal-mobile-links" className="pakalMobileLinks" dir="rtl" aria-label="ניווט ראשי בנייד" hidden={!mobileOpen}>
+   {links.map(link=><a key={link.cls} href={link.url} onClick={()=>setMobileOpen(false)} {...(link.cls==='contact'?{target:'_blank',rel:'noopener noreferrer'}:{})}>{link.name}</a>)}
+   <details><summary>לרכישה <ChevronDown size={17}/></summary><a href="/purchase/private" onClick={()=>setMobileOpen(false)}>רכישה פרטית</a><a href="/purchase/business" onClick={()=>setMobileOpen(false)}>רכישה עסקית</a></details>
+  </nav>
+  <nav className="pakalIsland" dir="rtl" aria-label="ניווט ראשי">
+   {links.map(link=><a key={link.cls} className={`islandHit island-${link.cls}`} href={link.url} aria-label={link.name} title={link.name} {...(link.cls==='contact'?{target:'_blank',rel:'noopener noreferrer'}:{})}><span className="islandSrOnly">{link.name}</span></a>)}
+   <div className="islandPurchase" ref={ref} onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
+    <button type="button" aria-label="לרכישה" aria-haspopup="true" aria-expanded={open} aria-controls="pakal-purchase-options" onClick={()=>setOpen(value=>!value)}><span className="islandSrOnly">לרכישה</span></button>
+    <div id="pakal-purchase-options" className="islandDrop" hidden={!open}>
+     <a href="/purchase/private">רכישה פרטית</a>
+     <a href="/purchase/business">רכישה עסקית</a>
+    </div>
+   </div>
+  </nav>
+ </div>;
+}
+
+===== END FILE: components/DesktopIsland.tsx =====
+
+===== BEGIN FILE: components/DesktopIsland.css =====
+SOURCE ARTIFACT: DesktopIsland.css
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: a1b74a611d475bffbb7a225ddc317119e6bd2399c13c1285d95b9a939e700e39
+----- CONTENT -----
+.pakalIslandSlot{display:none}
+@media(min-width:761px){
+.pakalIslandSlot{display:block;width:100%;height:clamp(48px,5.517578125vw,113px);}
+.pakalIsland{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:9999!important;display:block;width:100%;height:clamp(48px,5.517578125vw,113px);background:#e9e4d8 url('/assets/pakal-island-graphic-v35.png') center center/100% 100% no-repeat;overflow:visible;isolation:isolate}
+.pakalIsland .islandHit,.pakalIsland .islandPurchase{position:absolute;top:0;height:100%;background:transparent;border:0}
+.pakalIsland .islandHit{display:block;cursor:pointer}
+.pakalIsland .island-home{right:0;width:18.7%}
+.pakalIsland .island-about{right:18.7%;width:11.8%}
+.pakalIsland .island-rules{right:30.5%;width:13.8%}
+.pakalIsland .island-routes{right:44.3%;width:10.2%}
+.pakalIsland .islandPurchase{right:54.5%;width:11.7%;z-index:2}
+.pakalIsland .island-faq{right:66.2%;width:14.8%}
+.pakalIsland .island-contact{right:81%;width:10.2%}
+.pakalIsland .island-cart{right:91.2%;width:8.8%}
+.pakalIsland .islandPurchase>button{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.pakalIsland .islandHit:focus-visible,.pakalIsland .islandPurchase>button:focus-visible,.pakalIsland .islandDrop a:focus-visible{outline:3px solid #23643b;outline-offset:-3px}
+.pakalIsland .islandDrop{position:absolute;top:100%;right:0;min-width:max(190px,100%);background:linear-gradient(#f4efe3,#e7dfcd);border:1px solid #c5b89f;border-radius:0 0 14px 14px;box-shadow:0 9px 20px #332b2355;overflow:hidden}
+.pakalIsland .islandDrop[hidden]{display:none}
+.pakalIsland .islandDrop a{display:block;padding:13px 18px;min-height:48px;color:#1c3120;font:700 18px Arial,'Noto Sans Hebrew',sans-serif;text-align:center}
+.pakalIsland .islandDrop a+a{border-top:1px solid #c7bca8}
+.pakalIsland .islandDrop a:hover{background:#d8d2c3}
+.islandSrOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+}
+
+/* Mobile navigation, always visible at the top. No changes to the hero image. */
+.pakalMobileBar,.pakalMobileLinks{display:none}
+@media(max-width:760px){
+ .pakalIslandSlot{display:block!important;height:58px!important;width:100%!important}
+ .pakalIsland{display:none!important}
+ .pakalMobileBar{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 15px;background:linear-gradient(90deg,#e8e4d8,#f5f0e3,#eae5d8);border-bottom:1px solid #bfb29b;box-shadow:0 3px 9px #30271926;color:#243b2b}
+ .pakalMobileBrand{font-size:18px;font-weight:900;white-space:nowrap}
+ .pakalMobileBar button{width:44px;height:44px;display:grid;place-items:center;border:1px solid #b9aa8e;border-radius:9px;background:#e4dfce;color:#243b2b}
+ .pakalMobileLinks:not([hidden]){position:fixed;display:block!important;top:58px;right:0;left:0;z-index:9998;max-height:calc(100dvh - 58px);overflow-y:auto;padding:9px 14px 18px;background:#f5efdf;box-shadow:0 12px 25px #21180f55;color:#253c2c}
+ .pakalMobileLinks a,.pakalMobileLinks summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:12px 16px;border-bottom:1px solid #c9bda7;font-size:17px;font-weight:800}
+ .pakalMobileLinks summary{cursor:pointer;list-style:none}
+ .pakalMobileLinks details a{padding-right:32px;background:#ece3d1}
+ .pakalMobileLinks a:focus-visible,.pakalMobileLinks button:focus-visible,.pakalMobileLinks summary:focus-visible{outline:3px solid #286345}
+}
+/* Make purchase control visually flat like its neighbors; leave all other pixels untouched. */
+@media(min-width:761px){
+ .pakalIsland .islandPurchase:before{content:'לרכישה  ⌄';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#e9e4d8,#eee9de);color:#183322;font:800 clamp(13px,1.55vw,27px) Arial,'Noto Sans Hebrew',sans-serif;pointer-events:none}
+}
+
+===== END FILE: components/DesktopIsland.css =====
+
+===== BEGIN FILE: components/Header.tsx =====
+SOURCE ARTIFACT: Header.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 268734912010cd1b99678a5a5cbde7e6e63ec585967bf2eb4f75919805097777
+----- CONTENT -----
+'use client';
+import Image from 'next/image';
+import {useState} from 'react';
+import {Menu,X,ShoppingCart,Home} from 'lucide-react';
+export default function Header(){
+ const [open,setOpen]=useState(false);
+ const links=[['/#about','על המשחק'],['/rules','איך משחקים?'],['/#routes','מסלולים'],['/#faq','שאלות ותשובות'],['/#contact','צור קשר']];
+ return <header className="header" style={{isolation:'isolate'}}>
+  <a href="/" className="logo" onClick={()=>setOpen(false)} style={{display:'block',position:'relative',width:112,height:56,flexShrink:0,overflow:'hidden'}}><Image src="/assets/logo.png" alt="פק״ל" fill priority sizes="112px" style={{objectFit:'contain'}}/></a>
+  <nav className={open?'open':''} id="main-nav"><a className="homeLink" href="/" onClick={()=>setOpen(false)}><Home/>דף הבית</a>{links.map(([href,label])=><a href={href} key={href} onClick={()=>setOpen(false)} {...(href.startsWith('https:')?{target:'_blank',rel:'noopener noreferrer'}:{})}>{label}</a>)}</nav>
+  <a className="cart" href="/#purchase" aria-label="סל קניות"><ShoppingCart/></a>
+  <button type="button" className="menu" aria-label={open?'סגירת תפריט':'פתיחת תפריט'} aria-expanded={open} aria-controls="main-nav" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
+ </header>;
+}
+
+===== END FILE: components/Header.tsx =====
+
+===== BEGIN FILE: components/LegalLinks.tsx =====
+SOURCE ARTIFACT: LegalLinks.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: a1d06d60a0ae64187b7bec690aeda8abad0750db54784ad6460fa6b7ef2beb4c
+----- CONTENT -----
+export default function LegalLinks(){return <footer dir="rtl" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:20,padding:24}}><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a></footer>}
+
+===== END FILE: components/LegalLinks.tsx =====
+
+===== BEGIN FILE: components/PurchaseMenu.tsx =====
+SOURCE ARTIFACT: PurchaseMenu.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 7ef7204ded1e647f7245db2be64d98567409d8bfaaa33aa1ad4bd2f3101b2206
+----- CONTENT -----
+'use client';
+import {useState} from 'react';
+export default function PurchaseMenu(){
+ const [open,setOpen]=useState(false);
+ return <div className="purchaseMenu" dir="rtl" onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
+  <button type="button" aria-haspopup="true" aria-expanded={open} aria-controls="purchase-submenu" onClick={()=>setOpen(v=>!v)}>לרכישה <span aria-hidden="true">⌄</span></button>
+  <div id="purchase-submenu" className="purchaseSubmenu" hidden={!open}>
+   <a href="/purchase/private">רכישה פרטית</a>
+   <a href="/purchase/business">רכישה עסקית</a>
+  </div>
+ </div>;
+}
+
+===== END FILE: components/PurchaseMenu.tsx =====
+
+===== BEGIN FILE: components/PurchaseMenu.module.css =====
+SOURCE ARTIFACT: PurchaseMenu.module.css
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 8041904b186c6e62ade7892e0320a92c749f9569de233b092481bc61cde83f3b
+----- CONTENT -----
+/* Intentionally unused: PurchaseMenu uses the scoped global CSS below. */
+
+===== END FILE: components/PurchaseMenu.module.css =====
+
+===== BEGIN FILE: components/PurchaseMenuStyles.tsx =====
+SOURCE ARTIFACT: PurchaseMenuStyles.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: ce1889f4ec70b91bd2c5abba747a8699701d8be1923cba18fe393e1b236f9640
+----- CONTENT -----
+export default function PurchaseMenuStyles(){return <style>{`
+@media(min-width:761px){
+ .exactHero .purchaseMenu{position:absolute;z-index:12;top:0;right:58.5%;width:11%;height:5.9%;display:flex;align-items:center;justify-content:center;pointer-events:auto;font-family:Arial,'Noto Sans Hebrew',sans-serif}
+ .exactHero .purchaseMenu>button{width:100%;height:100%;border:0;border-inline:1px solid #6f624a55;background:#f2eadccf;color:#243c23;font-size:clamp(13px,1.65vw,24px);font-weight:800;cursor:pointer;white-space:nowrap}
+ .exactHero .purchaseMenu>button:hover,.exactHero .purchaseMenu>button:focus-visible{background:#e7d9be;outline:2px solid #27543c;outline-offset:-2px}
+ .exactHero .purchaseSubmenu{position:absolute;top:100%;right:0;min-width:180px;width:max-content;background:#f8efdd;border:2px solid #96774b;border-radius:0 0 12px 12px;box-shadow:0 10px 22px #281c1255;overflow:hidden}
+ .exactHero .purchaseSubmenu[hidden]{display:none}
+ .exactHero .purchaseSubmenu a{display:block;padding:14px 19px;min-height:44px;color:#243c23;font-weight:800;font-size:16px;text-align:right}
+ .exactHero .purchaseSubmenu a:hover,.exactHero .purchaseSubmenu a:focus-visible{background:#dfc99e;outline:2px solid #28543d;outline-offset:-2px}
+}
+@media(max-width:760px){.exactHero .purchaseMenu{display:none!important}}
+`}</style>}
+
+===== END FILE: components/PurchaseMenuStyles.tsx =====
+
+===== BEGIN FILE: components/RoutesCarousel.tsx =====
+SOURCE ARTIFACT: RoutesCarousel 1.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: d13025ec9a45872d8038996c0b84b8b098c12191bcf2fe835f620b2d9226e840
+----- CONTENT -----
+'use client';
+import Image from 'next/image';
+import {useEffect,useRef,useState} from 'react';
+import {ChevronLeft,ChevronRight,ImagePlus,Pencil,Trash2,X,Check} from 'lucide-react';
+import {db} from './SiteAuth';
+import cardDetails from '@/data/pakal-card-routes.json';
+
+type Route={id:string;card_id:string|null;title:string;description:string;image_url:string;sort_order:number;active:boolean};
+type Card=(typeof cardDetails)[number];
+const catalog:Card[]=cardDetails.filter(c=>Boolean(c.image_url));
+const byId=new Map(catalog.map(c=>[c.id,c]));
+const byImage=new Map(catalog.map(c=>[c.image_url,c]));
+const resourceTheme:Record<string,string>={'אוכל':'food','מים':'water','זמן':'time','מורל':'morale'};
+const resolveCard=(r:Route)=>r.card_id?byId.get(r.card_id):undefined;
+const examples:Route[]=catalog.slice(0,4).map((c,i)=>({id:c.id,card_id:c.id,title:c.title,description:c.description,image_url:c.image_url,sort_order:i,active:true}));
+export default function RoutesCarousel(){
+ const [items,setItems]=useState<Route[]>(examples),[admin,setAdmin]=useState(false),[editing,setEditing]=useState<string|null>(null),[selected,setSelected]=useState<Card|null>(null),[chosenId,setChosenId]=useState(catalog[0]?.id||''),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+ const rail=useRef<HTMLDivElement>(null),index=useRef(0),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ useEffect(()=>{if(!db)return;void reload();void refreshAdmin();const {data}=db.auth.onAuthStateChange(()=>{void refreshAdmin()});return()=>data.subscription.unsubscribe()},[]);
+ async function reload(){if(!db)return;const {data,error}=await db.from('routes').select('id,card_id,title,description,image_url,sort_order,active').eq('active',true).order('sort_order');if(error){setNotice('טעינת המסלולים נכשלה: '+error.message);return}const existing=(data||[]) as Route[];const valid=existing.flatMap(r=>{const c=resolveCard(r);return c?[{...r,card_id:c.id,title:c.title,description:c.description,image_url:c.image_url}]:[]});if(valid.length!==existing.length)setNotice('חלק מהמסלולים אינם מקושרים לקלף מוכר.');setItems(existing.length?valid:examples)}
+ async function refreshAdmin(){if(!db)return;const {data:{user}}=await db.auth.getUser();if(!user){setAdmin(false);return}const {data,error}=await db.rpc('is_admin');setAdmin(!error&&data===true)}
+ function edit(r?:Route){if(!admin)return;setEditing(r?.id||'new');setChosenId(r?.card_id|| (r?resolveCard(r)?.id:undefined)||catalog[0]?.id||'');setNotice('')}
+ async function save(){if(!db||!admin||!editing||busy)return;const c=byId.get(chosenId);if(!c){setNotice('יש לבחור קלף תקין.');return}if(items.some(r=>r.card_id===c.id&&r.id!==editing)){setNotice('הקלף כבר מופיע בקרוסלה.');return}setBusy(true);setNotice('');try{const payload={card_id:c.id,title:c.title,description:c.description,image_url:c.image_url};const response=editing==='new'?await db.from('routes').insert({...payload,sort_order:items.length,active:true}):await db.from('routes').update(payload).eq('id',editing);if(response.error)throw response.error;setEditing(null);await reload()}catch(e){setNotice('השמירה נכשלה: '+(e instanceof Error?e.message:'שגיאה'))}finally{setBusy(false)}}
+ async function remove(r:Route){if(!db||!admin||busy||!confirm(`למחוק את ״${r.title}״?`))return;setBusy(true);try{const {error}=await db.from('routes').delete().eq('id',r.id);if(error)throw error;await reload()}catch(e){setNotice('המחיקה נכשלה: '+(e instanceof Error?e.message:'שגיאה'))}finally{setBusy(false)}}
+ function alignCard(i:number,behavior:ScrollBehavior='auto'){const el=rail.current;if(!el)return;const card=el.querySelectorAll<HTMLElement>('.routeCard')[i];if(!card)return;const a=el.getBoundingClientRect(),b=card.getBoundingClientRect();el.scrollBy({left:b.left+b.width/2-a.left-a.width/2,behavior})}
+ useEffect(()=>{index.current=items.length>1?items.length:0;const a=requestAnimationFrame(()=>alignCard(index.current));return()=>{cancelAnimationFrame(a);if(timer.current)clearTimeout(timer.current)}},[items]);
+ function moveCarousel(d:-1|1){const n=items.length;if(n<2)return;if(timer.current)clearTimeout(timer.current);index.current+=d;alignCard(index.current,'smooth');timer.current=setTimeout(()=>{index.current=n+((index.current%n)+n)%n;alignCard(index.current,'auto')},550)}
+ const displayed=items.length>1?[...items,...items,...items]:items;
+ return <section id="routes" className="routes"><div className="routesHeading"><h2>מסלולים</h2><p>גלו מקומות ומסלולים ברחבי הארץ</p>{admin&&<button className="routeAdd" onClick={()=>edit()}><ImagePlus size={19}/>הוספת מסלול</button>}</div><a href="/routes-gallery" className="routeAllLink" style={{display:'table',margin:'12px auto 24px',padding:'12px 28px',border:'1px solid #a67c46',borderRadius:999,color:'#315742',background:'#fff8e9',fontWeight:700,textDecoration:'none'}}>לכל המסלולים ←</a><div className="carousel pakalCarouselNav"><button type="button" className="carouselArrow pakalBigArrow" aria-label="הקודם" onClick={()=>moveCarousel(-1)}><ChevronRight size={36} strokeWidth={2.6}/></button><div className="rail rail3d" ref={rail} style={{scrollSnapType:'none'}}>{displayed.map((r,i)=><article className="routeCard" key={`${r.id}-${i}`}><button type="button" className="pakalCardClick" aria-label={`פרטי המסלול: ${r.title}`} onClick={()=>{const c=resolveCard(r);if(c)setSelected(c)}}><div className="photo"><Image src={r.image_url} alt={r.title} fill sizes="(max-width:760px) 82vw, 340px" style={{objectFit:'contain'}} unoptimized={r.image_url.startsWith('https://')}/></div></button>{admin&&<div className="routeActions"><button onClick={()=>edit(r)}><Pencil size={16}/>עריכה</button><button onClick={()=>void remove(r)} disabled={busy}><Trash2 size={16}/>מחיקה</button></div>}</article>)}{!items.length&&<p>אין מסלולים להצגה.</p>}</div><button type="button" className="carouselArrow pakalBigArrow" aria-label="הבא" onClick={()=>moveCarousel(1)}><ChevronLeft size={36} strokeWidth={2.6}/></button></div>
+ {editing&&admin&&<div className="routeEditorBackdrop"><div className="routeEditor" role="dialog" aria-modal="true" aria-labelledby="route-editor"><div className="routeEditorHead"><h3 id="route-editor">{editing==='new'?'הוספת מסלול':'עריכת מסלול'}</h3><button onClick={()=>setEditing(null)} aria-label="סגירה"><X/></button></div><label>בחרו קלף מהגלריה<select value={chosenId} onChange={e=>setChosenId(e.target.value)}>{catalog.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select></label>{byId.get(chosenId)&&<div className="routePreview"><img src={byId.get(chosenId)!.image_url} alt="תצוגה מקדימה"/></div>}<div className="routeEditorButtons"><button onClick={()=>setEditing(null)}>ביטול</button><button disabled={busy} onClick={()=>void save()}><Check size={17}/>{busy?'שומר...':'שמירה'}</button></div></div></div>}
+ {selected&&<div className="pakalPopupBackdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><div className={`pakalPopup pakalPopup--${resourceTheme[selected.resource]||'default'}`} role="dialog" aria-modal="true" aria-labelledby="pakal-popup-title" dir="rtl"><button type="button" className="pakalPopupClose" aria-label="סגירה" onClick={()=>setSelected(null)}><X/></button><div className="pakalPopupCategory">{selected.resource} · קלף {selected.number} · חפיסה {selected.deck}</div><h2 id="pakal-popup-title">{selected.title}</h2><div className="pakalPopupInfo">{([['אזור בארץ',selected.region],['סוג מסלול',selected.routeType],['אורך בק״מ',selected.distance],['רמת קושי',selected.difficulty],['עונה מומלצת',selected.season],['התאמה למשפחות עם ילדים',selected.family],['תיאור קצר',selected.description],['טיפ של פק״ל',selected.tip]] as [string,string|undefined][]).filter(([,v])=>v).map(([label,value])=><div key={label}><strong>{label}</strong><span>{value}</span></div>)}</div><p>יש לבדוק תנאי שטח והנחיות הרשויות לפני יציאה.</p></div></div>}
+ <style>{`
+.routes .pakalCarouselNav{position:relative;display:flex;align-items:center;gap:10px}
+.routes .pakalCarouselNav .pakalBigArrow{position:relative;z-index:5;flex:0 0 66px!important;width:66px!important;height:66px!important;min-width:66px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#fff9ee!important;color:#244c35!important;border:3px solid #bc873c!important;box-shadow:0 5px 16px #39261630!important;cursor:pointer;transition:transform .18s,background .18s}
+.routes .pakalCarouselNav .pakalBigArrow:hover{transform:scale(1.07);background:#f6e3bd!important}
+.routes .pakalCarouselNav .pakalBigArrow:focus-visible{outline:3px solid #235e41;outline-offset:3px}
+.routes .pakalCarouselNav .rail3d{flex:1;min-width:0;scrollbar-width:none;overflow-x:auto;scroll-behavior:auto}
+.routes .pakalCarouselNav .rail3d::-webkit-scrollbar{display:none}
+@media(max-width:760px){.routes .pakalCarouselNav{gap:3px}.routes .pakalCarouselNav .pakalBigArrow{flex-basis:48px!important;width:48px!important;min-width:48px!important;height:48px!important}.routes .pakalCarouselNav .pakalBigArrow svg{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.routes .pakalCarouselNav .pakalBigArrow{transition:none}}
+.routes .rail3d .routeCard{flex:0 0 clamp(170px,24vw,290px)!important;max-width:290px!important;width:clamp(170px,24vw,290px)!important;padding:0!important;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+.routes .rail3d .routeCard .pakalCardClick{display:block;width:100%;padding:0;margin:0;border:0;background:transparent;cursor:pointer;line-height:0}
+.routes .rail3d .routeCard .photo{position:relative;width:100%;height:auto!important;aspect-ratio:182/267!important;overflow:hidden}
+.routes .rail3d .routeCard .photo img{object-fit:fill!important;width:100%!important;height:100%!important}
+.routes .rail3d .routeCard .routeActions{margin-top:0;padding:7px;gap:6px}
+.routes .rail3d .routeCard .pakalCardClick:focus-visible{outline:3px solid #225b42;outline-offset:-4px}
+.pakalPopupBackdrop{position:fixed;inset:0;z-index:10000;background:#160f0ac9;display:grid;place-items:center;padding:14px}
+.pakalPopup{position:relative;width:min(100%,680px);max-height:88dvh;overflow:auto;background:linear-gradient(#fff8e8,#e6c693);border:5px double #93683b;border-radius:16px;padding:22px;text-align:right;box-shadow:0 24px 65px #0008}
+.pakalPopup--food{background:linear-gradient(#fff8eb,#f3d5aa);border-color:#b8792b}
+.pakalPopup--water{background:linear-gradient(#f2fbff,#b9deec);border-color:#327da4}
+.pakalPopup--time{background:linear-gradient(#fffcef,#f4df98);border-color:#a47a20}
+.pakalPopup--morale{background:linear-gradient(#f5fced,#c8dfb4);border-color:#487a43}
+.pakalPopupCategory{text-align:center;font-weight:800;letter-spacing:.02em;color:#304d3b;margin:4px 48px 0}
+.pakalPopup--water .pakalPopupInfo strong{color:#235c7c}
+.pakalPopup--time .pakalPopupInfo strong{color:#77571b}
+.pakalPopup--morale .pakalPopupInfo strong{color:#366335}
+.pakalPopup--food .pakalPopupInfo strong{color:#81501c}
+.pakalPopup h2{text-align:center;margin:12px 40px 20px;font-size:clamp(1.5rem,4vw,2.3rem)}
+.pakalPopupClose{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #8b6038;border-radius:50%;background:#fff7e8;cursor:pointer}
+.pakalPopupInfo>div{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #b28c60;line-height:1.6}
+.pakalPopupInfo strong{color:#39533c}.pakalPopup>p{font-size:.88rem;line-height:1.5}
+@media(max-width:760px){.routes .rail3d .routeCard{flex-basis:min(70vw,290px)!important;width:min(70vw,290px)!important}.pakalPopupInfo>div{grid-template-columns:1fr;gap:3px}}
+`}</style>{notice&&<p className="routeNotice" role="status">{notice}</p>}</section>
+}
+
+===== END FILE: components/RoutesCarousel.tsx =====
+
+===== BEGIN FILE: components/SiteAuth.tsx =====
+SOURCE ARTIFACT: SiteAuth 1.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: e9da110514f758ab997697d14ab85ce7929e14aa4caca826145d964e8834a8c5
+----- CONTENT -----
+'use client';
+import {useEffect,useState} from 'react';
+import {createClient} from '@supabase/supabase-js';
+import {LogOut,UserRound,X} from 'lucide-react';
+
+const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+export const db=url&&key?createClient(url,key):null;
+
+export default function SiteAuth(){
+ const[logged,setLogged]=useState(false);
+ const[open,setOpen]=useState(false);
+ const[email,setEmail]=useState('');
+ const[password,setPassword]=useState('');
+ const[error,setError]=useState('');
+ const[busy,setBusy]=useState(false);
+ useEffect(()=>{
+   if(!db)return;
+   db.auth.getSession().then(({data})=>setLogged(Boolean(data.session)));
+   const{data}=db.auth.onAuthStateChange((_event,session)=>setLogged(Boolean(session)));
+   return()=>data.subscription.unsubscribe();
+ },[]);
+ async function signIn(e:React.FormEvent<HTMLFormElement>){
+   e.preventDefault();if(!db)return;
+   setBusy(true);setError('');
+   const{error:loginError}=await db.auth.signInWithPassword({email,password});
+   setBusy(false);
+   if(loginError){setError('פרטי ההתחברות אינם תקינים.');return}
+   setPassword('');setOpen(false);
+ }
+ async function signOut(){await db?.auth.signOut();setLogged(false)}
+ return <>
+   <div className="siteAuth" dir="rtl">
+     {logged?<button type="button" onClick={()=>void signOut()} aria-label="התנתקות" title="התנתקות"><LogOut size={19}/><span>התנתקות</span></button>:
+       <button type="button" onClick={()=>setOpen(true)} aria-label="התחברות" title="התחברות"><UserRound size={19}/><span>התחברות</span></button>}
+   </div>
+   {open&&<div className="siteAuthBackdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
+     <div className="siteAuthDialog" role="dialog" aria-modal="true" aria-labelledby="site-login-title" dir="rtl">
+       <button className="siteAuthClose" type="button" onClick={()=>setOpen(false)} aria-label="סגירה"><X/></button>
+       <h2 id="site-login-title">התחברות לפק״ל</h2><p>התחברו לחשבון שלכם</p>
+       <form onSubmit={e=>void signIn(e)}>
+         <label>כתובת אימייל<input required type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)}/></label>
+         <label>סיסמה<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></label>
+         {error&&<p className="siteAuthError" role="alert">{error}</p>}
+         <button type="submit" disabled={busy}>{busy?'מתחבר...':'כניסה'}</button>
+       </form>
+     </div>
+   </div>}
+ </>;
+}
+
+===== END FILE: components/SiteAuth.tsx =====
+
+===== BEGIN FILE: components/WhatsAppContact.tsx =====
+SOURCE ARTIFACT: WhatsAppContact.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 71afcf13e46ba7515661991f72cfa51a4bc11ef4458022cbb361ac7985e06036
+----- CONTENT -----
+'use client';
+import {useEffect} from 'react';
+
+const WHATSAPP_URL='https://wa.me/972546699435';
+
+/** Redirects existing #contact links, including the artwork's transparent hotspot. */
+export default function WhatsAppContact(){
+  useEffect(()=>{
+    const onClick=(event:MouseEvent)=>{
+      const target=event.target;
+      if(!(target instanceof Element))return;
+      const link=target.closest<HTMLAnchorElement>('a[href="#contact"], a[href="/#contact"]');
+      if(!link)return;
+      event.preventDefault();
+      window.location.assign(WHATSAPP_URL);
+    };
+    document.addEventListener('click',onClick);
+    return()=>document.removeEventListener('click',onClick);
+  },[]);
+  return null;
+}
+
+===== END FILE: components/WhatsAppContact.tsx =====
+
+===== BEGIN FILE: app/layout.tsx =====
+SOURCE ARTIFACT: layout.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 541de6b1e59b539682159e474d25b05dd29bded8964b45dcf634db5ac50a8f06
+----- CONTENT -----
+import type {Metadata} from 'next';import './globals.css';export const metadata:Metadata={title:'פק״ל | נהנים בכל דרך',description:'משחק הקלפים למטיילים בארץ'};export default function Layout({children}:{children:React.ReactNode}){return <html lang="he" dir="rtl"><body>{children}</body></html>}
+
+===== END FILE: app/layout.tsx =====
+
+===== BEGIN FILE: app/template.tsx =====
+SOURCE ARTIFACT: template.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 3e0b7f8bc7fec8b590e4eeab29c9f578e3772c30f403fe56933461acfa39a7bd
+----- CONTENT -----
+'use client';
+import type {ReactNode} from 'react';
+import DesktopIsland from '@/components/DesktopIsland';
+import DesktopHeroOverride from '@/components/DesktopHeroOverride';
+import '@/components/DesktopIsland.css';
+
+export default function Template({children}:{children:ReactNode}){
+ const links=[['/terms','תקנון האתר'],['/privacy','מדיניות פרטיות'],['/accessibility','הצהרת נגישות']];
+ return <>
+  <DesktopIsland/>
+  <DesktopHeroOverride/>
+  {children}
+  <footer dir="rtl" aria-label="קישורים משפטיים" style={{width:'100%',background:'#302015',color:'#fff0d1',borderTop:'4px solid #ae864f',padding:'28px 16px 22px',textAlign:'center',boxSizing:'border-box'}}>
+   <nav aria-label="מסמכי האתר" style={{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:'12px 20px',maxWidth:850,margin:'0 auto'}}>
+    {links.map(([href,label])=><a key={href} href={href} style={{display:'inline-flex',justifyContent:'center',alignItems:'center',minHeight:44,padding:'9px 17px',color:'#fff0d1',border:'1px solid #c4a16e',borderRadius:9,background:'#513821',fontSize:16,fontWeight:700,textDecoration:'none',lineHeight:1.3}}>{label}</a>)}
+   </nav>
+   <p style={{margin:'18px 0 0',fontSize:13,opacity:.85}}>פק״ל · נהנים בכל דרך</p>
+  </footer>
+ </>;
+}
+
+===== END FILE: app/template.tsx =====
+
+===== BEGIN FILE: app/globals.css =====
+SOURCE ARTIFACT: globals 1.css
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 96bff8c83a1040ff4d405309c33dd689f158f8e68a951ed6de546f3b9216220c
+----- CONTENT -----
+:root{--green:#243c23;--paper:#f5efe3;--gold:#b78a3c;--ink:#352516}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Arial,'Noto Sans Hebrew',sans-serif;max-width:100%;overflow-x:hidden}a{text-decoration:none;color:inherit}button,a,input,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}input,textarea{font-size:16px}.exactHero{position:relative;width:100%;height:auto;aspect-ratio:1024/1536;background:#ede7dd;overflow:hidden;isolation:isolate}.exactHero>img{object-fit:contain;object-position:top center}.heroImageNav{position:absolute;inset:0;z-index:3;pointer-events:none}.hotspot{position:absolute;top:0;height:5.9%;min-height:44px;display:block;pointer-events:auto;border-radius:4px}.hotspot:focus-visible{outline:3px solid #1b693f;outline-offset:-3px;background:#fff4}.hotspot.home{right:0;width:21%}.hotspot.about{right:21%;width:14%}.hotspot.rules{right:35%;width:15%}.hotspot.routesLink{right:50%;width:13%}.hotspot.faq{right:63%;width:15%}.hotspot.contact{right:78%;width:13%}.hotspot.cartLink{right:91%;width:9%}.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.routes{padding:52px 0 60px;text-align:center;background:linear-gradient(#f8f3ea,#eadbc1)}.routes h2{padding-inline:18px;font-size:clamp(2rem,10vw,3.25rem);margin:0}.routes>p{padding-inline:24px;margin:8px auto 22px;font-size:1rem;line-height:1.45}.carousel{display:block;margin:0}.carousel>button{display:none}.rail{display:flex;gap:14px;padding:8px 9vw 22px;scroll-padding-inline:9vw;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;overflow-x:auto}.rail article{flex:0 0 82vw;max-width:360px;scroll-snap-align:center;scroll-snap-stop:always;border:3px double #7d5a2f;border-radius:15px;background:#fffaf1;box-shadow:0 10px 25px #0002;overflow:hidden}.rail h3{margin:14px 12px 10px;font-size:clamp(1.25rem,6vw,1.55rem)}.photo{position:relative;height:min(92vw,390px)}.photo img{object-fit:cover}.rail p{margin:0;padding:11px 14px 16px;font-size:.98rem;line-height:1.45}.placeholder{padding:48px 20px;min-height:180px}.placeholder h2{font-size:2rem}.rulesHero{padding:68px 18px 52px;text-align:center;color:white;background:linear-gradient(#203b2999,#203b2999),url('/assets/route-2.jpg') center/cover}.rulesHero h1{font-size:clamp(2.6rem,13vw,4.3rem);margin:0}.rulesPage{max-width:950px;margin:auto;padding:32px 12px 56px}.rulesPage section{margin-bottom:16px;padding:20px 17px;border:2px double #8c683d;border-radius:14px;background:#fffaf0;box-shadow:0 8px 22px #0001}.rulesPage h2{color:var(--green);font-size:clamp(1.45rem,7vw,2rem)}.rulesPage p,.rulesPage li{font-size:1rem;line-height:1.65}.rulesPage ul{padding-right:22px}.admin{max-width:100%;margin:auto;padding:24px 12px 50px}.admin input,.admin textarea,.admin button{width:100%;min-height:48px;padding:12px;margin:6px 0;border:1px solid #b7aa95;border-radius:10px;font:inherit}.admin article{display:grid;grid-template-columns:1fr;gap:6px;padding:14px 4px;border-bottom:1px solid #ddd}
+.aboutSection{position:relative;padding:28px 10px 42px;background:radial-gradient(ellipse at 50% 0,#fffaf2,#e5d8c2 78%)}.aboutParchment{position:relative;isolation:isolate;max-width:1120px;margin:auto;display:block;padding:19px 22px 22px;border:7px solid #765238;outline:2px solid #b78b5d;outline-offset:-13px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#fff5e3,#ead1a7 58%,#d6ad79);box-shadow:inset 0 0 0 5px #d7b27d,inset 0 0 40px #5b32192b,0 25px 60px #35201150}.aboutParchment:before,.aboutParchment:after{content:'';position:absolute;top:13px;bottom:13px;width:6px;border-radius:8px;background:repeating-linear-gradient(0deg,#806e53 0 8px,#9e8865 9px 15px,#61533f 16px 19px);z-index:0}.aboutParchment:before{right:9px}.aboutParchment:after{left:9px}.aboutHeader{position:relative;z-index:2;width:100%;padding:0 0 clamp(106px,29vw,135px);text-align:center}.aboutLogo{width:clamp(100px,33vw,145px);height:auto;object-fit:contain;filter:drop-shadow(0 7px 9px #34201533)}.aboutHeader h2{font-family:'David Libre','Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:900;font-size:clamp(1.75rem,7.5vw,2.25rem);line-height:1.05;margin:-5px 0 0;color:#56341c}.aboutDecor{position:absolute!important;top:clamp(100px,26vw,125px)!important;width:clamp(76px,25vw,116px)!important;height:clamp(105px,34vw,148px)!important;border:4px solid #f8e9c7;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #9a754a,0 8px 15px #2c190d44;z-index:3}.aboutDecor img{object-fit:cover}.aboutLeft{left:8px!important;right:auto!important;transform:rotate(-12deg)!important}.aboutRight{right:8px!important;left:auto!important;transform:rotate(12deg)!important}.aboutCopy{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:0 3px;text-align:center}.aboutCopy p{font-family:'David Libre','Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:600;font-size:clamp(1.02rem,4vw,1.17rem);line-height:1.55;margin:0 0 9px;color:#4d3524;text-align:center;overflow-wrap:break-word}.aboutCopy p:last-child{margin-bottom:0}.aboutClosing{font-weight:900!important}.aboutClover{position:relative;width:46px;height:46px;margin:9px auto 0;filter:drop-shadow(0 7px 6px #0003)}.aboutClover img{width:46px;height:46px;object-fit:contain}.aboutSignature{text-align:center;margin-top:2px;color:#714a26;font-size:.95rem;font-weight:800}
+.faqSection{position:relative;isolation:isolate;padding:50px 11px 57px;background:radial-gradient(ellipse at 50% 5%,#fff8e9,#e8d5b6 75%);color:#4b301d}.faqSection:before{content:'';position:absolute;inset:11px 5px;z-index:-1;border:2px dashed #a77b4a4d;border-radius:17px}.faqIntro{text-align:center;margin:0 auto 23px;max-width:850px;padding:0 8px}.faqEyebrow{font-size:.98rem;font-weight:800;color:#8d6030}.faqIntro h2{font-family:'David Libre','Noto Serif Hebrew',serif;font-weight:900;font-size:clamp(2.3rem,6vw,4rem);margin:6px 0 10px;color:#5d371d}.faqIntro p{font-size:1.1rem;margin:0}.faqList{width:min(100%,950px);margin:auto;display:grid;gap:10px}.faqItem{overflow:hidden;border:2px double #8c6439;border-radius:11px;background:linear-gradient(145deg,#fff4db,#e9c996);box-shadow:inset 0 0 0 3px #fff5df,0 7px 16px #4d301d26}.faqItem summary{list-style:none;display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:9px;padding:13px 12px;min-height:58px;cursor:pointer;font-family:'David Libre','Noto Serif Hebrew',serif;font-weight:800;font-size:1.16rem}.faqItem summary::-webkit-details-marker{display:none}.faqItem summary:focus-visible{outline:3px solid #225b42;outline-offset:-5px}.faqNumber{font:800 .75rem Georgia,serif;color:#9b6d37;direction:ltr;text-align:center}.faqToggle{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#76502f;color:#fff1d7;font-size:1.25rem}.faqItem[open] .faqToggle{transform:rotate(45deg)}.faqAnswer{margin:0 13px 15px;padding:12px 7px 0;border-top:1px solid #ad895c77;font-family:'David Libre','Noto Serif Hebrew',serif}.faqAnswer p{font-size:1.06rem;line-height:1.65;margin:0}.faqRulesLink{display:inline-block;margin-top:12px;color:#2b6144;font-weight:900;text-decoration:underline}.faqBottom{text-align:center;margin:22px auto 0;font-size:1.05rem;font-weight:700}.faqBottom a{color:#236044;text-decoration:underline}
+.routeAdminBar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px}.routeAdminSecondary{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:2px solid #957449;border-radius:99px;background:#fff7e6;color:#4d3520;font-weight:800}.routeAdd{min-height:46px;padding:10px 19px;border:2px solid #8a683f;border-radius:999px;display:inline-flex;align-items:center;gap:8px;background:#2b573d;color:#fff9e8;font-weight:900;cursor:pointer}.routeActions{display:flex;gap:8px;justify-content:center;padding:0 12px 14px}.routeActions button{min-height:40px;display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #8b6a42;border-radius:9px;background:#fff2d7;color:#48301b}.routeEditorBackdrop{position:fixed;inset:0;z-index:200;background:#170e0cba;display:grid;place-items:center;padding:12px}.routeEditor{width:min(100%,520px);max-height:92dvh;overflow-y:auto;padding:22px;border:5px double #9a7040;border-radius:18px;background:linear-gradient(#fff6e6,#e7c897);box-shadow:0 20px 60px #0008;text-align:right}.routeEditorHead{display:flex;justify-content:space-between;align-items:center}.routeEditorHead h3{font-size:1.7rem;margin:0 0 15px}.routeEditorHead button{border:0;background:none}.routeEditor label{display:block;margin:10px 0;font-weight:800}.routeEditor input,.routeEditor textarea{display:block;width:100%;min-height:46px;padding:10px;margin-top:6px;border:1px solid #9c7851;border-radius:9px;background:#fffdf6;font:inherit;font-size:16px}.routeEditor textarea{min-height:92px}.routePreview{height:170px}.routePreview img{width:100%;height:100%;object-fit:contain}.routeEditorButtons{display:flex;gap:12px;margin-top:18px}.routeEditorButtons button{flex:1;min-height:48px;border:2px solid #8a683f;border-radius:9px;background:#fff6e6;font-weight:900}.routeEditorButtons button:last-child{background:#295b3e;color:white;display:flex;align-items:center;justify-content:center;gap:8px}.routeNotice{margin:10px auto;padding:10px;max-width:700px;color:#8b2b25;font-weight:800}
+/* Login: one compact control next to the original image cart, no second header. */
+.siteAuth{position:absolute;z-index:7;top:0;left:9.4%;height:5.9%;min-height:44px;display:flex;align-items:center;justify-content:center;direction:rtl}.siteAuth button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:5px 12px;border:1px solid #b7b1a3;border-radius:9px;background:#f5f0e7f2;color:#2a4634;font-size:clamp(.75rem,1.05vw,1rem);font-weight:800;box-shadow:0 2px 6px #0002;cursor:pointer;white-space:nowrap}.siteAuth button:hover{background:#e9e9db}.siteAuth button:focus-visible{outline:3px solid #2d6847;outline-offset:2px}.siteAuthBackdrop{position:fixed;inset:0;z-index:300;background:#170e0dbb;display:grid;place-items:center;padding:12px}.siteAuthDialog{position:relative;width:min(100%,440px);max-height:92dvh;overflow-y:auto;padding:26px;border:4px double #a57b48;border-radius:18px;background:linear-gradient(#fff8e8,#e7c997);box-shadow:0 20px 50px #0007}.siteAuthClose{position:absolute;top:10px;left:10px;border:0;background:none;cursor:pointer}.siteAuthDialog h2{font-size:1.8rem;margin:8px 0}.siteAuthDialog label{display:block;margin:12px 0;font-weight:800}.siteAuthDialog input{display:block;width:100%;height:48px;margin-top:6px;padding:10px;border:1px solid #97754a;border-radius:9px;background:#fff;font-size:16px}.siteAuthDialog form>button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:10px;background:#2c583d;color:white;font-weight:900}.siteAuthError{color:#9b2929;font-weight:800}
+@media(max-width:360px){.aboutParchment{padding-inline:18px}.aboutHeader{padding-bottom:112px}.aboutDecor{top:99px!important;width:25vw!important;height:35vw!important}.aboutCopy p{font-size:1rem;line-height:1.5}.rail{padding-inline:7vw;scroll-padding-inline:7vw}.rail article{flex-basis:86vw}.siteAuth{left:9.5%}.siteAuth button{padding:3px 5px;min-height:33px}.siteAuth button span{display:none}}
+@media(min-width:761px){.routes{padding:72px 4% 80px}.carousel{display:grid;grid-template-columns:52px 1fr 52px;gap:14px;max-width:1400px;margin:35px auto}.carousel>button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:#fff;color:var(--green)}.rail{padding:10px}.rail article{flex-basis:340px}.photo{height:360px}.aboutSection{padding:72px 18px 85px}.aboutParchment{padding:60px clamp(28px,8vw,110px) 48px;border-width:12px;border-radius:24px;outline-width:4px;outline-offset:-22px}.aboutHeader{padding-bottom:0}.aboutLogo{width:min(230px,60%)}.aboutHeader h2{font-size:clamp(2.2rem,5vw,3.7rem);margin:0 0 18px}.aboutDecor{top:44px!important;width:clamp(118px,14vw,180px)!important;height:clamp(175px,20vw,240px)!important;border-width:7px}.aboutLeft{left:48px!important;transform:rotate(-12deg)!important}.aboutRight{right:48px!important;transform:rotate(12deg)!important}.aboutCopy p{font-size:clamp(1.22rem,2.35vw,1.7rem);line-height:1.82;margin-bottom:13px}.aboutClover{position:absolute;left:42px;bottom:36px;width:104px;height:104px}.aboutClover img{width:104px;height:104px}.aboutSignature{margin-top:28px;font-size:1.15rem}.faqSection{padding:76px 18px 82px}.faqList{gap:13px}.faqItem summary{grid-template-columns:43px minmax(0,1fr) 34px;padding:17px 22px;font-size:clamp(1.14rem,2.3vw,1.45rem)}.faqAnswer{margin:0 22px 20px 79px;padding:15px 20px 0}.siteAuth{left:9.5%}}
+@media(min-width:1100px){.exactHero{height:calc(100vh - 76px);min-height:760px;aspect-ratio:auto}.exactHero>img{object-fit:cover;object-position:center top}.routes{max-width:1500px;margin:auto}.rail article{flex-basis:360px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail{scroll-behavior:auto}.faqToggle{transition:none}}
+/* Keep the existing 3D carousel presentation intact. */
+.carousel{perspective:1300px}.rail3d{padding-block:35px 45px;align-items:stretch}.rail3d .routeCard{position:relative;transform:perspective(1100px) rotateY(-5deg) translateY(5px);transform-origin:center;transition:transform .35s ease,box-shadow .35s ease,filter .35s ease;border:5px double #8b6133;border-radius:20px;background:linear-gradient(135deg,#fff9ed,#ebcfa2);box-shadow:0 8px 0 #ab8858,0 22px 34px #39241750,inset 0 0 0 3px #fff7e9}.rail3d .routeCard:nth-child(even){transform:perspective(1100px) rotateY(5deg) translateY(5px)}.rail3d .routeCard:hover,.rail3d .routeCard:focus-within{transform:perspective(1100px) rotateY(0) translateY(-10px) scale(1.025);box-shadow:0 11px 0 #ab8858,0 30px 44px #39241765}.rail3d .routeCard .photo{overflow:hidden}.rail3d .routeCard .photo img{object-fit:cover;transition:transform .45s ease}.rail3d .routeCard:hover .photo img{transform:scale(1.035)}
+/* Place login immediately below the original cart: no overlap with the contact hotspot. */
+.siteAuth{top:clamp(50px,6vw,90px);left:1.2%;height:auto;min-height:0}
+@media(max-width:760px){.siteAuth{top:clamp(48px,6vw,70px);left:1%}.siteAuth button span{display:none}.siteAuth button{min-width:36px;min-height:36px;padding:5px}}
+@media(prefers-reduced-motion:reduce){.rail3d .routeCard,.rail3d .routeCard .photo img{transition:none}.rail3d .routeCard:hover{transform:none}}
+
+===== END FILE: app/globals.css =====
+
+===== BEGIN FILE: app/extra-styles.css =====
+SOURCE ARTIFACT: extra-styles.css
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: f0745cba6196f372c0a10ba66e56b460bbdbd1ecc8f8b43a883e6971a7718eca
+----- CONTENT -----
+/* V10 login in hero and 3D routes carousel */
+.exactHero{isolation:isolate}.siteAuth{position:absolute;z-index:6;top:1%;left:1.5%;direction:rtl}.siteAuth button{display:flex;align-items:center;gap:7px;min-height:40px;padding:7px 12px;border:2px solid #8c693b;border-radius:99px;background:#fff5dfed;color:#3a2818;font-weight:800;cursor:pointer;box-shadow:0 5px 12px #0002}.siteAuthBackdrop{position:fixed;inset:0;z-index:300;background:#170e0dbb;display:grid;place-items:center;padding:12px}.siteAuthDialog{position:relative;width:min(100%,440px);padding:26px;border:4px double #a57b48;border-radius:18px;background:linear-gradient(#fff8e8,#e7c997);box-shadow:0 20px 50px #0007}.siteAuthClose{position:absolute;top:10px;left:10px;border:0;background:none;cursor:pointer}.siteAuthDialog h2{font-size:1.8rem;margin:8px 0}.siteAuthDialog label{display:block;margin:12px 0;font-weight:800}.siteAuthDialog input{display:block;width:100%;height:48px;margin-top:6px;padding:10px;border:1px solid #97754a;border-radius:9px;background:#fff;font-size:16px}.siteAuthDialog form>button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:10px;background:#2c583d;color:white;font-weight:900}.routes{overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#fff8ed,#e5cfae 85%)}.carousel{perspective:1300px}.rail3d{padding-block:35px 45px;align-items:stretch;scroll-snap-type:x mandatory}.rail3d .routeCard{position:relative;transform:perspective(1100px) rotateY(-5deg) translateY(5px);transform-origin:center;transition:transform .35s ease,box-shadow .35s ease,filter .35s ease;border:5px double #8b6133;border-radius:20px;background:linear-gradient(135deg,#fff9ed,#ebcfa2);box-shadow:0 8px 0 #ab8858,0 22px 34px #39241750,inset 0 0 0 3px #fff7e9;filter:saturate(.95)}.rail3d .routeCard:nth-child(even){transform:perspective(1100px) rotateY(5deg) translateY(5px)}.rail3d .routeCard:hover,.rail3d .routeCard:focus-within{transform:perspective(1100px) rotateY(0) translateY(-10px) scale(1.025);box-shadow:0 11px 0 #ab8858,0 30px 44px #39241765;filter:saturate(1.1)}.rail3d .routeCard .photo{overflow:hidden}.rail3d .routeCard .photo img{object-fit:cover;transition:transform .45s ease}.rail3d .routeCard:hover .photo img{transform:scale(1.035)}.routesHeading .routeAdd{margin-top:12px}.routeActions{display:flex;justify-content:center;gap:10px;padding:0 12px 15px}.routeActions button{display:flex;align-items:center;gap:5px;min-height:42px;padding:8px 13px;border:1px solid #a18157;border-radius:9px;background:#fff3dc;cursor:pointer}.routeEditorBackdrop{position:fixed;inset:0;z-index:250;background:#170e0dbb;display:grid;place-items:center;padding:12px}.routeEditor{width:min(100%,520px);max-height:92dvh;overflow-y:auto;padding:23px;border:5px double #9a7040;border-radius:18px;background:#f5dfb8;box-shadow:0 20px 55px #0008}.routeEditorHead{display:flex;align-items:center;justify-content:space-between}.routeEditorHead button{border:0;background:none}.routeEditor label{display:block;margin:12px 0;font-weight:800}.routeEditor input,.routeEditor textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px;border:1px solid #9c7851;border-radius:9px;background:#fff;font:inherit;font-size:16px}.routeEditor textarea{min-height:100px}.routePreview{height:175px}.routePreview img{width:100%;height:100%;object-fit:contain}.routeEditorButtons{display:flex;gap:10px;margin-top:15px}.routeEditorButtons button{flex:1;min-height:48px;border:2px solid #98754a;border-radius:9px;background:#fff8eb;font-weight:800}.routeEditorButtons button:last-child{display:flex;align-items:center;justify-content:center;gap:7px;background:#28553a;color:white}.routeNotice{color:#8a2727;text-align:center;font-weight:800}
+@media(max-width:760px){.siteAuth{top:1%;left:1%}.siteAuth button{min-height:35px;padding:5px 8px;font-size:.78rem}.rail3d .routeCard,.rail3d .routeCard:nth-child(even){transform:perspective(850px) rotateY(-3deg) translateY(3px)}.rail3d{padding-block:22px 33px}.rail3d .routeCard:hover{transform:none}.siteAuthDialog{padding:20px}}
+@media(prefers-reduced-motion:reduce){.rail3d .routeCard,.rail3d .routeCard .photo img{transition:none}.rail3d .routeCard:hover{transform:none}}
+
+===== END FILE: app/extra-styles.css =====
+
+===== BEGIN FILE: app/page.tsx =====
+SOURCE ARTIFACT: page 1.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 1a9ca39fd3d8f5709b7998f57d3feb58cd1bcc1c2f13f47a4417a51baaad47d0
+----- CONTENT -----
+import Image from 'next/image';
+import RoutesCarousel from '@/components/RoutesCarousel';
+import SiteAuth from '@/components/SiteAuth';
+
+const whatsapp = 'https://wa.me/972546699435';
+const navHotspots = [
+  { label: 'דף הבית', href: '/', cls: 'home' },
+  { label: 'על המשחק', href: '#about', cls: 'about' },
+  { label: 'איך משחקים?', href: '/rules', cls: 'rules' },
+  { label: 'מסלולים', href: '#routes', cls: 'routesLink' },
+  { label: 'שאלות ותשובות', href: '#faq', cls: 'faq' },
+  { label: 'צור קשר', href: whatsapp, cls: 'contact' },
+  { label: 'סל קניות', href: '#purchase', cls: 'cartLink' },
+];
+
+const questions = [
+  {q:'מה זה פק״ל?',a:'פק״ל הוא משחק קלפים ישראלי שנוצר בהשראת הטיולים, המקומות והחוויות שבדרך. המשחק משלב קלפי מסלול וקלפי מטיילים, ומזמין להכיר עוד פינות בארץ.'},
+  {q:'לכמה משתתפים המשחק מתאים?',a:'אפשר לשחק משני מטיילים ומעלה. המשחק מתאים לגיל 5 ומעלה.'},
+  {q:'כמה קלפים יש בחפיסה?',a:'בחפיסה 109 קלפים: 80 קלפי מסלול, 28 קלפי מטיילים ופקל״ף אישי אחד שממשיך איתכם גם לטיולים.'},
+  {q:'מה המטרה במשחק?',a:'לאסוף פק״ל שלם: קלף מסלול אחד מכל אחד מארבעת המשאבים, מים, אוכל, זמן ומורל. בסיום שואפים לצבור את הניקוד הגבוה ביותר.'},
+  {q:'איך מתחילים לשחק?',a:'מערבבים ומחלקים 7 קלפים לכל מטייל ועוד קלף למטייל המוביל, שהוא הצעיר ביותר. את יתר הקלפים מניחים במרכז כצידנית. בכל תור לוקחים קלף ומעבירים קלף הלאה.'},
+  {q:'מה עושים כשמקבלים קלף נסיך?',a:'אפשר להתמודד באמצעות קלף מסלול מהמשאב המתאים, לבטל אותו בעזרת מלכה או לשמור אותו ביד. נסיך שנשאר בסיום המשחק מפחית 3 נקודות.'},
+  {q:'איך יודעים מי ניצח?',a:'אחרי שמטייל מכריז ״פק״לי!״, יתר המטיילים מקבלים תור אחרון. מחשבים את הקלף הגבוה מכל משאב, מוסיפים בונוס ממלך פק״ל אם יש, ומפחיתים 3 נקודות לכל נסיך.'},
+  {q:'אפשר לשחק עם חוקים נוספים?',a:'בהחלט. אפשר לבחור מראש חוקי גיוון כמו ״טיול הפוך״, ״הכל נראה אותו דבר״ או ״המספר האישי שלי״. חשוב שכל המטיילים יסכימו עליהם לפני תחילת המשחק.'},
+  {q:'מה זה פקל״ף?',a:'זה הקלף האישי שלא משתתף במשחק הרגיל. קחו אותו לטיולים, הצטלמו איתו באתרים ובמסלולים בארץ ושתפו את החוויות שלכם.'},
+  {q:'איפה אפשר לקרוא את כל החוקים?',a:'בעמוד ״איך משחקים?״ באתר תמצאו את ההוראות המלאות, קלפי הפעולה ואפשרויות הגיוון.'},
+];
+
+export default function Home() {
+  return <main>
+    <section className="exactHero" aria-label="דף הבית של פק״ל">
+      <Image src="/assets/home-hero-exact.png" alt="פק״ל, משחק הקלפים הישראלי למטיילים" fill priority sizes="100vw" />
+      <nav className="heroImageNav" aria-label="ניווט ראשי מתוך עיצוב האתר">
+        {navHotspots.map(item => <a key={item.cls} className={`hotspot ${item.cls}`} href={item.href} aria-label={item.label} title={item.label} {...(item.cls === 'contact' ? {target:'_blank',rel:'noopener noreferrer'} : {})}><span className="srOnly">{item.label}</span></a>)}
+      </nav>
+      <SiteAuth />
+      <style>{`@media (min-width: 761px) {
+        /* Preserve the complete portrait artwork at its native 1024:1536 ratio. */
+        .exactHero {
+          width:100%!important;
+          height:auto!important;
+          min-height:0!important;
+          max-height:none!important;
+          aspect-ratio:1024 / 1536!important;
+          overflow:hidden!important;
+          background:#ede7dd!important;
+        }
+        .exactHero > img {
+          width:100%!important;
+          height:100%!important;
+          object-fit:contain!important;
+          object-position:center top!important;
+        }
+
+        /* Keep the original artwork and font exactly as designed. */
+        .exactHero .desktopPakalNav {display:none!important;}
+        .exactHero .heroImageNav {display:block!important;position:absolute;inset:0;z-index:6;pointer-events:none;}
+        .exactHero .heroImageNav .hotspot {
+          display:block!important;top:0!important;
+          height:5.9%!important;
+          min-height:0!important;pointer-events:auto!important;
+          background:transparent!important;
+        }
+        .exactHero .heroImageNav .hotspot:focus-visible {
+          outline:3px solid #245439!important;outline-offset:-4px;
+          background:#fff3!important;
+        }
+        /* Login sits just below the image menu, not over a menu link. */
+        .exactHero .siteAuth {
+          position:absolute!important;z-index:8!important;
+          top:6.2%!important;
+          left:clamp(8px,1.3vw,25px)!important;
+          width:auto!important;height:auto!important;min-height:0!important;
+          padding:0!important;background:transparent!important;border:0!important;
+        }
+        .exactHero .siteAuth button {
+          display:flex!important;flex-direction:row!important;align-items:center!important;
+          gap:8px!important;min-height:44px!important;height:auto!important;width:auto!important;
+          padding:8px 15px!important;margin:0!important;
+          background:linear-gradient(145deg,#f8efdc,#e4d2ae)!important;
+          color:#29442f!important;border:2px solid #967348!important;
+          border-radius:12px!important;box-shadow:0 5px 14px #32211245!important;
+          font-family:'David Libre','Noto Serif Hebrew',serif!important;
+          font-size:clamp(15px,1.15vw,19px)!important;font-weight:800!important;
+        }
+        .exactHero .siteAuth button svg {width:21px!important;height:21px!important;}
+        .exactHero .siteAuth button span {display:inline!important;}
+        .exactHero .siteAuth button:hover {background:#f4e2bd!important;}
+      }
+      @media (max-width:760px) {
+        .exactHero .desktopPakalNav {display:none!important;}
+      }`}</style>
+    </section>
+    <RoutesCarousel />
+    <section id="about" className="aboutSection">
+      <div className="aboutParchment">
+        <div className="aboutDecor aboutLeft"><Image src="/assets/about-adventure-left.jpg" alt="קלף מסלול מקורי של פק״ל" fill sizes="(max-width:760px) 100px, 170px" /></div>
+        <div className="aboutDecor aboutRight"><Image src="/assets/about-adventure-right.jpg" alt="קלף נוסף מחפיסת פק״ל" fill sizes="(max-width:760px) 100px, 170px" /></div>
+        <div className="aboutHeader"><Image src="/assets/logo.png" alt="פק״ל נהנים בכל דרך" width={230} height={140} className="aboutLogo" /><h2>על המשחק</h2></div>
+        <div className="aboutCopy">
+          <p>משחק קלפים ישראלי שנוצר מתוך אהבה לטיולים, למקומות ולחוויות שבדרך.</p>
+          <p>המשחק מזמין אתכם לגלות, לחוות ולהכיר את הארץ. במסלולים שבחפיסה, בשביל ליד הבית או בכל מקום שהדרך תיקח אתכם.</p>
+          <p>קחו <strong>פק״ל</strong> איתכם וצאו לדרך, צרו חוויות, ושתפו אותן עם אחרים.</p>
+          <p className="aboutClosing">כי בסוף לא משנה לאן מטיילים, העיקר שיוצאים להכיר עוד פינה קסומה בארץ ישראל.</p>
+        </div>
+        <div className="aboutClover"><Image src="/assets/clover.png" alt="תלתן מתוך עולם המשחק" width={104} height={104} /></div>
+        <div className="aboutSignature">נהנים בכל דרך</div>
+      </div>
+    </section>
+    <section id="faq" className="faqSection" aria-labelledby="faq-title">
+      <div className="faqIntro"><span className="faqEyebrow">פותחים את המפה</span><h2 id="faq-title">שאלות ותשובות</h2><p>כל מה שכדאי לדעת לפני שיוצאים לדרך עם פק״ל</p></div>
+      <div className="faqList">
+        {questions.map((item,index)=><details className="faqItem" key={item.q}><summary><span className="faqNumber">{String(index+1).padStart(2,'0')}</span><span className="faqQuestion">{item.q}</span><span className="faqToggle" aria-hidden="true">+</span></summary><div className="faqAnswer"><p>{item.a}</p>{index===9&&<a href="/rules" className="faqRulesLink">לכל חוקי המשחק ←</a>}</div></details>)}
+      </div>
+      <div className="faqBottom">לא מצאתם תשובה? <a href={whatsapp} target="_blank" rel="noopener noreferrer">דברו איתנו ←</a></div>
+    </section>
+    <section id="contact" className="placeholder"><h2>צור קשר</h2><p><a href={whatsapp} target="_blank" rel="noopener noreferrer">שלחו לנו הודעה בוואטסאפ</a></p></section>
+    <section id="purchase" className="placeholder"><h2>רכישה</h2><p>אפשרויות הרכישה יחוברו בהמשך.</p></section>
+  </main>;
+}
+
+===== END FILE: app/page.tsx =====
+
+===== BEGIN FILE: app/routes-gallery/page.tsx =====
+SOURCE ARTIFACT: routes-gallery-page.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 1de9ab8c44229f91d1d081305364fc65a6738a98c6f88293d7f0670913472438
+----- CONTENT -----
+'use client';
+import Image from 'next/image';
+import {useEffect,useMemo,useState} from 'react';
+import {db} from '@/components/SiteAuth';
+import RouteFacts from '@/components/RouteFacts';
+import {X,ArrowRight,SlidersHorizontal,RotateCcw} from 'lucide-react';
+import styles from './routes-gallery.module.css';
+type Route={id:string;title:string;image_url:string;resource:string;number:number;deck:number;region:string;routeType:string;distance:string;difficulty:string;season:string;family:string;description:string;tip:string;verification:string};
+const fields:[keyof Route,string][]=[['region','אזור בארץ'],['description','תיאור קצר'],['tip','טיפ של פק״ל']];
+const norm=(s:unknown)=>String(s??'').trim().replace(/[״׳]/g,'').toLowerCase();
+const regionGroup=(s:string)=>{const x=norm(s);if(!x)return '';if(/ים המלח|מדבר יהודה|קומראן|עין גדי|עין בוקק|בקעת הירדן|בנימין|שומרון|ירושלים|שפלת יהודה|לכיש/.test(x))return 'מרכז';if(/נגב|ערבה|אילת|רמון|מכתש|דימונה|ניצנה|באר שבע|צין|דרום/.test(x))return 'דרום';if(/גליל|גולן|חרמון|כנרת|כרמל|חיפה|עמק יזרעאל|עמק החולה|עמק המעיינות|בית שאן|רמות מנשה|צפון/.test(x))return 'צפון';if(/שפלה|שרון|גוש דן|תל אביב|מרכז/.test(x))return 'מרכז';return ''};
+const familyGroup=(s:string)=>{const x=norm(s);if(!x||/לא ידוע|לא צוין|תלוי|לבדוק/.test(x))return '';if(/לא מתאים|אינו מתאים|לא מומלץ|לא למשפחות/.test(x))return 'לא מתאים';if(/מתאים|כן|משפחות|ילדים/.test(x))return 'מתאים';return ''};
+const km=(s:string)=>{const x=norm(s).replace(',','.');const m=x.match(/(\d+(?:\.\d+)?)/);return m?Number(m[1]):null};
+const lengthGroup=(s:string)=>{const n=km(s);return n===null?'':n<=3?'קצר':n<=7?'בינוני':'ארוך'};
+const difficultyGroup=(s:string)=>{const x=norm(s);return /קשה|מאתגר/.test(x)?'קשה':/בינוני/.test(x)?'בינוני':/קל/.test(x)?'קל':''};
+const options=(items:Route[],key:keyof Route)=>Array.from(new Set(items.map(r=>String(r[key]||'').trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'he'));
+export default function RoutesGallery(){
+ const [status,setStatus]=useState<'loading'|'denied'|'ready'|'error'>('loading');const [items,setItems]=useState<Route[]>([]);const [selected,setSelected]=useState<Route|null>(null);const [message,setMessage]=useState('');
+ const [search,setSearch]=useState(''),[resource,setResource]=useState(''),[region,setRegion]=useState(''),[family,setFamily]=useState(''),[difficulty,setDifficulty]=useState(''),[length,setLength]=useState(''),[season,setSeason]=useState(''),[routeType,setRouteType]=useState(''),[deck,setDeck]=useState(''),[sort,setSort]=useState('number');const [filtersOpen,setFiltersOpen]=useState(false);
+ useEffect(()=>{if(!db){setStatus('error');setMessage('Supabase לא הוגדר');return}const client=db;let live=true;async function load(){const {data:{session}}=await client.auth.getSession();if(!live)return;if(!session){setItems([]);setSelected(null);setStatus('denied');return}try{const response=await fetch('/api/pakal-card-gallery',{headers:{Authorization:`Bearer ${session.access_token}`},cache:'no-store'});if(!live)return;if(response.status===401){setStatus('denied');return}const payload=await response.json();if(!response.ok)throw Error(payload.error||'Request failed');setItems(payload.routes||[]);setStatus('ready')}catch(e){if(live){setMessage(e instanceof Error?e.message:'שגיאת טעינה');setStatus('error')}}}void load();const {data}=client.auth.onAuthStateChange(()=>{if(live)void load()});return()=>{live=false;data.subscription.unsubscribe()}},[]);
+ useEffect(()=>{if(!selected)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setSelected(null)};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[selected]);
+ const filtered=useMemo(()=>items.filter(r=>{const q=norm(search);return (!q||norm([r.title,r.id,r.number,r.description].join(' ')).includes(q))&&(!resource||r.resource===resource)&&(!region||regionGroup(r.region)===region)&&(!family||familyGroup(r.family)===family)&&(!difficulty||difficultyGroup(r.difficulty)===difficulty)&&(!length||lengthGroup(r.distance)===length)&&(!season||norm(r.season).includes(norm(season)))&&(!routeType||r.routeType===routeType)&&(!deck||String(r.deck)===deck)}).sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'he'):sort==='distance'?(km(a.distance)??Infinity)-(km(b.distance)??Infinity):Number(a.id.split('-').pop())-Number(b.id.split('-').pop())),[items,search,resource,region,family,difficulty,length,season,routeType,deck,sort]);
+ const clear=()=>{setSearch('');setResource('');setRegion('');setFamily('');setDifficulty('');setLength('');setSeason('');setRouteType('');setDeck('');setSort('number')};
+ const select=(label:string,value:string,onChange:(v:string)=>void,values:string[])=> <label className="pgField"><span>{label}</span><select value={value} onChange={e=>onChange(e.target.value)}><option value="">הכול</option>{values.map(v=><option key={v} value={v}>{v}</option>)}</select></label>;
+ return <main className={styles.page} dir="rtl"><div className={styles.wrap}><a href="/#routes" className={styles.back}><ArrowRight size={18}/> חזרה למסלולים</a><header className={styles.heading}><p>יומן המסע של פק״ל</p><h1>כל המסלולים</h1><span>בחרו קלף כדי לגלות את פרטי המסלול</span></header>
+ {status==='loading'&&<p className={styles.message}>טוענים מסלולים...</p>}{status==='denied'&&<div className={styles.message}>יש להתחבר באתר כדי לצפות בגלריה. <a href="/">חזרה לדף הבית</a></div>}{status==='error'&&<p role="alert" className={styles.message}>לא ניתן לטעון את המסלולים: {message}</p>}
+ {status==='ready'&&<><section className="pgFilters" aria-label="סינון מסלולים"><div className="pgTop"><label className="pgSearch"><span>חיפוש מסלול או מספר קלף</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="לדוגמה: נחל אוג"/></label><button type="button" className="pgToggle" onClick={()=>setFiltersOpen(v=>!v)} aria-expanded={filtersOpen}><SlidersHorizontal size={18}/> סינון מתקדם</button><button type="button" className="pgClear" onClick={clear}><RotateCcw size={16}/> ניקוי סינון</button></div><div className={`pgChoices ${filtersOpen?'pgExpanded':''}`}>{select('אייקון / משאב',resource,setResource,['אוכל','מים','זמן','מורל'])}{select('אזור בארץ',region,setRegion,['צפון','מרכז','דרום'])}{select('התאמה למשפחות',family,setFamily,['מתאים','לא מתאים'])}{select('רמת קושי',difficulty,setDifficulty,['קל','בינוני','קשה'])}{select('אורך מסלול',length,setLength,['קצר','בינוני','ארוך'])}{select('עונה מומלצת',season,setSeason,['אביב','קיץ','סתיו','חורף'])}{select('סוג מסלול',routeType,setRouteType,options(items,'routeType'))}{select('חפיסה',deck,setDeck,['1','2'])}{select('מיון',sort,setSort,['number','title','distance'].map(x=>x))}</div><p className="pgHint">סינון האזור מבוסס על האזור הרשום במסלול. נתונים חסרים אינם משויכים אוטומטית.</p></section><p className={styles.count}>מציגים {filtered.length} מתוך {items.length} קלפי מסלול</p>{filtered.length===0?<p className={styles.message}>לא נמצאו מסלולים התואמים לסינון. <button type="button" onClick={clear}>ניקוי סינון</button></p>:<div className={styles.grid}>{filtered.map(route=><button type="button" key={route.id} className={styles.card} aria-label={`פרטי המסלול: ${route.title}`} onClick={()=>setSelected(route)}><div className={styles.image}><Image src={route.image_url} alt={`קלף ${route.title}`} fill sizes="(max-width:640px) 80vw, (max-width:1024px) 42vw, 22vw"/></div></button>)}</div>}</>}
+ </div>{selected&&<div className={styles.backdrop} onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><div className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="route-dialog-title" dir="rtl"><button type="button" className={styles.close} onClick={()=>setSelected(null)} aria-label="סגירה"><X/></button><div className={styles.dialogImage}><Image src={selected.image_url} alt={selected.title} fill sizes="(max-width:640px) 80vw, 280px"/></div><h2 id="route-dialog-title">{selected.title}</h2><RouteFacts routeType={selected.routeType} distance={selected.distance} difficulty={selected.difficulty} season={selected.season} family={selected.family}/>{fields.map(([key,label])=>{const value=selected[key];return value?<div className={styles.detail} key={key}><strong>{label}</strong><span>{String(value)}</span></div>:null})}{selected.verification&&<p className={styles.verification}>הערת אימות: {selected.verification}</p>}<p className={styles.disclaimer}>יש לבדוק תנאי שטח, מזג אוויר, הגבלות גישה והוראות הרשויות לפני היציאה.</p></div></div>}
+ <style>{`.pgFilters{background:#fff9ed;border:1px solid #c5a675;border-radius:18px;padding:18px;margin:20px 0;box-shadow:0 4px 14px #30251410}.pgTop{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.pgSearch{flex:1;min-width:200px}.pgSearch span,.pgField span{display:block;font-weight:700;color:#31553c;margin-bottom:6px}.pgSearch input,.pgField select{box-sizing:border-box;width:100%;border:1px solid #b9a37e;border-radius:10px;background:white;color:#263f2c;padding:11px;font:inherit;min-height:44px}.pgToggle,.pgClear{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #a68753;border-radius:10px;background:#e9dfc8;color:#294a34;padding:11px 14px;cursor:pointer;font:inherit;font-weight:700;min-height:44px}.pgChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:15px}.pgHint{font-size:.82rem;color:#675e4e;margin:10px 0 0}@media(max-width:720px){.pgChoices{display:none;grid-template-columns:repeat(2,minmax(0,1fr))}.pgChoices.pgExpanded{display:grid}.pgTop>*{flex:1 1 100%}.pgToggle,.pgClear{flex:1 1 40%}}`}</style></main>;
+}
+
+===== END FILE: app/routes-gallery/page.tsx =====
+
+===== BEGIN FILE: app/terms/page.tsx =====
+SOURCE ARTIFACT: PAKAL_TERMS_UPDATED.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 9c70061097e29fb7a8003949472706f6ef9017c9399d97b45d56df3145e208b3
+----- CONTENT -----
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "תנאי שימוש ובטיחות מטיילים | פק״ל", description: "תנאי השימוש באתר פק״ל, מידע על מסלולים, בטיחות, ניווט וזכויות משתמשים" };
+const updated = "21.12.2026";
+const sections = [
+  {title:"1. כללי וזהות מפעיל האתר",body:"אתר פק״ל (להלן: \"האתר\") מציג מידע על משחק הקלפים פק״ל, מסלולי טיול, מקומות בישראל ותכנים נלווים. שימוש באתר כפוף לתנאים אלה ולדין החל. המונח \"מפעיל האתר\" מתייחס לגורם המשפטי המפעיל את האתר, שפרטיו יפורסמו באזור פרטי העסק ויצירת הקשר. יש להשלים ולוודא פרטים אלה לפני פרסום התקנון כמסמך סופי. אם אינך מסכים לתנאים, ניתן להימנע משימוש באתר; אין בכך כדי לגרוע מזכויות המוקנות לך בדין."},
+  {title:"2. מהות המידע והיעדר שירות הדרכה",body:"התכנים מיועדים למידע כללי, היכרות, פנאי והעשרה. האתר והמשחק אינם מהווים שירות הדרכת טיולים, ליווי בשטח, שירות חילוץ, שירות ניווט מוסמך, חוות דעת בטיחותית או ייעוץ רפואי. הצגת מסלול באתר אינה המלצה אישית לצאת אליו ואינה אישור שהוא פתוח, מותר, נגיש או בטוח."},
+  {title:"3. שינויים במסלולים ובתנאי השטח",body:"פרטי מסלול, לרבות אורכו, משכו, דרגת קושי, התאמתו למשפחות, דרכי גישה, נקודות התחלה וסיום, זמינות מים, שעות פעילות, סימון שבילים ומצב הכניסה, עשויים להשתנות ללא הודעה מוקדמת. ייתכנו סגירות עקב מזג אוויר, שיטפונות, שריפות, מפולות, עבודות, שינויים בשטח, הוראות רשויות או נסיבות ביטחוניות. המידע עשוי להיות חלקי, שגוי או לא מעודכן. יש לבדוק את המצב בפועל מול הרשויות המוסמכות, שילוט בשטח ומקורות רשמיים סמוך ככל האפשר ליציאה. במקרה של סתירה, יש לפעול לפי הוראות הרשויות והשילוט החוקי בשטח."},
+  {title:"4. אחריות והיערכות המטייל",body:"כל מטייל נדרש להפעיל שיקול דעת עצמאי ולבחון את התאמת המסלול לגיל, לכושר, לניסיון, למצב הבריאותי וליכולות כלל המשתתפים, לרבות קטינים. יש להצטייד במים, מזון, לבוש, נעלי הליכה, אמצעי תקשורת וניווט וציוד בטיחות בהתאם לנסיבות; לבדוק תחזית והתראות; לתכנן שעות אור וזמן חזרה; לעדכן אדם נוסף בתוכנית; ולהישמע להוראות הרשויות. אין להיכנס לשטח סגור, לשטח אש פעיל, למקום שהכניסה אליו אסורה או לאזור מסוכן. הטיול וההחלטות בשטח הם באחריות המטייל, בכפוף לאחריות שלא ניתן לשלול לפי דין."},
+  {title:"5. סיכונים בטבע ומסלולי מים",body:"טיול בטבע עשוי לכלול סיכונים כגון נפילה, החלקה, מצוקים, אבנים מתדרדרות, שיטפונות, חום וקור קיצוניים, התייבשות, בעלי חיים, צמחייה, היעדר קליטה סלולרית, זרמי מים, זיהום מים וסכנות ביטחוניות. הופעת מקור מים בתמונה או בתיאור אינה אישור לשחייה, רחצה, קפיצה, שתייה או כניסה למים. אין לצאת למסלול כאשר קיימת אזהרה או הוראת סגירה של רשות מוסמכת."},
+  {title:"6. התאמה למשפחות, מרחקים ורמות קושי",body:"סימונים כגון \"מתאים למשפחות\", \"מתאים לילדים\", \"קל\" או \"בינוני\" הם הערכות כלליות בלבד ואינם מבטיחים התאמה לאדם מסוים. זמני הליכה ומרחקים הם נתונים משוערים ועשויים להשתנות לפי נקודת היציאה, מזג האוויר, מצב השביל, עצירות וקצב ההליכה. על המבוגר האחראי להעריך את התאמת הטיול לקטינים המלווים אותו."},
+  {title:"7. מפות, קישורי ניווט וקובצי GPX",body:"מפות, קואורדינטות, קישורי Waze וקובצי GPX, ככל שיוצגו, נועדו לסיוע בהתמצאות בלבד. ייתכנו שגיאות מיקום, מסלולים ישנים, דרכי גישה חסומות או הפניה לדרך שאינה מתאימה להליכה או לרכב. אין להסתמך עליהם כמקור ניווט יחיד או כתחליף למפה מעודכנת, לסימון שבילים, לשילוט ולהוראות הרשויות. שירותי ניווט חיצוניים כפופים לתנאי השימוש שלהם."},
+  {title:"8. קישורים ושירותי צד שלישי",body:"האתר עשוי לכלול קישורים לאתרים, מפות, מערכות תשלום, שירותי התחברות או שירותים חיצוניים. קישור אינו מהווה אישור לדיוק המידע או לתקינות השירות החיצוני. השימוש בשירות חיצוני כפוף לתנאיו ולמדיניות הפרטיות שלו. אין בסעיף זה כדי לגרוע מחובות מפעיל האתר לפי דין."},
+  {title:"9. זכויות יוצרים וקניין רוחני",body:"שם המשחק, הלוגו, עיצוב הקלפים, טקסטים, תמונות, איורים ותכנים אחרים עשויים להיות מוגנים בזכויות יוצרים, סימני מסחר או זכויות אחרות של מפעיל האתר או בעלי זכויות שלישיים. אין להעתיק, להפיץ, למכור, להעמיד לרשות הציבור או לעשות שימוש מסחרי בתוכן ללא הרשאה מתאימה, למעט שימוש המותר לפי דין. קרדיט ליוצר אינו מחליף הרשאת שימוש. מי שסבור שתוכן מפר זכויות מוזמן לפנות באמצעות פרטי יצירת הקשר באתר ולפרט את היצירה והזכות הנטענת."},
+  {title:"10. שימוש מותר באתר",body:"אין לבצע שימוש העלול לפגוע בפעילות האתר או באחרים, לרבות גישה בלתי מורשית לחשבונות או למידע, ניסיונות לעקוף מנגנוני אבטחה, הפצת קוד זדוני, התחזות, איסוף מידע אישי שלא כדין או שימוש מסחרי אוטומטי בתוכן בניגוד לדין. מפעיל האתר רשאי לנקוט צעדים סבירים וחוקיים להגנה על השירות ועל המשתמשים."},
+  {title:"11. חשבונות משתמשים וקטינים",body:"אם נדרשת התחברות, המשתמש אחראי לשמירת סודיות פרטי הגישה שלו ולהודעה על חשד לשימוש בלתי מורשה. שימוש של קטינים כפוף לפיקוח מתאים של הורה או אפוטרופוס בהתאם לנסיבות ולדין. אין למסור מידע אישי של אחר ללא הרשאה. פרטי האיסוף והעיבוד יוסדרו במדיניות הפרטיות."},
+  {title:"12. רכישה, אספקה וביטול עסקאות",body:"אם האתר מאפשר רכישת משחק או מוצר, פרטי המוצר, המחיר, עלויות המשלוח, זמני האספקה, אמצעי התשלום, דרכי הביטול וההחזרה יוצגו לפני ההזמנה ובמסמכי הרכישה המתאימים. עסקאות כפופות להוראות חוק הגנת הצרכן ולדין החל, לרבות זכויות ביטול, החזר וטיפול בפגם או באי התאמה. אין בתנאים אלה כדי לצמצם זכות צרכנית שאינה ניתנת להתניה. תנאי רכישה מפורטים יפורסמו במסמך נפרד לפני הפעלת רכישה בפועל."},
+  {title:"13. פרטיות, עוגיות ואבטחת מידע",body:"איסוף מידע אישי, שימוש בו, מסירתו לגורמים אחרים ושמירתו יתוארו במדיניות הפרטיות, בהתאם לפעילות בפועל ולדין. השימוש בעוגיות ובטכנולוגיות דומות יפורט במדיניות Cookies, וכאשר נדרשת הסכמה יופעל מנגנון בחירה מתאים. אין התחייבות לאבטחה מוחלטת, אך אין בכך כדי לגרוע מחובות אבטחת מידע החלות על מפעיל האתר."},
+  {title:"14. זמינות, תיקונים ועדכוני תוכן",body:"מפעיל האתר רשאי לבצע תחזוקה, תיקונים ושינויים סבירים באתר ובתכניו. ייתכנו תקלות, הפסקות שירות או שגיאות. אין התחייבות לזמינות רציפה או לעדכון מיידי של כל פרט, אולם תלונות על מידע שגוי או מסוכן ייבחנו באופן סביר ובהתאם לחובות החלות על מפעיל האתר."},
+  {title:"15. מגבלות אחריות",body:"המידע מוצג לשימוש כללי, ויש לאמת אותו באופן עצמאי לפני הסתמכות עליו. ככל שהדין מאפשר, מפעיל האתר אינו נושא באחריות לנזקים שנובעים מהסתמכות בלתי סבירה על מידע כללי או משימוש בשירות חיצוני שאינו בשליטתו. אין בסעיף זה כדי לפטור מאחריות בגין רשלנות, מצג מטעה, הפרת חובה חקוקה, פגיעה בזכויות צרכן או כל אחריות אחרת שלא ניתן להגביל או לשלול לפי דין. כל טענה תיבחן לפי נסיבותיה והדין החל."},
+  {title:"16. שינויים בתנאים",body:"ייתכן שנעדכן תנאים אלה עקב שינויי שירות, דין או פעילות. תאריך העדכון יוצג בדף זה. שינוי מהותי יובא לידיעת משתמשים באופן המתאים לנסיבות ולדין; לא ייעשה שימוש בסעיף זה לשינוי רטרואקטיבי בלתי חוקי של זכויות שנרכשו."},
+  {title:"17. דין חל, בירורים ופניות",body:"על השימוש באתר יחול הדין הישראלי, בכפוף לכל דין קוגנטי או הוראה מחייבת אחרת. אין בהוראה זו כדי לשלול סמכות שיפוט או זכות פנייה הנתונות לצרכן על פי דין. לפניות בדבר בטיחות, פרטיות, נגישות, זכויות יוצרים או תנאי שימוש ניתן להשתמש בערוץ יצירת הקשר המופיע באתר. יש לפרסם פרטי עסק ודרכי התקשרות מלאים ונכונים לפני הפעלה מסחרית."},
+];
+export default function Page(){return <main dir="rtl" style={{maxWidth:920,margin:"0 auto",padding:"clamp(30px,5vw,65px) 22px",fontFamily:"inherit",lineHeight:1.85,color:"#352516"}}>
+<a href="/" style={{color:"#27543c",textDecoration:"underline"}}>חזרה לאתר</a>
+<h1 style={{fontSize:"clamp(28px,5vw,39px)",margin:"20px 0 6px"}}>תנאי שימוש ובטיחות מטיילים</h1>
+<p style={{margin:"0 0 22px",color:"#645844"}}>עודכן לאחרונה: {updated}</p>
+<div style={{background:"#fff4dc",border:"2px solid #a87b43",borderRadius:12,padding:"15px 19px",marginBottom:28}}><strong>חשוב לפני כל טיול</strong><p style={{margin:"7px 0 0"}}>הופעת מסלול באתר אינה אישור לכך שהוא פתוח או בטוח. יש לבדוק התראות, מזג אוויר, מצב שבילים והוראות רשויות לפני היציאה, ולא להיכנס למסלול סגור או מסוכן.</p></div>
+<nav aria-label="קישורים למסמכי האתר" style={{display:"flex",flexWrap:"wrap",gap:16,marginBottom:28}}><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><a href="/#contact">יצירת קשר</a></nav>
+{sections.map((s,i)=><section key={i} style={{marginBottom:28,paddingBottom:15,borderBottom:"1px solid #d7c7ac"}}><h2 style={{fontSize:"clamp(20px,3vw,24px)",margin:"0 0 8px",color:"#25452f"}}>{s.title}</h2><p style={{margin:0,whiteSpace:"pre-line"}}>{s.body}</p></section>)}
+<p style={{background:"#f7ead2",padding:15,borderRadius:9}}>התקנון כפוף לדין החל. במקרה של סתירה בין תנאי האתר לבין הוראה מחייבת בדין, תגבר הוראת הדין.</p>
+<a href="/" style={{color:"#27543c",textDecoration:"underline"}}>חזרה לדף הבית</a>
+</main>;}
+===== END FILE: app/terms/page.tsx =====
+
+===== BEGIN FILE: app/privacy/page.tsx =====
+SOURCE ARTIFACT: PAKAL_PRIVACY_UPDATED.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: a85c66f624ff2a6f91eabf4207a524e817296cd5dd13dc15925500d355371b83
+----- CONTENT -----
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "מדיניות פרטיות | פק״ל", description: "מידע על איסוף ושימוש במידע אישי באתר פק״ל" };
+const sections = [
+{title:"1. זהות הגורם האחראי ומטרת המדיניות",body:"מדיניות זו מסבירה כיצד עשוי להיאסף ולהיות מעובד מידע אישי במסגרת אתר פק״ל. בעל השליטה במידע הוא הגורם המפעיל את האתר. יש לפרסם את שמו המשפטי המלא, פרטי העסק ודרך התקשרות ישירה בענייני פרטיות לפני פרסום מדיניות זו כנוסח סופי. המדיניות חלה על האתר ועל ממשקי החשבון והפנייה המשולבים בו, ולא על שירותים חיצוניים בעלי מדיניות עצמאית."},
+{title:"2. מידע הנמסר על ידי המשתמש",body:"בעת הרשמה, התחברות, פנייה או רכישה, ככל שהשירות זמין, עשויים להימסר פרטים כגון כתובת דוא״ל, שם, מספר טלפון, תוכן פנייה, פרטי הזמנה וכתובת משלוח. המידע הנאסף בפועל תלוי בפעולה שהמשתמש מבצע ובשדות המופיעים בממשק. אין למסור מידע אישי של אדם אחר ללא הרשאה."},
+{title:"3. נתונים טכניים ומזהים מקוונים",body:"בעת השימוש באתר עשויים להיווצר נתונים טכניים הנחוצים להפעלתו ולאבטחתו, כגון כתובת IP, סוג דפדפן, זמני גישה, נתוני שגיאות, מזהי התחברות או פרטי מכשיר. היקף המידע תלוי בתשתית האחסון, בספקי השירות ובהגדרותיהם בפועל. אין באמור הצהרה כי כל סוגי הנתונים הללו נאספים באתר; יש לאמת את הרשימה מול המערכות הפעילות."},
+{title:"4. חשבונות משתמשים ושירות Supabase",body:"האתר כולל ממשקי התחברות וניהול הרשאות, ונעשה שימוש בקוד המשתלב עם שירות Supabase לצורכי חשבון וגישה למידע. בהתאם להגדרות בפועל, ספק השירות עשוי לעבד מזהי חשבון, נתוני אימות, מזהי הפעלה ונתונים הנחוצים לניהול הרשאות. פרטי המיקום, שמירת המידע והעברות אפשריות ייקבעו לאחר בדיקת הגדרות הפרויקט וההסכמים הרלוונטיים."},
+{title:"5. מטרות השימוש במידע",body:"מידע אישי עשוי לשמש לצורך מענה לפניות, יצירת חשבון והתחברות, בקרת הרשאות, אספקת שירות שהתבקש, טיפול בהזמנה אם קיימת, אבטחת האתר, טיפול בתקלות וקיום חובות משפטיות. שימוש למטרות שיווק או למטרות נוספות שאינן נדרשות למתן השירות ייבחן בנפרד וייעשה רק כאשר קיים בסיס חוקי מתאים, לרבות הסכמה ככל שנדרשת."},
+{title:"6. חובת יידוע ובחירה",body:"בעת בקשת מידע אישי יוצג, במקום המתאים, הסבר על מטרת הבקשה, זהות הגורם האוסף, הנמענים האפשריים, האם מסירת המידע חובה או רשות ומהי תוצאת אי-המסירה. ככל שנדרשת הסכמה, היא תתבקש באופן ברור ומדעת. מסירת מידע שאינו הכרחי תישאר לבחירת המשתמש, בכפוף לתנאי השירות והדין."},
+{title:"7. ספקים חיצוניים והעברת מידע",body:"לצורך תפעול האתר עשויים להיעשות שימוש בשירותי אחסון, אימות, תשתית, משלוחים, סליקה או תמיכה. מידע יועבר רק במידה הנדרשת למטרה חוקית ובכפוף להסדרים מתאימים. לפני פרסום סופי יש לזהות את הספקים הפעילים, את סוגי המידע הנמסרים להם ואת המדינות שבהן הוא עשוי להיות מעובד. קישור לשירות חיצוני אינו מעיד בהכרח על העברת מידע אליו לפני לחיצה."},
+{title:"8. Cookies וטכנולוגיות דומות",body:"האתר עשוי להשתמש באמצעים טכניים הנחוצים להפעלת התחברות ושירותים. אם מופעלים כלי מדידה, התאמה אישית או שיווק המשתמשים בעוגיות או במזהים דומים, יש לפרט את שמם, מטרתם, משך פעולתם ואפשרויות הבחירה. כאשר נדרשת הסכמה לעוגיות שאינן חיוניות, הן לא יופעלו לפני קבלתה. ניתן לנהל עוגיות גם בהגדרות הדפדפן, אך חסימת אמצעים חיוניים עלולה לפגוע בפעולת שירותים מסוימים."},
+{title:"9. דיוור שיווקי",body:"לא יישלחו מסרים פרסומיים בניגוד להוראות הדין. ככל שתוצע הרשמה לעדכונים שיווקיים, תוצג בחירה נפרדת וברורה, ויינתן אמצעי הסרה מתאים. אין לראות ביצירת חשבון או בפנייה לשירות הסכמה אוטומטית לדיוור שיווקי."},
+{title:"10. שמירת מידע ומחיקה",body:"מידע יישמר למשך הזמן הדרוש למטרות שלשמן נאסף, למילוי חובות חוקיות, לטיפול במחלוקות או לאבטחת השירות, ולא מעבר לנדרש בהתאם לדין. משכי השמירה המדויקים ייקבעו לאחר בדיקת המערכות, הלוגים, הגיבויים והדרישות החשבונאיות. מחיקה מממשק משתמש אינה מבטיחה מחיקה מיידית מכל גיבוי כאשר קיימת חובה או הצדקה חוקית לשמירתו."},
+{title:"11. אבטחת מידע ואירועים",body:"מפעיל האתר נדרש ליישם אמצעי אבטחה הולמים בהתאם לדין ולסיכונים. לא ניתן להבטיח חסינות מוחלטת מפני חדירה, תקלה או שימוש בלתי מורשה. במקרה של אירוע אבטחה, ייבחנו חובות הטיפול, התיעוד והדיווח לפי הנסיבות והדין. יש לאמת את אמצעי האבטחה המיושמים בפועל ולא להציג אמצעים שלא נבדקו."},
+{title:"12. זכויות עיון ותיקון",body:"בהתאם לחוק הגנת הפרטיות ולתנאים הקבועים בו, אדם רשאי לבקש לעיין במידע אישי עליו המוחזק במאגר מידע ולבקש את תיקונו כאשר הוא אינו נכון, שלם, ברור או מעודכן. בקשות נוספות, לרבות מחיקה או הגבלת שימוש, ייבחנו לפי הדין והנסיבות. ניתן לפנות באמצעות פרטי יצירת הקשר באתר; ייתכן שתידרש בדיקת זהות סבירה כדי להגן על המידע."},
+{title:"13. מידע על קטינים",body:"השירות אינו מיועד לאיסוף בלתי מבוקר של מידע אישי מקטינים. כאשר קטין משתמש בשירות הכולל מסירת מידע אישי, יש לפעול בהתאם לדין ולנסיבות, ובמידת הצורך בליווי הורה או אפוטרופוס. אין לפרסם מידע מזהה או תמונות של קטינים ללא הרשאה מתאימה."},
+{title:"14. מידע על מסלולים ונתוני מיקום",body:"מידע על מסלולי טיול המוצג באתר אינו מחייב כשלעצמו איסוף מיקום מדויק של המשתמש. אם יתווספו בעתיד שירותי מיקום, יפורסמו מטרותיהם, היקף המידע ודרכי השליטה לפני הפעלתם. קישורים למפות ולניווט עשויים להוביל לספקים חיצוניים, שהשימוש בהם כפוף למדיניות שלהם."},
+{title:"15. שינויים במדיניות ויצירת קשר",body:"מדיניות זו עשויה להתעדכן בעקבות שינויי דין, שירותים או ספקים. מועד העדכון יוצג בעמוד. שינוי מהותי יובא לידיעת משתמשים בדרך המתאימה לנסיבות ולדין. לבקשות פרטיות ולבירורים יש לפנות בערוץ יצירת הקשר המופיע באתר. יש להוסיף פרטי בעל השליטה במידע וכתובת קשר ייעודית לפני פרסום סופי."},
+];
+export default function Page(){return <main dir="rtl" style={{maxWidth:920,margin:"0 auto",padding:"clamp(30px,5vw,65px) 22px",fontFamily:"inherit",lineHeight:1.85,color:"#352516"}}><a href="/" style={{textDecoration:"underline",color:"#27543c"}}>חזרה לאתר</a><h1 style={{fontSize:"clamp(28px,5vw,39px)",margin:"22px 0 6px"}}>מדיניות פרטיות</h1><p style={{color:"#665946",margin:"0 0 24px"}}>נוסח עבודה לעדכון בהתאם למערכות האתר בפועל · 21.12.2026</p><div style={{padding:"14px 18px",border:"1px solid #ac8a58",background:"#fff4df",borderRadius:12,marginBottom:26}}><strong>שקיפות והגנה על המידע</strong><p style={{margin:"7px 0 0"}}>המדיניות מתארת את סוגי המידע והשימושים האפשריים באתר. פרטי ספקים, תקופות שמירה וזהות הגורם האחראי יושלמו בהתאם לבדיקת המערכות בפועל, לפני אישור נוסח סופי.</p></div>{sections.map((s,i)=><section key={i} style={{marginBottom:27,paddingBottom:15,borderBottom:"1px solid #dac8ac"}}><h2 style={{fontSize:"clamp(20px,3vw,24px)",color:"#25452f",margin:"0 0 8px"}}>{s.title}</h2><p style={{margin:0}}>{s.body}</p></section>)}<nav aria-label="מסמכים נוספים" style={{display:"flex",gap:16,flexWrap:"wrap"}}><a href="/terms">תנאי שימוש</a><a href="/accessibility">הצהרת נגישות</a><a href="/#contact">יצירת קשר</a></nav></main>;}
+===== END FILE: app/privacy/page.tsx =====
+
+===== BEGIN FILE: app/cookies/page.tsx =====
+SOURCE ARTIFACT: PAKAL_cookies_page.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 40a9ef9286bce192fb26cb5df0ebe7845a76ef3b9ceb5ad82fc14e9e7bda3104
+----- CONTENT -----
+import type {Metadata} from 'next';
+export const metadata:Metadata={title:'מדיניות Cookies ואחסון מקומי | פק״ל'};
+const sections=[
+ ['מהן עוגיות וטכנולוגיות דומות?','עוגיות (Cookies) הן פריטי מידע שדפדפן עשוי לשמור. אתרים יכולים להשתמש גם באחסון מקומי (localStorage), אחסון זמני וטכנולוגיות דומות. שימושים אלה אינם זהים מבחינה טכנית, אך עשויים להיות רלוונטיים לפרטיות.'],
+ ['אחסון חיוני והתחברות','באתר קיים מנגנון התחברות באמצעות Supabase. לפי אופן יצירת הלקוח בקוד שנבדק, ספריית Supabase עשויה לשמור פרטי מצב התחברות באחסון מקומי בדפדפן. חסימת אחסון חיוני עלולה לפגוע בהתחברות ובתפקוד האתר.'],
+ ['שמירת העדפות','האתר שומר בדפדפן את בחירתכם לגבי קטגוריות מדידה ושיווק תחת המפתח pakal_cookie_preferences_v1, כולל מועד הבחירה. המידע משמש להצגת הבחירה מחדש ולא נשלח לשרת על ידי רכיב ההעדפות עצמו.'],
+ ['מדידה ושיווק','לפי קובצי ההתחברות והפריסה הראשית שנבדקו, לא זוהו סקריפטים של Google Analytics או Meta Pixel. אין בכך אישור שלא קיימים שירותי מעקב בדפים, ברכיבים אחרים, בתוספים או בתשתית האחסון. אם יופעלו כלים לא חיוניים, יהיה צורך לעדכן מדיניות זו ולחבר את טעינתם לבחירת המשתמש לפני הפעלתם, ככל שנדרשת הסכמה.'],
+ ['בחירה ושינוי העדפות','בכניסה הראשונה מוצגת אפשרות לאשר את הקטגוריות הלא חיוניות, לדחות אותן או לבחור בנפרד. ניתן לשנות בחירה באמצעות הכפתור ״העדפות פרטיות״ המופיע באתר. בחירה בקטגוריה אינה מפעילה כשלעצמה שירות מדידה או פרסום.'],
+ ['שירותים חיצוניים','ספקי אחסון, אבטחה, התחברות או שירותים אחרים עשויים לעבד נתונים טכניים בהתאם לפעילותם בפועל. יש לבדוק את השירותים הפעילים ואת מדיניותם לפני פרסום רשימה מלאה של ספקים ותקופות שמירה.'],
+ ['ניהול דרך הדפדפן','ניתן למחוק עוגיות ואחסון מקומי באמצעות הגדרות הדפדפן. פעולה זו עשויה לנתק אתכם מהחשבון ולמחוק העדפות.'],
+ ['יצירת קשר ועדכונים','לשאלות ובקשות פרטיות ניתן להשתמש בערוץ יצירת הקשר המופיע באתר. המדיניות תעודכן כאשר יבוצעו שינויים מהותיים בטכנולוגיות המופעלות. יש להשלים את פרטי מפעיל האתר ופרטי קשר ישירים במדיניות הפרטיות לפני פרסום מסמכים אלה כנוסח סופי.']
+] as const;
+export default function Page(){return <main dir="rtl" style={{maxWidth:850,margin:'0 auto',padding:'60px 24px',fontFamily:'inherit',lineHeight:1.85}}><a href="/">חזרה לאתר</a><h1 style={{fontSize:34,margin:'24px 0'}}>מדיניות Cookies ואחסון מקומי</h1><p style={{background:'#fff2d2',padding:14,borderRadius:10}}>נוסח עבודה: יש לאמת את כלל שירותי האתר, פרטי המפעיל והטכנולוגיות הפעילות לפני פרסום המדיניות כנוסח סופי.</p>{sections.map(([title,text])=><section key={title} style={{marginBottom:28}}><h2 style={{fontSize:22,marginBottom:8}}>{title}</h2><p>{text}</p></section>)}<p><a href="/privacy">מדיניות פרטיות</a> · <a href="/terms">תנאי שימוש</a></p></main>}
+
+===== END FILE: app/cookies/page.tsx =====
+
+===== BEGIN FILE: app/shipping-returns/page.tsx =====
+SOURCE ARTIFACT: PAKAL_SHIPPING_RETURNS_page.tsx
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 63e2fcc3de1243a10d1b1c07d870aa114dea6b2d43523919f4b9a65901b6f1f4
+----- CONTENT -----
+import type {Metadata} from 'next';
+import Link from 'next/link';
+export const metadata:Metadata={title:'רכישות, משלוחים, ביטולים והחזרות | פק״ל',description:'מידע על בקשות הזמנה, משלוח, ביטול והחזרה של משחק פק״ל'};
+const blocks=[
+ ['1. אופי השירות וההזמנה','האתר מציג את משחק הקלפים פק״ל ומאפשר לפנות לצורך בירור רכישה פרטית או בקשת הצעת מחיר עסקית. שליחת פנייה דרך האתר אינה כשלעצמה השלמת רכישה, אינה מחייבת בתשלום ואינה מהווה אישור סופי להזמנה. עסקה תתגבש רק לאחר מסירת התנאים המהותיים וקבלת הסכמה מפורשת של הצדדים, בהתאם לדין.'],
+ ['2. פרטי העסק וגילוי לפני עסקה','לפני התקשרות מחייבת יימסרו ללקוח פרטי המוכר הנדרשים בדין, תיאור המוצר, הכמות, המחיר הכולל, עלויות משלוח, תנאי התשלום, מועד ודרך האספקה, וזכויות הביטול. יש להשלים באתר את השם המשפטי, מספר הזיהוי העסקי, הכתובת ודרכי ההתקשרות של המוכר לפני תחילת מכירה בפועל.'],
+ ['3. מחיר ותנאי תשלום','מחיר החפיסה, הנחות אפשריות, עלות המשלוח ואמצעי התשלום הזמינים יימסרו ללקוח במסגרת בירור ההזמנה לפני אישורה. אין באתר זה מחיר מחייב או אפשרות לחיוב מקוון. לא תיגבה תמורה ללא הסכמה לתנאי העסקה. כל סכום שיוצג או ייגבה יהיה בהתאם לחובות הצגת מחיר וגילוי לפי הדין.'],
+ ['4. משלוחים ואספקה','הכוונה היא לספק את המשחק במשלוח לכתובת הלקוח. זמינות משלוח ליעד המבוקש, מחירו, אופן המשלוח ומועד האספקה יסוכמו לפני אישור העסקה. אין במסמך זה התחייבות למספר ימי אספקה קבוע. במקרה של עיכוב או אי־יכולת לספק במועד שסוכם, יימסר ללקוח עדכון ויטופלו זכויותיו לפי הדין וההסכמות.'],
+ ['5. ביטול עסקת מכר מרחוק','כאשר חלות הוראות ביטול עסקת מכר מרחוק בחוק הגנת הצרכן, צרכן שרכש מוצר רשאי ככלל לבטל בתוך 14 ימים מקבלת המוצר או מקבלת מסמך הגילוי הנדרש, לפי המאוחר, בכפוף לתנאים ולחריגים שבדין. לקבוצות הזכאיות לכך עשויה לעמוד תקופת ביטול ארוכה יותר בתנאים הקבועים בחוק. אין במדיניות זו כדי לצמצם זכויות ביטול הקבועות בדין.'],
+ ['6. דמי ביטול והחזרת מוצר','בביטול שלא עקב פגם, אי־התאמה, אי־אספקה במועד או הפרה אחרת, וכאשר הדין מתיר זאת, ניתן לגבות דמי ביטול שאינם עולים על 5% ממחיר העסקה או 100 ₪, לפי הנמוך. החזרת המוצר תהיה בהתאם לדין, ובמקרים המתאימים על חשבון הלקוח. אין להסיק מכך שכל בקשת ביטול מחייבת דמי ביטול.'],
+ ['7. פגם, אי־התאמה או מוצר שגוי','אם התקבל מוצר פגום, שגוי, חסר או שאינו תואם את ההזמנה, יש לפנות אלינו עם תיאור הבעיה ופרטי ההזמנה כדי שנוכל לטפל בה. במקרה של ביטול בשל פגם, אי־התאמה, אי־אספקה במועד או הפרה אחרת, יחולו זכויות הלקוח לפי הדין, לרבות השבה וטיפול בהחזרת המוצר במקרים המתאימים, ללא דמי ביטול.'],
+ ['8. החזר כספי','כאשר קמה זכאות להחזר, הוא יבוצע במועדים ובאופן הקבועים בדין ובהתחשב בדרך שבה בוצע התשלום בפועל. פרטי ההחזר יתואמו עם הלקוח, מבלי לגרוע מזכויותיו.'],
+ ['9. הזמנות עסקיות וכמויות מיוחדות','בקשת הצעת מחיר לעסק או לארגון אינה מהווה הזמנה מחייבת. תנאי הכמות, המחיר, המשלוח, האספקה והתשלום ייקבעו בהצעה פרטנית ובאישור הצדדים. תחולת הוראות הגנת הצרכן עשויה להיות שונה בעסקה עסקית שאינה עסקה צרכנית; כל דין מחייב יוסיף לחול.'],
+ ['10. מוצרים מותאמים אישית','אם יוצעו בעתיד מוצרים שיוצרו במיוחד לפי דרישות לקוח, יובהרו תנאי ההזמנה והביטול לפני אישורה. אין לראות בכל הזמנה עסקית או הזמנת כמות גדולה הזמנה של מוצר שיוצר במיוחד.'],
+ ['11. שינוי או ביטול מצד המוכר','אם לא ניתן לאשר בקשת הזמנה, או אם מתגלה טעות מהותית לפני אישורה, נעדכן את הלקוח ולא נחייב אותו בגין בקשה שלא אושרה. לאחר כריתת עסקה מחייבת, כל שינוי, ביטול או השבה יטופלו לפי הדין וההסכמות המחייבות.'],
+ ['12. שירות לקוחות ובקשות ביטול','ניתן לפנות בערוץ יצירת הקשר המוצג באתר לצורך בירור הזמנה, בקשת ביטול או תלונה. לפני תחילת מכירה בפועל יש לפרסם גם את פרטי העסק ודרכי מסירת הודעת ביטול הנדרשים בחוק, לרבות ערוצים נוספים ככל שהם מחויבים. מומלץ לציין בפנייה שם, פרטי קשר, תאריך רכישה ותיאור הבקשה, אך אין להתנות זכויות חוקיות בהמצאת פרטים שאינם נחוצים.'],
+ ['13. פרטיות ומידע','מידע שיימסר במסגרת פנייה או הזמנה יטופל בהתאם למדיניות הפרטיות של האתר ולדין החל. אין למסור פרטי תשלום רגישים מעבר לנדרש או באמצעי שאינו מתאים לכך.'],
+ ['14. דין מחייב ועדכונים','מדיניות זו נועדה להסביר את תהליך הרכישה הצפוי ואינה מחליפה את חוק הגנת הצרכן או כל דין מחייב. במקרה של סתירה, הוראות הדין גוברות. עדכונים מהותיים לא יפגעו בזכויות שנוצרו בעסקאות קודמות.']
+] as const;
+export default function Page(){return <main dir="rtl" style={{maxWidth:900,margin:'0 auto',padding:'55px 22px',lineHeight:1.85,color:'#352516'}}><Link href="/">חזרה לאתר</Link><h1 style={{fontSize:'clamp(1.8rem,5vw,2.5rem)',margin:'22px 0'}}>מדיניות רכישות, משלוחים, ביטולים והחזרות</h1><p style={{background:'#fff2d5',borderRight:'4px solid #a77b39',padding:16,borderRadius:10}}>האתר מאפשר כרגע בקשת הזמנה או הצעת מחיר בלבד. פרטי המחיר, התשלום והמשלוח יימסרו לפני אישור העסקה. <strong>נוסח עבודה:</strong> יש להשלים את פרטי המוכר ודרכי הביטול הנדרשות לפני תחילת מכירה בפועל.</p>{blocks.map(([title,body])=><section key={title} style={{margin:'24px 0'}}><h2 style={{fontSize:22,marginBottom:8,color:'#294b34'}}>{title}</h2><p style={{margin:0}}>{body}</p></section>)}<p><Link href="/terms" style={{textDecoration:'underline'}}>תנאי שימוש</Link> · <Link href="/privacy" style={{textDecoration:'underline'}}>מדיניות פרטיות</Link> · <Link href="/purchase/private" style={{textDecoration:'underline'}}>רכישה פרטית</Link></p></main>}
+
+===== END FILE: app/shipping-returns/page.tsx =====
+
+===== BEGIN FILE: app/INTEGRATION.txt =====
+SOURCE ARTIFACT: INTEGRATION.txt
+STATUS: candidate/archived copy; NOT verified against live GitHub
+SHA256: 6446af1e43a54f7cbf1b75cf66842d04109180d8be6a5023c754b0e406fd86bd
+----- CONTENT -----
+On the homepage app/page.tsx:
+1. Add: import SiteAuth from '@/components/SiteAuth';
+2. In the existing hero image section, immediately after its Image element, add <SiteAuth />.
+3. Keep the existing hero image and clickable hotspots unchanged.
+4. Keep <RoutesCarousel /> in the current location.
+5. Replace components/RoutesCarousel.tsx with the included full file.
+6. Append styles from app/extra-styles.css to the end of app/globals.css.
+
+The login control is on the hero image (top left) and does not add another header.
+No permanent manager-login control appears in the routes section. Only authenticated admins see editing controls.
+
+===== END FILE: app/INTEGRATION.txt =====
+
+===== BEGIN FILE: next.config.mjs =====
+SOURCE: user pasted 2026-12-24
+const nextConfig={images:{remotePatterns:[{protocol:'https',hostname:'**.supabase.co'}]}};export default nextConfig;
+===== END FILE =====
+===== BEGIN FILE: next-env.d.ts =====
+SOURCE: user pasted 2026-12-24
+/// <reference types="next" />
+/// <reference types="next/image-types/global" />
+===== END FILE =====
+===== BEGIN FILE: lib/supabase.ts =====
+SOURCE: user pasted 2026-12-24
+import {createBrowserClient} from '@supabase/ssr';
+export const hasSupabase=Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+export function supabase(){if(!hasSupabase) return null;return createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!)}
+===== END FILE =====
+
+
+============================================================
+ACCESSIBILITY BATCH UPDATE | 2026-12-24
+============================================================
+STATUS: Candidate files only. Syntax checking does not establish successful build or browser operation.
+Changes: cookie dialog focus; auth focus; admin labels/status; route carousel and gallery popup keyboard focus trapping, Escape and restore focus. Safety warnings retained.
+These candidate blocks supersede earlier candidate blocks for the listed paths only. Not proof of GitHub deployment.
+Missing components/purchase, remaining accessibility audit, CSS contrast/zoom and full build remain unresolved.
+
+===== BEGIN CANDIDATE UPDATED FILE: components/CookiePreferences.tsx =====
+SHA256: 3ecf7ce3675d9469d766d1f72794449d2e4f546c8a12a8ac0bd31ad7e86e490c
+'use client';
+import {useEffect,useRef,useState} from 'react';
+
+type Choice={necessary:true;analytics:boolean;marketing:boolean;updatedAt:string;version:1};
+const KEY='pakal_cookie_preferences_v1';
+const EVENT='pakal:consent-changed';
+const base=()=>({necessary:true as const,analytics:false,marketing:false,updatedAt:new Date().toISOString(),version:1 as const});
+function readChoice():Choice|null{
+ try{const raw=localStorage.getItem(KEY);if(!raw)return null;const obj=JSON.parse(raw) as Partial<Choice>;if(obj.version!==1||typeof obj.analytics!=='boolean'||typeof obj.marketing!=='boolean')return null;return {...base(),analytics:obj.analytics,marketing:obj.marketing,updatedAt:typeof obj.updatedAt==='string'?obj.updatedAt:new Date().toISOString()}}catch{return null}
+}
+export default function CookiePreferences(){
+ const [choice,setChoice]=useState<Choice|null>(null);
+ const [ready,setReady]=useState(false);
+ const [manage,setManage]=useState(false);
+ const [analytics,setAnalytics]=useState(false);
+ const [marketing,setMarketing]=useState(false);
+ const dialogRef=useRef<HTMLElement>(null);
+ const settingsRef=useRef<HTMLButtonElement>(null);
+ const returnFocusRef=useRef<HTMLElement|null>(null);
+ const shown=ready&&(!choice||manage);
+ useEffect(()=>{const current=readChoice();setChoice(current);setAnalytics(current?.analytics??false);setMarketing(current?.marketing??false);setReady(true);
+ const open=()=>{returnFocusRef.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setManage(true)};
+ window.addEventListener('pakal:open-cookie-settings',open);return()=>window.removeEventListener('pakal:open-cookie-settings',open)},[]);
+ useEffect(()=>{
+  if(!shown)return;
+  const dialog=dialogRef.current;if(!dialog)return;
+  const previousOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  const focusFirst=()=>{const el=dialog.querySelector<HTMLElement>('button:not([disabled]),input:not([disabled]),a[href]');(el||dialog).focus()};
+  const raf=requestAnimationFrame(focusFirst);
+  const onKey=(e:KeyboardEvent)=>{
+   if(e.key==='Escape'){
+    if(manage&&choice){e.preventDefault();setManage(false);requestAnimationFrame(()=>{(returnFocusRef.current?.isConnected?returnFocusRef.current:settingsRef.current)?.focus()})}
+    return;
+   }
+   if(e.key!=='Tab')return;
+   const controls=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>el.getClientRects().length>0);
+   if(!controls.length){e.preventDefault();dialog.focus();return}
+   const first=controls[0],last=controls[controls.length-1];
+   if(e.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){e.preventDefault();first.focus()}
+  };
+  document.addEventListener('keydown',onKey);
+  return()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',onKey);document.body.style.overflow=previousOverflow};
+ },[shown,manage,choice]);
+ function openSettings(){returnFocusRef.current=document.activeElement instanceof HTMLElement?document.activeElement:settingsRef.current;setManage(true)}
+ function save(a:boolean,m:boolean){const next:Choice={...base(),analytics:a,marketing:m};try{localStorage.setItem(KEY,JSON.stringify(next))}catch{}setChoice(next);setAnalytics(a);setMarketing(m);setManage(false);window.dispatchEvent(new CustomEvent(EVENT,{detail:next}));requestAnimationFrame(()=>{(returnFocusRef.current?.isConnected?returnFocusRef.current:settingsRef.current)?.focus()})}
+ if(!ready)return null;
+ return <>
+ <button ref={settingsRef} type="button" className="pkCookieSettings" onClick={openSettings} aria-label="פתיחת העדפות פרטיות ועוגיות">העדפות פרטיות</button>
+ {shown&&<div className="pkCookieOverlay" role="presentation"><section ref={dialogRef} tabIndex={-1} className="pkCookieDialog" role="dialog" aria-modal="true" aria-labelledby="pk-cookie-title" aria-describedby="pk-cookie-description" dir="rtl">
+ <h2 id="pk-cookie-title">העדפות פרטיות ועוגיות</h2>
+ <p id="pk-cookie-description">האתר משתמש באחסון מקומי הנדרש, בין היתר, לשמירת התחברות והעדפות. ניתן לבחור אם לאפשר שימוש עתידי בכלי מדידה ושיווק לא חיוניים. לפי הקוד שנבדק עד כה, לא זוהו כלים כאלה, וייתכן שיידרש עדכון לאחר בדיקת יתר קובצי האתר.</p>
+ {manage&&<div className="pkCookieOptions"><label><input type="checkbox" checked readOnly disabled/> אחסון חיוני לתפעול האתר (פעיל תמיד)</label><label><input type="checkbox" checked={analytics} onChange={e=>setAnalytics(e.target.checked)}/> מדידה ואנליטיקה לא חיוניות</label><label><input type="checkbox" checked={marketing} onChange={e=>setMarketing(e.target.checked)}/> פרסום ושיווק מותאם</label></div>}
+ <div className="pkCookieButtons"><button type="button" onClick={()=>save(true,true)}>אישור הכול</button><button type="button" onClick={()=>save(false,false)}>דחיית הלא חיוניות</button>{manage?<button type="button" onClick={()=>save(analytics,marketing)}>שמירת בחירה</button>:<button type="button" onClick={()=>setManage(true)}>ניהול העדפות</button>}</div>
+ {manage&&choice&&<button className="pkCookieCancel" type="button" onClick={()=>{setManage(false);requestAnimationFrame(()=>settingsRef.current?.focus())}}>ביטול וסגירה ללא שינוי</button>}
+ <p className="pkCookieMore"><a href="/cookies">למדיניות העוגיות</a> · <a href="/privacy">למדיניות הפרטיות</a></p>
+ </section></div>}
+ <style>{` .pkCookieSettings{position:fixed;bottom:12px;left:12px;z-index:9000;background:#fff8e9;color:#284b35;border:1px solid #a67c46;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 10px #0002}.pkCookieOverlay{position:fixed;inset:0;z-index:11000;background:#160f0acc;display:flex;align-items:center;justify-content:center;padding:16px}.pkCookieDialog{box-sizing:border-box;width:min(100%,590px);max-height:90dvh;overflow:auto;border:2px solid #a67c46;border-radius:18px;background:#fffaf0;color:#233e2c;padding:24px;box-shadow:0 18px 55px #0005;line-height:1.7}.pkCookieDialog h2{margin:0 0 10px;font-size:1.45rem}.pkCookieDialog p{margin:0 0 16px}.pkCookieOptions{display:grid;gap:12px;padding:12px;background:#f5ecd9;border-radius:12px;margin-bottom:16px}.pkCookieOptions label{display:flex;align-items:center;gap:9px}.pkCookieOptions input{width:18px;height:18px;accent-color:#315742}.pkCookieButtons{display:flex;gap:8px;flex-wrap:wrap}.pkCookieButtons button{flex:1 1 145px;min-height:44px;padding:9px 12px;background:#315742;color:white;border:1px solid #315742;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}.pkCookieButtons button:nth-child(2){background:#fff;color:#315742}.pkCookieMore{margin:14px 0 0!important;font-size:.9rem}.pkCookieMore a{color:#285c44;text-decoration:underline}.pkCookieCancel{margin-top:12px;min-height:44px;padding:8px 12px;border:1px solid #315742;border-radius:8px;background:transparent;color:#315742;font:inherit;cursor:pointer}.pkCookieSettings:focus-visible,.pkCookieDialog :focus-visible,.pkCookieDialog:focus-visible{outline:3px solid #a67c46;outline-offset:3px}@media(max-width:480px){.pkCookieDialog{padding:18px}.pkCookieSettings{font-size:12px}}`}</style>
+ </>;
+}
+
+===== END CANDIDATE UPDATED FILE: components/CookiePreferences.tsx =====
+
+===== BEGIN CANDIDATE UPDATED FILE: components/SiteAuth.tsx =====
+SHA256: 46e4eaf229b5109b37a76d876ed9c2646464f63d7ee90e6217c715a2b8d64d94
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {createClient} from '@supabase/supabase-js';
+import {LogOut,UserRound,X} from 'lucide-react';
+
+const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+export const db=url&&key?createClient(url,key):null;
+export default function SiteAuth(){
+ const [logged,setLogged]=useState(false),[open,setOpen]=useState(false);
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ const trigger=useRef<HTMLButtonElement>(null),closeButton=useRef<HTMLButtonElement>(null),dialog=useRef<HTMLDivElement>(null);
+ useEffect(()=>{if(!db)return;db.auth.getSession().then(({data})=>setLogged(Boolean(data.session)));const{data}=db.auth.onAuthStateChange((_event,session)=>setLogged(Boolean(session)));return()=>data.subscription.unsubscribe()},[]);
+ useEffect(()=>{if(!open)return;const previous=document.body.style.overflow;document.body.style.overflow='hidden';const frame=requestAnimationFrame(()=>closeButton.current?.focus());const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();setOpen(false);return}if(e.key!=='Tab'||!dialog.current)return;const els=Array.from(dialog.current.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),a[href]'));if(!els.length)return;const first=els[0],last=els[els.length-1];if(e.shiftKey&&(document.activeElement===first||!dialog.current.contains(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!dialog.current.contains(document.activeElement))){e.preventDefault();first.focus()}};document.addEventListener('keydown',onKey);return()=>{cancelAnimationFrame(frame);document.removeEventListener('keydown',onKey);document.body.style.overflow=previous;requestAnimationFrame(()=>trigger.current?.focus())}},[open]);
+ async function signIn(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!db)return;setBusy(true);setError('');const{error:loginError}=await db.auth.signInWithPassword({email,password});setBusy(false);if(loginError){setError('פרטי ההתחברות אינם תקינים.');return}setPassword('');setOpen(false)}
+ async function signOut(){await db?.auth.signOut();setLogged(false)}
+ return <><div className="siteAuth" dir="rtl">{logged?<button type="button" onClick={()=>void signOut()} aria-label="התנתקות" title="התנתקות"><LogOut size={19}/><span>התנתקות</span></button>:<button ref={trigger} type="button" onClick={()=>setOpen(true)} aria-label="התחברות" title="התחברות"><UserRound size={19}/><span>התחברות</span></button>}</div>
+ {open&&<div className="siteAuthBackdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}><div ref={dialog} className="siteAuthDialog" role="dialog" aria-modal="true" aria-labelledby="site-login-title" dir="rtl"><button ref={closeButton} className="siteAuthClose" type="button" onClick={()=>setOpen(false)} aria-label="סגירה"><X/></button><h2 id="site-login-title">התחברות לפק״ל</h2><p>התחברו לחשבון שלכם</p><form onSubmit={e=>void signIn(e)}><label>כתובת אימייל<input required type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>סיסמה<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<p className="siteAuthError" role="alert">{error}</p>}<button type="submit" disabled={busy}>{busy?'מתחבר...':'כניסה'}</button></form></div></div>}</>;
+}
+
+===== END CANDIDATE UPDATED FILE: components/SiteAuth.tsx =====
+
+===== BEGIN CANDIDATE UPDATED FILE: app/admin/page.tsx =====
+SHA256: 547290d5a11b5539460c61d8baf8959abec7befa5b5443d5e9671d2189262c8d
+'use client';
+import {useEffect,useState} from 'react';
+import {supabase,hasSupabase} from '@/lib/supabase';
+type R={id:string;title:string;description:string;image_url:string;sort_order:number;active:boolean};
+export default function Admin(){
+ const [items,setItems]=useState<R[]>([]),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+ const [form,setForm]=useState({title:'',description:'',image_url:'',sort_order:0});
+ const db=supabase();
+ async function load(){if(!db)return;const{data,error}=await db.from('routes').select('*').order('sort_order');if(error){setNotice('טעינת המסלולים נכשלה');return}setItems(data||[])}
+ useEffect(()=>{if(!db)return;db.auth.getSession().then(({data})=>{setReady(Boolean(data.session));if(data.session)void load()})},[]);
+ async function login(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!db||busy)return;setBusy(true);setNotice('');const{error}=await db.auth.signInWithPassword({email,password});setBusy(false);if(error){setNotice('ההתחברות נכשלה. בדקו את פרטי הכניסה.');return}setPassword('');setReady(true);setNotice('ההתחברות הצליחה');await load()}
+ async function save(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!db||busy)return;setBusy(true);setNotice('');const{error}=await db.from('routes').insert({...form,active:true});setBusy(false);if(error){setNotice('שמירת המסלול נכשלה');return}setForm({title:'',description:'',image_url:'',sort_order:items.length});setNotice('המסלול נוסף בהצלחה');await load()}
+ async function del(id:string,title:string){if(!db||busy||!window.confirm(`למחוק את המסלול ״${title}״?`))return;setBusy(true);setNotice('');const{error}=await db.from('routes').delete().eq('id',id);setBusy(false);if(error){setNotice('מחיקת המסלול נכשלה');return}setNotice(`המסלול ״${title}״ נמחק`);await load()}
+ if(!hasSupabase)return <main className="admin"><h1>ניהול מסלולים</h1><p>יש להגדיר את משתני Supabase ב-Vercel לפי הקובץ .env.example.</p></main>;
+ if(!ready)return <main className="admin"><h1>כניסת אדמין</h1><form onSubmit={e=>void login(e)}><label htmlFor="admin-email">אימייל</label><input id="admin-email" type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)}/><label htmlFor="admin-password">סיסמה</label><input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)}/><button type="submit" disabled={busy}>כניסה</button></form>{notice&&<p role="alert">{notice}</p>}</main>;
+ return <main className="admin"><h1>ניהול מסלולים</h1><form className="adminForm" onSubmit={e=>void save(e)}><label htmlFor="admin-route-title">שם המסלול</label><input id="admin-route-title" required value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/><label htmlFor="admin-route-description">תיאור</label><textarea id="admin-route-description" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/><label htmlFor="admin-route-image">כתובת תמונה מ-Supabase Storage</label><input id="admin-route-image" type="url" required value={form.image_url} onChange={e=>setForm({...form,image_url:e.target.value})}/><label htmlFor="admin-route-order">סדר הצגה</label><input id="admin-route-order" type="number" value={form.sort_order} onChange={e=>setForm({...form,sort_order:Number(e.target.value)})}/><button type="submit" disabled={busy}>הוספת מסלול</button></form><p role="status" aria-live="polite">{notice}</p>{items.map(x=><article key={x.id}><b>{x.title}</b><span>{x.description}</span><button type="button" onClick={()=>void del(x.id,x.title)} disabled={busy} aria-label={`מחיקת המסלול ${x.title}`}>מחיקה</button></article>)}</main>
+}
+
+===== END CANDIDATE UPDATED FILE: app/admin/page.tsx =====
+
+===== BEGIN CANDIDATE UPDATED FILE: components/RoutesCarousel.tsx =====
+SHA256: 08260b5b99720886ee0c3c89deadfb6927d98382d71f1c8bc58f71c5e020bddb
+'use client';
+import Image from 'next/image';
+import {useEffect,useRef,useState} from 'react';
+import {ChevronLeft,ChevronRight,ImagePlus,Pencil,Trash2,X,Check} from 'lucide-react';
+import {db} from './SiteAuth';
+import cardDetails from '@/data/pakal-card-routes.json';
+import RouteFacts from './RouteFacts';
+
+type Route={id:string;card_id:string|null;title:string;description:string;image_url:string;sort_order:number;active:boolean};
+type Card=(typeof cardDetails)[number];
+const catalog:Card[]=cardDetails.filter(c=>Boolean(c.image_url));
+const byId=new Map(catalog.map(c=>[c.id,c]));
+const resourceTheme:Record<string,string>={'אוכל':'food','מים':'water','זמן':'time','מורל':'morale'};
+const resolveCard=(r:Route)=>r.card_id?byId.get(r.card_id):undefined;
+const examples:Route[]=catalog.slice(0,4).map((c,i)=>({id:c.id,card_id:c.id,title:c.title,description:c.description,image_url:c.image_url,sort_order:i,active:true}));
+
+// Keep keyboard navigation inside the active dialog and restore focus on close.
+function useAccessibleDialog(open:boolean, onEscape:()=>void){
+ const dialogRef=useRef<HTMLDivElement>(null);
+ const previousFocus=useRef<HTMLElement|null>(null);
+ const closeRef=useRef(onEscape);
+ useEffect(()=>{closeRef.current=onEscape},[onEscape]);
+ useEffect(()=>{
+  if(!open)return;
+  previousFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+  const node=dialogRef.current;
+  const oldOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  node?.querySelector<HTMLElement>('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')?.focus();
+  const onKey=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeRef.current();return}
+   if(event.key!=='Tab'||!node)return;
+   const controls=Array.from(node.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>el.getClientRects().length>0);
+   if(!controls.length){event.preventDefault();node.focus();return}
+   const first=controls[0],last=controls[controls.length-1];
+   if(event.shiftKey&&(document.activeElement===first||!node.contains(document.activeElement))){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&(document.activeElement===last||!node.contains(document.activeElement))){event.preventDefault();first.focus()}
+  };
+  document.addEventListener('keydown',onKey,true);
+  return()=>{document.removeEventListener('keydown',onKey,true);document.body.style.overflow=oldOverflow;previousFocus.current?.focus()};
+ },[open]);
+ return dialogRef;
+}
+
+export default function RoutesCarousel(){
+ const [items,setItems]=useState<Route[]>(examples),[admin,setAdmin]=useState(false),[editing,setEditing]=useState<string|null>(null),[selected,setSelected]=useState<Card|null>(null),[chosenId,setChosenId]=useState(catalog[0]?.id||''),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+ const popupRef=useAccessibleDialog(Boolean(selected),()=>setSelected(null));
+ const rail=useRef<HTMLDivElement>(null),index=useRef(0),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ useEffect(()=>{if(!db)return;void reload();void refreshAdmin();const {data}=db.auth.onAuthStateChange(()=>{void refreshAdmin()});return()=>data.subscription.unsubscribe()},[]);
+ async function reload(){if(!db)return;const {data,error}=await db.from('routes').select('id,card_id,title,description,image_url,sort_order,active').eq('active',true).order('sort_order');if(error){setNotice('טעינת המסלולים נכשלה: '+error.message);return}const existing=(data||[]) as Route[];const valid=existing.flatMap(r=>{const c=resolveCard(r);return c?[{...r,card_id:c.id,title:c.title,description:c.description,image_url:c.image_url}]:[]});if(valid.length!==existing.length)setNotice('חלק מהמסלולים אינם מקושרים לקלף מוכר.');setItems(existing.length?valid:examples)}
+ async function refreshAdmin(){if(!db)return;const {data:{user}}=await db.auth.getUser();if(!user){setAdmin(false);return}const {data,error}=await db.rpc('is_admin');setAdmin(!error&&data===true)}
+ function edit(r?:Route){if(!admin)return;setEditing(r?.id||'new');setChosenId(r?.card_id||(r?resolveCard(r)?.id:undefined)||catalog[0]?.id||'');setNotice('')}
+ async function save(){if(!db||!admin||!editing||busy)return;const c=byId.get(chosenId);if(!c){setNotice('יש לבחור קלף תקין.');return}if(items.some(r=>r.card_id===c.id&&r.id!==editing)){setNotice('הקלף כבר מופיע בקרוסלה.');return}setBusy(true);setNotice('');try{const payload={card_id:c.id,title:c.title,description:c.description,image_url:c.image_url};const response=editing==='new'?await db.from('routes').insert({...payload,sort_order:items.length,active:true}):await db.from('routes').update(payload).eq('id',editing);if(response.error)throw response.error;setEditing(null);await reload()}catch(e){setNotice('השמירה נכשלה: '+(e instanceof Error?e.message:'שגיאה'))}finally{setBusy(false)}}
+ async function remove(r:Route){if(!db||!admin||busy||!confirm(`למחוק את ״${r.title}״?`))return;setBusy(true);try{const {error}=await db.from('routes').delete().eq('id',r.id);if(error)throw error;await reload()}catch(e){setNotice('המחיקה נכשלה: '+(e instanceof Error?e.message:'שגיאה'))}finally{setBusy(false)}}
+ function alignCard(i:number,behavior:ScrollBehavior='auto'){const el=rail.current;if(!el)return;const card=el.querySelectorAll<HTMLElement>('.routeCard')[i];if(!card)return;const a=el.getBoundingClientRect(),b=card.getBoundingClientRect();el.scrollBy({left:b.left+b.width/2-a.left-a.width/2,behavior})}
+ useEffect(()=>{index.current=items.length>1?items.length:0;const a=requestAnimationFrame(()=>alignCard(index.current));return()=>{cancelAnimationFrame(a);if(timer.current)clearTimeout(timer.current)}},[items]);
+ function moveCarousel(d:-1|1){const n=items.length;if(n<2)return;if(timer.current)clearTimeout(timer.current);index.current+=d;alignCard(index.current,'smooth');timer.current=setTimeout(()=>{index.current=n+((index.current%n)+n)%n;alignCard(index.current,'auto')},550)}
+ const displayed=items.length>1?[...items,...items,...items]:items;
+ return <section id="routes" className="routes">
+  <div className="routesHeading"><h2>מסלולים</h2><p>גלו מקומות ומסלולים ברחבי הארץ</p>{admin&&<button className="routeAdd" onClick={()=>edit()}><ImagePlus size={19}/>הוספת מסלול</button>}</div>
+  <a href="/routes-gallery" className="routeAllLink" style={{display:'table',margin:'12px auto 24px',padding:'12px 28px',border:'1px solid #a67c46',borderRadius:999,color:'#315742',background:'#fff8e9',fontWeight:700,textDecoration:'none'}}>לכל המסלולים ←</a>
+  <div className="carousel pakalCarouselNav"><button type="button" className="carouselArrow pakalBigArrow" aria-label="הקודם" onClick={()=>moveCarousel(-1)}><ChevronRight size={36} strokeWidth={2.6}/></button>
+   <div className="rail rail3d" ref={rail} style={{scrollSnapType:'none'}}>{displayed.map((r,i)=><article className="routeCard" key={`${r.id}-${i}`}><button type="button" className="pakalCardClick" aria-label={`פרטי המסלול: ${r.title}`} onClick={()=>{const c=resolveCard(r);if(c)setSelected(c)}}><div className="photo"><Image src={r.image_url} alt={r.title} fill sizes="(max-width:760px) 82vw, 340px" style={{objectFit:'contain'}} unoptimized={r.image_url.startsWith('https://')}/></div></button>{admin&&<div className="routeActions"><button onClick={()=>edit(r)}><Pencil size={16}/>עריכה</button><button onClick={()=>void remove(r)} disabled={busy}><Trash2 size={16}/>מחיקה</button></div>}</article>)}{!items.length&&<p>אין מסלולים להצגה.</p>}</div>
+   <button type="button" className="carouselArrow pakalBigArrow" aria-label="הבא" onClick={()=>moveCarousel(1)}><ChevronLeft size={36} strokeWidth={2.6}/></button></div>
+  {editing&&admin&&<div className="routeEditorBackdrop"><div className="routeEditor" role="dialog" aria-modal="true" aria-labelledby="route-editor"><div className="routeEditorHead"><h3 id="route-editor">{editing==='new'?'הוספת מסלול':'עריכת מסלול'}</h3><button onClick={()=>setEditing(null)} aria-label="סגירה"><X/></button></div><label>בחרו קלף מהגלריה<select value={chosenId} onChange={e=>setChosenId(e.target.value)}>{catalog.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select></label>{byId.get(chosenId)&&<div className="routePreview"><img src={byId.get(chosenId)!.image_url} alt="תצוגה מקדימה"/></div>}<div className="routeEditorButtons"><button onClick={()=>setEditing(null)}>ביטול</button><button disabled={busy} onClick={()=>void save()}><Check size={17}/>{busy?'שומר...':'שמירה'}</button></div></div></div>}
+  {selected&&<div className="pakalPopupBackdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><div className={`pakalPopup pakalPopup--${resourceTheme[selected.resource]||'default'}`} ref={popupRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="pakal-popup-title" dir="rtl"><button type="button" className="pakalPopupClose" aria-label="סגירה" onClick={()=>setSelected(null)}><X/></button><div className="pakalPopupCategory">{selected.resource} · קלף {selected.number} · חפיסה {selected.deck}</div><h2 id="pakal-popup-title">{selected.title}</h2>
+   <RouteFacts routeType={selected.routeType} distance={selected.distance} difficulty={selected.difficulty} season={selected.season} family={selected.family}/>
+   <div className="pakalPopupInfo">{([['אזור בארץ',selected.region],['תיאור קצר',selected.description],['טיפ של פק״ל',selected.tip]] as [string,string|undefined][]).filter(([,v])=>v).map(([label,value])=><div key={label}><strong>{label}</strong><span>{value}</span></div>)}</div>
+   <aside className="pakalSafety" aria-label="מידע חשוב לבטיחות המטיילים"><strong>⚠️ חשוב לפני היציאה לטיול</strong><p>המידע על המסלול, לרבות מרחק, קושי והתאמה למשפחות, הוא כללי ועשוי להשתנות. מסלולים עשויים להיסגר ללא הודעה מוקדמת. לפני היציאה יש לבדוק תחזית מזג אוויר, סכנת שיטפונות, מצב השבילים, מגבלות גישה והודעות הרשויות המוסמכות. יש להתאים את הטיול ליכולות המשתתפים ולהצטייד בהתאם. אין להיכנס למסלול סגור או מסוכן. ההחלטה לצאת וההתנהלות בשטח הן באחריות המטייל, בכפוף להוראות הדין.</p><a href="/terms" target="_blank" rel="noopener noreferrer">לתנאי השימוש והמידע המלא ←</a></aside>
+   </div></div>}
+  <style>{`
+.routes .pakalCarouselNav{position:relative;display:flex;align-items:center;gap:10px}
+.routes .pakalCarouselNav .pakalBigArrow{position:relative;z-index:5;flex:0 0 66px!important;width:66px!important;height:66px!important;min-width:66px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#fff9ee!important;color:#244c35!important;border:3px solid #bc873c!important;box-shadow:0 5px 16px #39261630!important;cursor:pointer;transition:transform .18s,background .18s}
+.routes .pakalCarouselNav .pakalBigArrow:hover{transform:scale(1.07);background:#f6e3bd!important}
+.routes .pakalCarouselNav .pakalBigArrow:focus-visible{outline:3px solid #235e41;outline-offset:3px}
+.routes .pakalCarouselNav .rail3d{flex:1;min-width:0;scrollbar-width:none;overflow-x:auto;scroll-behavior:auto}
+.routes .pakalCarouselNav .rail3d::-webkit-scrollbar{display:none}
+@media(max-width:760px){.routes .pakalCarouselNav{gap:3px}.routes .pakalCarouselNav .pakalBigArrow{flex-basis:48px!important;width:48px!important;min-width:48px!important;height:48px!important}.routes .pakalCarouselNav .pakalBigArrow svg{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.routes .pakalCarouselNav .pakalBigArrow{transition:none}}
+.routes .rail3d .routeCard{flex:0 0 clamp(170px,24vw,290px)!important;max-width:290px!important;width:clamp(170px,24vw,290px)!important;padding:0!important;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+.routes .rail3d .routeCard .pakalCardClick{display:block;width:100%;padding:0;margin:0;border:0;background:transparent;cursor:pointer;line-height:0}
+.routes .rail3d .routeCard .photo{position:relative;width:100%;height:auto!important;aspect-ratio:182/267!important;overflow:hidden}
+.routes .rail3d .routeCard .photo img{object-fit:fill!important;width:100%!important;height:100%!important}
+.routes .rail3d .routeCard .routeActions{margin-top:0;padding:7px;gap:6px}
+.routes .rail3d .routeCard .pakalCardClick:focus-visible{outline:3px solid #225b42;outline-offset:-4px}
+.pakalPopupBackdrop{position:fixed;inset:0;z-index:10000;background:#160f0ac9;display:grid;place-items:center;padding:14px}
+.pakalPopup{position:relative;width:min(100%,680px);max-height:88dvh;overflow:auto;background:linear-gradient(#fff8e8,#e6c693);border:5px double #93683b;border-radius:16px;padding:22px;text-align:right;box-shadow:0 24px 65px #0008}
+.pakalPopup--food{background:linear-gradient(#fff8eb,#f3d5aa);border-color:#b8792b}
+.pakalPopup--water{background:linear-gradient(#f2fbff,#b9deec);border-color:#327da4}
+.pakalPopup--time{background:linear-gradient(#fffcef,#f4df98);border-color:#a47a20}
+.pakalPopup--morale{background:linear-gradient(#f5fced,#c8dfb4);border-color:#487a43}
+.pakalPopupCategory{text-align:center;font-weight:800;letter-spacing:.02em;color:#304d3b;margin:4px 48px 0}
+.pakalPopup--water .pakalPopupInfo strong{color:#235c7c}
+.pakalPopup--time .pakalPopupInfo strong{color:#77571b}
+.pakalPopup--morale .pakalPopupInfo strong{color:#366335}
+.pakalPopup--food .pakalPopupInfo strong{color:#81501c}
+.pakalPopup h2{text-align:center;margin:12px 40px 20px;font-size:clamp(1.5rem,4vw,2.3rem)}
+.pakalPopupClose{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #8b6038;border-radius:50%;background:#fff7e8;cursor:pointer}
+.pakalPopupInfo>div{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #b28c60;line-height:1.6}
+.pakalPopupInfo strong{color:#39533c}.pakalPopup>p{font-size:.88rem;line-height:1.5}
+.pakalSafety{margin-top:18px;padding:14px 16px;border:1px solid #a87635;border-right:5px solid #a87635;border-radius:12px;background:#fff9e9;color:#40351f;line-height:1.7}
+.pakalSafety strong{display:block;font-size:1rem}.pakalSafety p{margin:8px 0;font-size:.9rem}.pakalSafety a{color:#23553b;font-weight:800;text-decoration:underline}
+@media(max-width:760px){.routes .rail3d .routeCard{flex-basis:min(70vw,290px)!important;width:min(70vw,290px)!important}.pakalPopupInfo>div{grid-template-columns:1fr;gap:3px}}
+`}</style>{notice&&<p className="routeNotice" role="status">{notice}</p>}
+ </section>;
+}
+
+===== END CANDIDATE UPDATED FILE: components/RoutesCarousel.tsx =====
+
+===== BEGIN CANDIDATE UPDATED FILE: app/routes-gallery/page.tsx =====
+SHA256: 76297b4d0f55de6cd906a136d97c6164054958f4d036997b97a7b836c368d7ae
+'use client';
+import Image from 'next/image';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {db} from '@/components/SiteAuth';
+import RouteFacts from '@/components/RouteFacts';
+import {X,ArrowRight,SlidersHorizontal,RotateCcw} from 'lucide-react';
+import styles from './routes-gallery.module.css';
+type Route={id:string;title:string;image_url:string;resource:string;number:number;deck:number;region:string;routeType:string;distance:string;difficulty:string;season:string;family:string;description:string;tip:string;verification:string};
+const fields:[keyof Route,string][]=[['region','אזור בארץ'],['description','תיאור קצר'],['tip','טיפ של פק״ל']];
+const norm=(s:unknown)=>String(s??'').trim().replace(/[״׳]/g,'').toLowerCase();
+const regionGroup=(s:string)=>{const x=norm(s);if(!x)return '';if(/ים המלח|מדבר יהודה|קומראן|עין גדי|עין בוקק|בקעת הירדן|בנימין|שומרון|ירושלים|שפלת יהודה|לכיש/.test(x))return 'מרכז';if(/נגב|ערבה|אילת|רמון|מכתש|דימונה|ניצנה|באר שבע|צין|דרום/.test(x))return 'דרום';if(/גליל|גולן|חרמון|כנרת|כרמל|חיפה|עמק יזרעאל|עמק החולה|עמק המעיינות|בית שאן|רמות מנשה|צפון/.test(x))return 'צפון';if(/שפלה|שרון|גוש דן|תל אביב|מרכז/.test(x))return 'מרכז';return ''};
+const familyGroup=(s:string)=>{const x=norm(s);if(!x||/לא ידוע|לא צוין|תלוי|לבדוק/.test(x))return '';if(/לא מתאים|אינו מתאים|לא מומלץ|לא למשפחות/.test(x))return 'לא מתאים';if(/מתאים|כן|משפחות|ילדים/.test(x))return 'מתאים';return ''};
+const km=(s:string)=>{const x=norm(s).replace(',','.');const m=x.match(/(\d+(?:\.\d+)?)/);return m?Number(m[1]):null};
+const lengthGroup=(s:string)=>{const n=km(s);return n===null?'':n<=3?'קצר':n<=7?'בינוני':'ארוך'};
+const difficultyGroup=(s:string)=>{const x=norm(s);return /קשה|מאתגר/.test(x)?'קשה':/בינוני/.test(x)?'בינוני':/קל/.test(x)?'קל':''};
+const options=(items:Route[],key:keyof Route)=>Array.from(new Set(items.map(r=>String(r[key]||'').trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'he'));
+
+// Keep keyboard navigation inside the active dialog and restore focus on close.
+function useAccessibleDialog(open:boolean, onEscape:()=>void){
+ const dialogRef=useRef<HTMLDivElement>(null);
+ const previousFocus=useRef<HTMLElement|null>(null);
+ const closeRef=useRef(onEscape);
+ useEffect(()=>{closeRef.current=onEscape},[onEscape]);
+ useEffect(()=>{
+  if(!open)return;
+  previousFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+  const node=dialogRef.current;
+  const oldOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  node?.querySelector<HTMLElement>('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')?.focus();
+  const onKey=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeRef.current();return}
+   if(event.key!=='Tab'||!node)return;
+   const controls=Array.from(node.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>el.getClientRects().length>0);
+   if(!controls.length){event.preventDefault();node.focus();return}
+   const first=controls[0],last=controls[controls.length-1];
+   if(event.shiftKey&&(document.activeElement===first||!node.contains(document.activeElement))){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&(document.activeElement===last||!node.contains(document.activeElement))){event.preventDefault();first.focus()}
+  };
+  document.addEventListener('keydown',onKey,true);
+  return()=>{document.removeEventListener('keydown',onKey,true);document.body.style.overflow=oldOverflow;previousFocus.current?.focus()};
+ },[open]);
+ return dialogRef;
+}
+
+export default function RoutesGallery(){
+ const [status,setStatus]=useState<'loading'|'denied'|'ready'|'error'>('loading');const [items,setItems]=useState<Route[]>([]);const [selected,setSelected]=useState<Route|null>(null);const [message,setMessage]=useState('');
+ const dialogRef=useAccessibleDialog(Boolean(selected),()=>setSelected(null));
+ const [search,setSearch]=useState(''),[resource,setResource]=useState(''),[region,setRegion]=useState(''),[family,setFamily]=useState(''),[difficulty,setDifficulty]=useState(''),[length,setLength]=useState(''),[season,setSeason]=useState(''),[routeType,setRouteType]=useState(''),[deck,setDeck]=useState(''),[sort,setSort]=useState('number');const [filtersOpen,setFiltersOpen]=useState(false);
+ useEffect(()=>{if(!db){setStatus('error');setMessage('Supabase לא הוגדר');return}const client=db;let live=true;async function load(){const {data:{session}}=await client.auth.getSession();if(!live)return;if(!session){setItems([]);setSelected(null);setStatus('denied');return}try{const response=await fetch('/api/pakal-card-gallery',{headers:{Authorization:`Bearer ${session.access_token}`},cache:'no-store'});if(!live)return;if(response.status===401){setStatus('denied');return}const payload=await response.json();if(!response.ok)throw Error(payload.error||'Request failed');setItems(payload.routes||[]);setStatus('ready')}catch(e){if(live){setMessage(e instanceof Error?e.message:'שגיאת טעינה');setStatus('error')}}}void load();const {data}=client.auth.onAuthStateChange(()=>{if(live)void load()});return()=>{live=false;data.subscription.unsubscribe()}},[]);
+
+ const filtered=useMemo(()=>items.filter(r=>{const q=norm(search);return (!q||norm([r.title,r.id,r.number,r.description].join(' ')).includes(q))&&(!resource||r.resource===resource)&&(!region||regionGroup(r.region)===region)&&(!family||familyGroup(r.family)===family)&&(!difficulty||difficultyGroup(r.difficulty)===difficulty)&&(!length||lengthGroup(r.distance)===length)&&(!season||norm(r.season).includes(norm(season)))&&(!routeType||r.routeType===routeType)&&(!deck||String(r.deck)===deck)}).sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'he'):sort==='distance'?(km(a.distance)??Infinity)-(km(b.distance)??Infinity):Number(a.id.split('-').pop())-Number(b.id.split('-').pop())),[items,search,resource,region,family,difficulty,length,season,routeType,deck,sort]);
+ const clear=()=>{setSearch('');setResource('');setRegion('');setFamily('');setDifficulty('');setLength('');setSeason('');setRouteType('');setDeck('');setSort('number')};
+ const select=(label:string,value:string,onChange:(v:string)=>void,values:string[])=> <label className="pgField"><span>{label}</span><select value={value} onChange={e=>onChange(e.target.value)}><option value="">הכול</option>{values.map(v=><option key={v} value={v}>{v}</option>)}</select></label>;
+ return <main className={styles.page} dir="rtl"><div className={styles.wrap}><a href="/#routes" className={styles.back}><ArrowRight size={18}/> חזרה למסלולים</a><header className={styles.heading}><p>יומן המסע של פק״ל</p><h1>כל המסלולים</h1><span>בחרו קלף כדי לגלות את פרטי המסלול</span></header>
+ {status==='loading'&&<p className={styles.message}>טוענים מסלולים...</p>}{status==='denied'&&<div className={styles.message}>יש להתחבר באתר כדי לצפות בגלריה. <a href="/">חזרה לדף הבית</a></div>}{status==='error'&&<p role="alert" className={styles.message}>לא ניתן לטעון את המסלולים: {message}</p>}
+ {status==='ready'&&<><section className="pgFilters" aria-label="סינון מסלולים"><div className="pgTop"><label className="pgSearch"><span>חיפוש מסלול או מספר קלף</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="לדוגמה: נחל אוג"/></label><button type="button" className="pgToggle" onClick={()=>setFiltersOpen(v=>!v)} aria-expanded={filtersOpen}><SlidersHorizontal size={18}/> סינון מתקדם</button><button type="button" className="pgClear" onClick={clear}><RotateCcw size={16}/> ניקוי סינון</button></div><div className={`pgChoices ${filtersOpen?'pgExpanded':''}`}>{select('אייקון / משאב',resource,setResource,['אוכל','מים','זמן','מורל'])}{select('אזור בארץ',region,setRegion,['צפון','מרכז','דרום'])}{select('התאמה למשפחות',family,setFamily,['מתאים','לא מתאים'])}{select('רמת קושי',difficulty,setDifficulty,['קל','בינוני','קשה'])}{select('אורך מסלול',length,setLength,['קצר','בינוני','ארוך'])}{select('עונה מומלצת',season,setSeason,['אביב','קיץ','סתיו','חורף'])}{select('סוג מסלול',routeType,setRouteType,options(items,'routeType'))}{select('חפיסה',deck,setDeck,['1','2'])}{select('מיון',sort,setSort,['number','title','distance'].map(x=>x))}</div><p className="pgHint">סינון האזור מבוסס על האזור הרשום במסלול. נתונים חסרים אינם משויכים אוטומטית.</p></section><p className={styles.count}>מציגים {filtered.length} מתוך {items.length} קלפי מסלול</p>{filtered.length===0?<p className={styles.message}>לא נמצאו מסלולים התואמים לסינון. <button type="button" onClick={clear}>ניקוי סינון</button></p>:<div className={styles.grid}>{filtered.map(route=><button type="button" key={route.id} className={styles.card} aria-label={`פרטי המסלול: ${route.title}`} onClick={()=>setSelected(route)}><div className={styles.image}><Image src={route.image_url} alt={`קלף ${route.title}`} fill sizes="(max-width:640px) 80vw, (max-width:1024px) 42vw, 22vw"/></div></button>)}</div>}</>}
+ </div>{selected&&<div className={styles.backdrop} onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><div className={styles.dialog} ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="route-dialog-title" dir="rtl"><button type="button" className={styles.close} onClick={()=>setSelected(null)} aria-label="סגירה"><X/></button><div className={styles.dialogImage}><Image src={selected.image_url} alt={selected.title} fill sizes="(max-width:640px) 80vw, 280px"/></div><h2 id="route-dialog-title">{selected.title}</h2><RouteFacts routeType={selected.routeType} distance={selected.distance} difficulty={selected.difficulty} season={selected.season} family={selected.family}/>{fields.map(([key,label])=>{const value=selected[key];return value?<div className={styles.detail} key={key}><strong>{label}</strong><span>{String(value)}</span></div>:null})}{selected.verification&&<p className={styles.verification}>הערת אימות: {selected.verification}</p>}
+ <aside className="pgSafety" aria-label="מידע חשוב לבטיחות המטיילים"><strong>⚠️ חשוב לפני היציאה לטיול</strong><p>המידע על המסלול, לרבות מרחק, קושי והתאמה למשפחות, הוא כללי ועשוי להשתנות. מסלולים עשויים להיסגר ללא הודעה מוקדמת. לפני היציאה יש לבדוק תחזית מזג אוויר, סכנת שיטפונות, מצב השבילים, מגבלות גישה והודעות הרשויות המוסמכות. יש להתאים את הטיול ליכולות המשתתפים ולהצטייד בהתאם. אין להיכנס למסלול סגור או מסוכן. ההחלטה לצאת וההתנהלות בשטח הן באחריות המטייל, בכפוף להוראות הדין.</p><a href="/terms" target="_blank" rel="noopener noreferrer">לתנאי השימוש והמידע המלא ←</a></aside>
+ </div></div>}
+ <style>{`.pgFilters{background:#fff9ed;border:1px solid #c5a675;border-radius:18px;padding:18px;margin:20px 0;box-shadow:0 4px 14px #30251410}.pgTop{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.pgSearch{flex:1;min-width:200px}.pgSearch span,.pgField span{display:block;font-weight:700;color:#31553c;margin-bottom:6px}.pgSearch input,.pgField select{box-sizing:border-box;width:100%;border:1px solid #b9a37e;border-radius:10px;background:white;color:#263f2c;padding:11px;font:inherit;min-height:44px}.pgToggle,.pgClear{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #a68753;border-radius:10px;background:#e9dfc8;color:#294a34;padding:11px 14px;cursor:pointer;font:inherit;font-weight:700;min-height:44px}.pgChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:15px}.pgHint{font-size:.82rem;color:#675e4e;margin:10px 0 0}.pgSafety{margin-top:18px;padding:14px 16px;border:1px solid #a87635;border-right:5px solid #a87635;border-radius:12px;background:#fff9e9;color:#40351f;line-height:1.7}.pgSafety strong{display:block;font-size:1rem}.pgSafety p{margin:8px 0;font-size:.9rem}.pgSafety a{color:#23553b;font-weight:800;text-decoration:underline}@media(max-width:720px){.pgChoices{display:none;grid-template-columns:repeat(2,minmax(0,1fr))}.pgChoices.pgExpanded{display:grid}.pgTop>*{flex:1 1 100%}.pgToggle,.pgClear{flex:1 1 40%}}`}</style></main>;
+}
+
+===== END CANDIDATE UPDATED FILE: app/routes-gallery/page.tsx =====
