@@ -14,9 +14,9 @@ export default function PurchaseLanding({ business }: { business: boolean }) {
           <Link href="/">
             <Image src={`${imageBase}/pakal_logo.png`} width={160} height={110} className={styles.purchaseLogo} alt="פק״ל נהנים בכל דרך" />
           </Link>
-          <nav className={styles.purchaseTabs}>
-            <Link className={!business ? styles.active : ''} href="/purchase/private">רכישה פרטית</Link>
-            <Link className={business ? styles.active : ''} href="/purchase/business">רכישה עסקית</Link>
+          <nav className={styles.purchaseTabs} aria-label="סוג רכישה">
+            <Link className={!business ? styles.active : ''} href="/purchase/private" aria-current={!business ? "page" : undefined}>רכישה פרטית</Link>
+            <Link className={business ? styles.active : ''} href="/purchase/business" aria-current={business ? "page" : undefined}>רכישה עסקית</Link>
           </nav>
         </header>
         <section className={`${styles.purchaseHero} ${polish.hero}`}>

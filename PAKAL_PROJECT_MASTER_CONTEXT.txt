@@ -1115,3 +1115,281 @@ export default function RoutesGallery(){
 }
 
 ===== END CANDIDATE UPDATED FILE: app/routes-gallery/page.tsx =====
+
+
+============================================================
+PURCHASE ACCESSIBILITY BATCH | 2026-12-24
+============================================================
+The five purchase source files were reattached by Aviv. Exact contents and paths below. Candidate accessibility changes are limited to focus visibility, reflow, accessible edit label, and aria-current navigation. WhatsApp destination, messages, input logic, images, and Supabase behavior unchanged. No full Next.js build or browser tests were run. Previous modal fixes were user-accepted; do not overwrite them.
+
+===== BEGIN REATTACHED ORIGINAL: components/purchase/EditablePurchaseText.tsx =====
+'use client';
+import {useEffect,useState} from 'react';
+import {db} from '@/components/SiteAuth';
+export default function EditablePurchaseText({field,initial}:{field:string;initial:string}){
+ const [admin,setAdmin]=useState(false),[text,setText]=useState(initial),[edit,setEdit]=useState(false);
+ useEffect(()=>{let live=true;async function load(){if(!db)return;const {data:{user}}=await db.auth.getUser();if(!user)return;const {data}=await db.rpc('is_admin');if(live)setAdmin(data===true)}void load();return()=>{live=false}},[]);
+ return <span>{text}{admin&&<button type="button" onClick={()=>setEdit(!edit)} style={{marginInlineStart:10,fontSize:12}}>עריכה</button>}{admin&&edit&&<span style={{display:'block'}}><textarea value={text} onChange={e=>setText(e.target.value)} style={{width:'100%',fontSize:16}}/><small>תצוגה מקומית בלבד. שמירה לכל המבקרים מחייבת חיבור לטבלת תוכן ב-Supabase.</small></span>}</span>
+}
+
+===== END ORIGINAL =====
+
+===== BEGIN REATTACHED ORIGINAL: components/purchase/PurchaseContact.tsx =====
+ 'use client';
+import {useState} from 'react';
+import styles from './PurchaseLanding.module.css';
+export default function PurchaseContact({business}:{business:boolean}){const [qty,setQty]=useState(1),[name,setName]=useState(''),[company,setCompany]=useState(''),[contact,setContact]=useState('');const msg=business?`שלום, אשמח להצעת מחיר עסקית לפק״ל. שם: ${name}; ארגון: ${company}; כמות: ${qty}; פרטי קשר: ${contact}`:`שלום, אני מעוניין/ת להזמין ${qty} חפיסות פק״ל. אשמח לפרטים.`;return <div><label className={styles.purchaseField}>כמות חפיסות<input type="number" min="1" value={qty} onChange={e=>setQty(Math.max(1,Number(e.target.value)||1))}/></label>{business&&<><label className={styles.purchaseField}>שם איש קשר<input value={name} onChange={e=>setName(e.target.value)}/></label><label className={styles.purchaseField}>שם חברה / ארגון<input value={company} onChange={e=>setCompany(e.target.value)}/></label><label className={styles.purchaseField}>טלפון או דוא״ל<input value={contact} onChange={e=>setContact(e.target.value)}/></label></>}<a className={styles.purchaseButton} href={`https://wa.me/972552500450?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">{business?'שליחת בקשת הצעת מחיר':'בירור הזמנה'} בוואטסאפ ←</a><p className={styles.purchaseNote}>ההודעה נפתחת בוואטסאפ ותישלח רק לאחר אישורך.</p></div>}
+
+===== END ORIGINAL =====
+
+===== BEGIN REATTACHED ORIGINAL: components/purchase/PurchaseLanding.tsx =====
+import Image from 'next/image';
+import Link from 'next/link';
+import styles from './PurchaseLanding.module.css';
+import polish from './PurchaseLandingPolish.module.css';
+import PurchaseContact from './PurchaseContact';
+
+const imageBase = '/images/pakal';
+
+export default function PurchaseLanding({ business }: { business: boolean }) {
+  return (
+    <main className={styles.purchasePage}>
+      <div className={styles.purchaseWrap}>
+        <header className={styles.purchaseHeader}>
+          <Link href="/">
+            <Image src={`${imageBase}/pakal_logo.png`} width={160} height={110} className={styles.purchaseLogo} alt="פק״ל נהנים בכל דרך" />
+          </Link>
+          <nav className={styles.purchaseTabs}>
+            <Link className={!business ? styles.active : ''} href="/purchase/private">רכישה פרטית</Link>
+            <Link className={business ? styles.active : ''} href="/purchase/business">רכישה עסקית</Link>
+          </nav>
+        </header>
+        <section className={`${styles.purchaseHero} ${polish.hero}`}>
+          <div className={styles.purchaseCopy}>
+            <small>פק״ל • משחק קלפים ישראלי</small>
+            <h1>{business ? 'הצוות שלכם. הדרך שלכם. פק״ל שלכם.' : 'פותחים חפיסה, יוצאים להרפתקה'}</h1>
+            <p>{business ? 'מחפשים מתנה מקורית לעובדים ולצוותים? פק״ל מחבר בין משחק, מסלולים ישראליים וחוויות משותפות. ספרו לנו על הכמות ונחזור עם פרטים.' : 'פק״ל משלב משחק, טיולים וקלפי פעולה. מתנה מקורית למשפחה, לחברים ולכל מי שאוהב לגלות עוד פינה בארץ.'}</p>
+            <a className={styles.purchaseButton} href="#order">{business ? 'בקשת הצעת מחיר' : 'אני רוצה פק״ל'} ←</a>
+            <a className={`${styles.purchaseButton} ${styles.secondary}`} href="https://wa.me/972552500450" target="_blank" rel="noopener noreferrer">דברו איתנו</a>
+          </div>
+          <Image src={`${imageBase}/package_front.png`} alt="קופסת המשחק פק״ל" width={650} height={470} className={polish.heroImage} />
+        </section>
+        <section className={styles.purchaseFeatures}>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>🎁 מתנה עם סיפור</h3><p>משחק שמביא את הטיולים אל השולחן.</p></div>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>🎴 קלפי מסלול ופעולה</h3><p>נסיכים, מלכות ומשאבים במשחק אחד.</p></div>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>💬 קשר ישיר</h3><p>בירור הזמנה והצעת מחיר בוואטסאפ.</p></div>
+        </section>
+        <section className={`${styles.purchaseShowcase} ${polish.showcase}`}>
+          <div className={polish.showcaseIntro}>
+            <span className={polish.eyebrow}>הרפתקה בכל חפיסה</span>
+            <h2>המשחק שמאחורי הקלפים</h2>
+            <p>קלפי הפעולה המקוריים מוסיפים הפתעות בדרך.</p>
+          </div>
+          <div className={polish.iconGallery} aria-label="סמלי המשחק">
+            {[
+              { name: 'traveler', alt: 'מטייל' },
+              { name: 'hourglass', alt: 'שעון חול' },
+              { name: 'water_drop', alt: 'טיפת מים' },
+              { name: 'clover', alt: 'תלתן' },
+              { name: 'camp_pot', alt: 'סיר שטח ומדורה' },
+            ].map(({ name, alt }) => (
+              <div className={polish.iconTile} key={name}>
+                <Image src={`${imageBase}/${name}.png`} alt={alt} width={180} height={180} className={polish.iconImage} />
+              </div>
+            ))}
+          </div>
+        </section>
+        <section id="order" className={`${styles.purchaseOrder} ${polish.order}`}>
+          <div>
+            <h2>{business ? 'בואו נתאים פק״ל לצוות שלכם' : 'מוכנים לצאת לדרך?'}</h2>
+            <p>{business ? 'ספרו לנו על הארגון ועל הכמות המשוערת ונחזור עם פרטים.' : 'בחרו כמות ושלחו בקשת הזמנה ישירות לוואטסאפ.'}</p>
+            <Image src={`${imageBase}/package_open.png`} alt="קופסת פק״ל פתוחה" width={500} height={350} className={polish.orderImage} />
+          </div>
+          <PurchaseContact business={business} />
+        </section>
+        <p className={styles.purchaseNote}>הזמנה ותיאום פרטים מתבצעים בוואטסאפ. אין חיוב מקוון בעמוד זה.</p>
+      </div>
+    </main>
+  );
+}
+
+===== END ORIGINAL =====
+
+===== BEGIN REATTACHED ORIGINAL: components/purchase/PurchaseLanding.module.css =====
+ .purchasePage{direction:rtl;background:#f2eadb;color:#284633;min-height:100vh;padding:24px;font-family:Arial,sans-serif}.purchaseWrap{max-width:1120px;margin:auto}.purchaseHeader{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:22px}.purchaseLogo{width:160px;height:110px;object-fit:contain}.purchaseTabs{display:flex;gap:10px}.purchaseTabs a{padding:13px 20px;border-radius:30px;background:#fff;color:#284633;text-decoration:none}.purchaseTabs a.active{background:#28543d;color:white}.purchaseHero{display:grid;grid-template-columns:1fr 1fr;background:#fffaf0;border-radius:24px;overflow:hidden;box-shadow:0 14px 35px #0002}.purchaseCopy{padding:48px;align-self:center}.purchaseCopy h1{font-size:clamp(30px,4vw,50px);line-height:1.2}.purchaseCopy p{line-height:1.8;font-size:18px}.purchaseHero img{width:100%;height:460px;object-fit:contain;background:#e4d4b8}.purchaseButton{display:inline-block;padding:15px 23px;border-radius:12px;background:#28543d;color:white;text-decoration:none;font-weight:bold;margin:7px 0}.purchaseButton.secondary{background:transparent;border:2px solid #28543d;color:#28543d;margin-right:8px}.purchaseFeatures{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}.purchaseFeature,.purchaseOrder{background:white;border-radius:18px;padding:25px;border:1px solid #ddc8a6}.purchaseShowcase{background:#e8d9bc;border-radius:22px;padding:22px;display:flex;align-items:center;justify-content:space-around;gap:20px}.purchaseShowcase img{height:250px;max-width:30%;object-fit:contain;border-radius:12px}.purchaseOrder{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px}.purchaseOrder img{width:100%;max-height:320px;object-fit:contain}.purchaseField{display:block;margin-bottom:14px;font-weight:bold}.purchaseField input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #bba782;border-radius:10px;font:inherit}.purchaseNote{color:#607064;font-size:14px}@media(max-width:720px){.purchaseHero,.purchaseOrder{grid-template-columns:1fr}.purchaseCopy{padding:25px}.purchaseHero img{height:330px}.purchaseFeatures{grid-template-columns:1fr}.purchaseShowcase{flex-wrap:wrap}.purchaseShowcase img{height:190px;max-width:43%}}
+===== END ORIGINAL =====
+
+===== BEGIN REATTACHED ORIGINAL: components/purchase/PurchaseLandingPolish.module.css =====
+/* Additional scoped polish. Original PurchaseLanding.module.css stays untouched. */
+.hero { align-items: center !important; gap: clamp(20px, 4vw, 64px) !important; overflow: hidden; }
+.heroImage { display: block; width: min(100%, 480px) !important; height: auto !important; max-height: 340px; object-fit: contain; margin: 24px auto !important; border-radius: 16px; }
+.showcase { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 22px !important; padding: clamp(22px, 3vw, 42px) !important; background: #e8d9b9; border-radius: 24px; }
+.showcaseIntro { text-align: center; width: 100%; }
+.showcaseIntro h2 { margin: 6px 0 8px; color: #244b3a; font-size: clamp(22px, 2.5vw, 30px); }
+.showcaseIntro p { margin: 0; color: #496354; }
+.eyebrow { color: #8a6c35; font-weight: 700; font-size: 13px; letter-spacing: .02em; }
+.iconGallery { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 20px); align-items: center; }
+.iconTile { min-width: 0; height: clamp(115px, 13vw, 174px); display: flex; justify-content: center; align-items: center; background: rgba(255, 250, 239, .45); border: 1px solid rgba(112, 84, 39, .12); border-radius: 18px; }
+.iconImage { display: block; width: 86% !important; height: 86% !important; object-fit: contain; }
+.order { background: #f6f0e3 !important; border: 1px solid #dfcba6; border-radius: 22px; gap: 28px !important; padding: clamp(22px, 3vw, 38px) !important; align-items: start !important; }
+.orderImage { display: block; width: min(100%, 270px) !important; height: auto !important; max-height: 310px; object-fit: contain; margin: 18px auto 0; }
+@media (max-width: 760px) {
+ .hero { gap: 12px !important; }
+ .heroImage { width: min(100%, 360px) !important; max-height: 270px; margin: 12px auto !important; }
+ .iconGallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+ .iconTile { height: clamp(95px, 25vw, 145px); }
+ .orderImage { width: min(100%, 230px) !important; }
+}
+@media (max-width: 420px) { .iconGallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .iconTile { height: 132px; } }
+
+/* Warm, non-white surfaces consistent with the page palette. */
+.hero { background: #e8d9b9 !important; }
+.featureCard { background: #f1e5cd !important; border-color: #d7bf96 !important; }
+.showcase { background: #e8d9b9 !important; }
+.iconTile { background: rgba(238, 222, 190, .65) !important; }
+
+===== END ORIGINAL =====
+
+===== BEGIN CANDIDATE UPDATED FILE: components/purchase/EditablePurchaseText.tsx =====
+SHA256: 69e12dd7d728e139666c462e3d49ec9277d738d49d25fd86d8c0d1a7f370de4f
+'use client';
+import {useEffect,useState} from 'react';
+import {db} from '@/components/SiteAuth';
+export default function EditablePurchaseText({field,initial}:{field:string;initial:string}){
+ const [admin,setAdmin]=useState(false),[text,setText]=useState(initial),[edit,setEdit]=useState(false);
+ useEffect(()=>{let live=true;async function load(){if(!db)return;const {data:{user}}=await db.auth.getUser();if(!user)return;const {data}=await db.rpc('is_admin');if(live)setAdmin(data===true)}void load();return()=>{live=false}},[]);
+ return <span>{text}{admin&&<button type="button" aria-expanded={edit} aria-controls={`purchase-edit-${field}`} aria-label={`עריכת תוכן: ${field}`} onClick={()=>setEdit(!edit)} style={{marginInlineStart:10,fontSize:12}}>עריכה</button>}{admin&&edit&&<span id={`purchase-edit-${field}`} style={{display:'block'}}><textarea aria-label={`תוכן לעריכה: ${field}`} value={text} onChange={e=>setText(e.target.value)} style={{width:'100%',fontSize:16}}/><small>תצוגה מקומית בלבד. שמירה לכל המבקרים מחייבת חיבור לטבלת תוכן ב-Supabase.</small></span>}</span>
+}
+
+===== END CANDIDATE UPDATED FILE =====
+
+===== BEGIN CANDIDATE UPDATED FILE: components/purchase/PurchaseContact.tsx =====
+SHA256: d42c8f035b1c9ce6f8ef944fa3fc8011e3924a63384831aeccf20fe8e2c03445
+ 'use client';
+import {useState} from 'react';
+import styles from './PurchaseLanding.module.css';
+export default function PurchaseContact({business}:{business:boolean}){const [qty,setQty]=useState(1),[name,setName]=useState(''),[company,setCompany]=useState(''),[contact,setContact]=useState('');const msg=business?`שלום, אשמח להצעת מחיר עסקית לפק״ל. שם: ${name}; ארגון: ${company}; כמות: ${qty}; פרטי קשר: ${contact}`:`שלום, אני מעוניין/ת להזמין ${qty} חפיסות פק״ל. אשמח לפרטים.`;return <div><label className={styles.purchaseField}>כמות חפיסות<input type="number" min="1" value={qty} onChange={e=>setQty(Math.max(1,Number(e.target.value)||1))}/></label>{business&&<><label className={styles.purchaseField}>שם איש קשר<input value={name} onChange={e=>setName(e.target.value)}/></label><label className={styles.purchaseField}>שם חברה / ארגון<input value={company} onChange={e=>setCompany(e.target.value)}/></label><label className={styles.purchaseField}>טלפון או דוא״ל<input value={contact} onChange={e=>setContact(e.target.value)}/></label></>}<a className={styles.purchaseButton} href={`https://wa.me/972552500450?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">{business?'שליחת בקשת הצעת מחיר':'בירור הזמנה'} בוואטסאפ ←</a><p className={styles.purchaseNote}>ההודעה נפתחת בוואטסאפ ותישלח רק לאחר אישורך.</p></div>}
+
+===== END CANDIDATE UPDATED FILE =====
+
+===== BEGIN CANDIDATE UPDATED FILE: components/purchase/PurchaseLanding.tsx =====
+SHA256: 776f571574484e659cd6d371bb414b91a734bb0aff2dffe1cd826819af66e674
+import Image from 'next/image';
+import Link from 'next/link';
+import styles from './PurchaseLanding.module.css';
+import polish from './PurchaseLandingPolish.module.css';
+import PurchaseContact from './PurchaseContact';
+
+const imageBase = '/images/pakal';
+
+export default function PurchaseLanding({ business }: { business: boolean }) {
+  return (
+    <main className={styles.purchasePage}>
+      <div className={styles.purchaseWrap}>
+        <header className={styles.purchaseHeader}>
+          <Link href="/">
+            <Image src={`${imageBase}/pakal_logo.png`} width={160} height={110} className={styles.purchaseLogo} alt="פק״ל נהנים בכל דרך" />
+          </Link>
+          <nav className={styles.purchaseTabs} aria-label="סוג רכישה">
+            <Link className={!business ? styles.active : ''} href="/purchase/private" aria-current={!business ? "page" : undefined}>רכישה פרטית</Link>
+            <Link className={business ? styles.active : ''} href="/purchase/business" aria-current={business ? "page" : undefined}>רכישה עסקית</Link>
+          </nav>
+        </header>
+        <section className={`${styles.purchaseHero} ${polish.hero}`}>
+          <div className={styles.purchaseCopy}>
+            <small>פק״ל • משחק קלפים ישראלי</small>
+            <h1>{business ? 'הצוות שלכם. הדרך שלכם. פק״ל שלכם.' : 'פותחים חפיסה, יוצאים להרפתקה'}</h1>
+            <p>{business ? 'מחפשים מתנה מקורית לעובדים ולצוותים? פק״ל מחבר בין משחק, מסלולים ישראליים וחוויות משותפות. ספרו לנו על הכמות ונחזור עם פרטים.' : 'פק״ל משלב משחק, טיולים וקלפי פעולה. מתנה מקורית למשפחה, לחברים ולכל מי שאוהב לגלות עוד פינה בארץ.'}</p>
+            <a className={styles.purchaseButton} href="#order">{business ? 'בקשת הצעת מחיר' : 'אני רוצה פק״ל'} ←</a>
+            <a className={`${styles.purchaseButton} ${styles.secondary}`} href="https://wa.me/972552500450" target="_blank" rel="noopener noreferrer">דברו איתנו</a>
+          </div>
+          <Image src={`${imageBase}/package_front.png`} alt="קופסת המשחק פק״ל" width={650} height={470} className={polish.heroImage} />
+        </section>
+        <section className={styles.purchaseFeatures}>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>🎁 מתנה עם סיפור</h3><p>משחק שמביא את הטיולים אל השולחן.</p></div>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>🎴 קלפי מסלול ופעולה</h3><p>נסיכים, מלכות ומשאבים במשחק אחד.</p></div>
+          <div className={`${styles.purchaseFeature} ${polish.featureCard}`}><h3>💬 קשר ישיר</h3><p>בירור הזמנה והצעת מחיר בוואטסאפ.</p></div>
+        </section>
+        <section className={`${styles.purchaseShowcase} ${polish.showcase}`}>
+          <div className={polish.showcaseIntro}>
+            <span className={polish.eyebrow}>הרפתקה בכל חפיסה</span>
+            <h2>המשחק שמאחורי הקלפים</h2>
+            <p>קלפי הפעולה המקוריים מוסיפים הפתעות בדרך.</p>
+          </div>
+          <div className={polish.iconGallery} aria-label="סמלי המשחק">
+            {[
+              { name: 'traveler', alt: 'מטייל' },
+              { name: 'hourglass', alt: 'שעון חול' },
+              { name: 'water_drop', alt: 'טיפת מים' },
+              { name: 'clover', alt: 'תלתן' },
+              { name: 'camp_pot', alt: 'סיר שטח ומדורה' },
+            ].map(({ name, alt }) => (
+              <div className={polish.iconTile} key={name}>
+                <Image src={`${imageBase}/${name}.png`} alt={alt} width={180} height={180} className={polish.iconImage} />
+              </div>
+            ))}
+          </div>
+        </section>
+        <section id="order" className={`${styles.purchaseOrder} ${polish.order}`}>
+          <div>
+            <h2>{business ? 'בואו נתאים פק״ל לצוות שלכם' : 'מוכנים לצאת לדרך?'}</h2>
+            <p>{business ? 'ספרו לנו על הארגון ועל הכמות המשוערת ונחזור עם פרטים.' : 'בחרו כמות ושלחו בקשת הזמנה ישירות לוואטסאפ.'}</p>
+            <Image src={`${imageBase}/package_open.png`} alt="קופסת פק״ל פתוחה" width={500} height={350} className={polish.orderImage} />
+          </div>
+          <PurchaseContact business={business} />
+        </section>
+        <p className={styles.purchaseNote}>הזמנה ותיאום פרטים מתבצעים בוואטסאפ. אין חיוב מקוון בעמוד זה.</p>
+      </div>
+    </main>
+  );
+}
+
+===== END CANDIDATE UPDATED FILE =====
+
+===== BEGIN CANDIDATE UPDATED FILE: components/purchase/PurchaseLanding.module.css =====
+SHA256: 96a191078dafae5e55110407f666c3b264eb5576647257e5b35c864e8849c803
+ .purchasePage{direction:rtl;background:#f2eadb;color:#284633;min-height:100vh;padding:24px;font-family:Arial,sans-serif}.purchaseWrap{max-width:1120px;margin:auto}.purchaseHeader{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:22px}.purchaseLogo{width:160px;height:110px;object-fit:contain}.purchaseTabs{display:flex;gap:10px}.purchaseTabs a{padding:13px 20px;border-radius:30px;background:#fff;color:#284633;text-decoration:none}.purchaseTabs a.active{background:#28543d;color:white}.purchaseHero{display:grid;grid-template-columns:1fr 1fr;background:#fffaf0;border-radius:24px;overflow:hidden;box-shadow:0 14px 35px #0002}.purchaseCopy{padding:48px;align-self:center}.purchaseCopy h1{font-size:clamp(30px,4vw,50px);line-height:1.2}.purchaseCopy p{line-height:1.8;font-size:18px}.purchaseHero img{width:100%;height:460px;object-fit:contain;background:#e4d4b8}.purchaseButton{display:inline-block;padding:15px 23px;border-radius:12px;background:#28543d;color:white;text-decoration:none;font-weight:bold;margin:7px 0}.purchaseButton.secondary{background:transparent;border:2px solid #28543d;color:#28543d;margin-right:8px}.purchaseFeatures{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}.purchaseFeature,.purchaseOrder{background:white;border-radius:18px;padding:25px;border:1px solid #ddc8a6}.purchaseShowcase{background:#e8d9bc;border-radius:22px;padding:22px;display:flex;align-items:center;justify-content:space-around;gap:20px}.purchaseShowcase img{height:250px;max-width:30%;object-fit:contain;border-radius:12px}.purchaseOrder{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px}.purchaseOrder img{width:100%;max-height:320px;object-fit:contain}.purchaseField{display:block;margin-bottom:14px;font-weight:bold}.purchaseField input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #bba782;border-radius:10px;font:inherit}.purchaseNote{color:#607064;font-size:14px}@media(max-width:720px){.purchaseHero,.purchaseOrder{grid-template-columns:1fr}.purchaseCopy{padding:25px}.purchaseHero img{height:330px}.purchaseFeatures{grid-template-columns:1fr}.purchaseShowcase{flex-wrap:wrap}.purchaseShowcase img{height:190px;max-width:43%}}
+/* Accessibility: visible keyboard focus and narrow-screen reflow. */
+.purchasePage :is(a,button,input,textarea,select):focus-visible{outline:3px solid #16563b;outline-offset:3px}
+.purchaseTabs{flex-wrap:wrap}.purchaseTabs a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.purchaseButton{min-height:44px;line-height:1.4;overflow-wrap:anywhere}
+.purchaseHero,.purchaseOrder{min-width:0}.purchaseCopy,.purchaseOrder>div{min-width:0;overflow-wrap:anywhere}
+.purchaseField input{max-width:100%;box-sizing:border-box}
+@media(max-width:420px){.purchasePage{padding:14px}.purchaseTabs{width:100%}.purchaseTabs a{flex:1 1 120px}.purchaseShowcase img{max-width:100%}}
+
+===== END CANDIDATE UPDATED FILE =====
+
+===== BEGIN CANDIDATE UPDATED FILE: components/purchase/PurchaseLandingPolish.module.css =====
+SHA256: efa09296c44448313ffec78ae2a71fe08c5c33c5287cfa5cc762bb22989d547c
+/* Additional scoped polish. Original PurchaseLanding.module.css stays untouched. */
+.hero { align-items: center !important; gap: clamp(20px, 4vw, 64px) !important; overflow: hidden; }
+.heroImage { display: block; width: min(100%, 480px) !important; height: auto !important; max-height: 340px; object-fit: contain; margin: 24px auto !important; border-radius: 16px; }
+.showcase { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 22px !important; padding: clamp(22px, 3vw, 42px) !important; background: #e8d9b9; border-radius: 24px; }
+.showcaseIntro { text-align: center; width: 100%; }
+.showcaseIntro h2 { margin: 6px 0 8px; color: #244b3a; font-size: clamp(22px, 2.5vw, 30px); }
+.showcaseIntro p { margin: 0; color: #496354; }
+.eyebrow { color: #8a6c35; font-weight: 700; font-size: 13px; letter-spacing: .02em; }
+.iconGallery { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 20px); align-items: center; }
+.iconTile { min-width: 0; height: clamp(115px, 13vw, 174px); display: flex; justify-content: center; align-items: center; background: rgba(255, 250, 239, .45); border: 1px solid rgba(112, 84, 39, .12); border-radius: 18px; }
+.iconImage { display: block; width: 86% !important; height: 86% !important; object-fit: contain; }
+.order { background: #f6f0e3 !important; border: 1px solid #dfcba6; border-radius: 22px; gap: 28px !important; padding: clamp(22px, 3vw, 38px) !important; align-items: start !important; }
+.orderImage { display: block; width: min(100%, 270px) !important; height: auto !important; max-height: 310px; object-fit: contain; margin: 18px auto 0; }
+@media (max-width: 760px) {
+ .hero { gap: 12px !important; }
+ .heroImage { width: min(100%, 360px) !important; max-height: 270px; margin: 12px auto !important; }
+ .iconGallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+ .iconTile { height: clamp(95px, 25vw, 145px); }
+ .orderImage { width: min(100%, 230px) !important; }
+}
+@media (max-width: 420px) { .iconGallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .iconTile { height: 132px; } }
+
+/* Warm, non-white surfaces consistent with the page palette. */
+.hero { background: #e8d9b9 !important; }
+.featureCard { background: #f1e5cd !important; border-color: #d7bf96 !important; }
+.showcase { background: #e8d9b9 !important; }
+.iconTile { background: rgba(238, 222, 190, .65) !important; }
+
+/* Keep image tiles fluid when text is enlarged. */
+@media(max-width:420px){.iconGallery{min-width:0}.iconTile{height:auto;min-height:110px;aspect-ratio:1/1}.iconImage{max-width:100%}}
+
+===== END CANDIDATE UPDATED FILE =====

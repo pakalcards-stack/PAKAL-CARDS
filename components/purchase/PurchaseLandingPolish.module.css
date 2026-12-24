@@ -25,3 +25,6 @@
 .featureCard { background: #f1e5cd !important; border-color: #d7bf96 !important; }
 .showcase { background: #e8d9b9 !important; }
 .iconTile { background: rgba(238, 222, 190, .65) !important; }
+
+/* Keep image tiles fluid when text is enlarged. */
+@media(max-width:420px){.iconGallery{min-width:0}.iconTile{height:auto;min-height:110px;aspect-ratio:1/1}.iconImage{max-width:100%}}
