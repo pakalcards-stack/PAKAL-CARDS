@@ -51,7 +51,6 @@ export default function Home() {
           object-fit:contain!important;
           object-position:center top!important;
         }
-
         /* Keep the original artwork and font exactly as designed. */
         .exactHero .desktopPakalNav {display:none!important;}
         .exactHero .heroImageNav {display:block!important;position:absolute;inset:0;z-index:6;pointer-events:none;}
@@ -115,6 +114,6 @@ export default function Home() {
       <div className="faqBottom">לא מצאתם תשובה? <a href={whatsapp} target="_blank" rel="noopener noreferrer">דברו איתנו ←</a></div>
     </section>
     <section id="contact" className="placeholder"><h2>צור קשר</h2><p><a href={whatsapp} target="_blank" rel="noopener noreferrer">שלחו לנו הודעה בוואטסאפ</a></p></section>
-    <section id="purchase" className="placeholder"><h2>רכישה</h2><p>אפשרויות הרכישה יחוברו בהמשך.</p></section>
+    <section id="purchase" className="placeholder"><h2>הפק״ל הבא שלכם מחכה!</h2><p>דברו איתנו בוואטסאפ, ונעזור לכם להשלים את ההזמנה.</p><p><a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="פתיחת וואטסאפ להזמנת פק״ל בחלון חדש">להזמנה בוואטסאפ ←</a></p></section>
   </main>;
 }
